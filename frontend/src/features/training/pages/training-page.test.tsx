@@ -17,6 +17,28 @@ describe('TrainingPage', () => {
     expect(screen.getByText(/8 séances/)).toBeInTheDocument()
   })
 
+  it('propose d’exporter le carnet en CSV ou en PDF', async () => {
+    const createObjectURL = vi.fn(() => 'blob:test')
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }))
+    const { user } = renderWithProviders(<TrainingPage />)
+    await screen.findByText('Push day')
+
+    await user.click(screen.getByRole('button', { name: /exporter/i }))
+    expect(await screen.findByRole('menuitem', { name: /pdf/i })).toBeInTheDocument()
+    await user.click(screen.getByRole('menuitem', { name: /csv/i }))
+
+    expect(await screen.findByText('Carnet exporté en CSV')).toBeInTheDocument()
+    expect(createObjectURL).toHaveBeenCalledOnce()
+    vi.unstubAllGlobals()
+  })
+
+  it('désactive l’export tant qu’il n’y a aucune séance', async () => {
+    server.use(http.get('*/api/training/sessions', () => HttpResponse.json({ content: [] })))
+    renderWithProviders(<TrainingPage />)
+
+    expect(await screen.findByRole('button', { name: /exporter/i })).toBeDisabled()
+  })
+
   it('crée une séance et l’ajoute à la liste', async () => {
     const { user } = renderWithProviders(<TrainingPage />)
     await screen.findByText('Push day')
