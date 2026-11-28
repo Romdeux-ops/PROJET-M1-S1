@@ -121,6 +121,10 @@ Le bouton « Installer » apparaît dans la barre d'adresse.
 - **Écritures** : impossibles hors connexion. Elles échouent tout de suite avec un message clair plutôt que
   de partir seules au retour du réseau.
 - **Mises à jour** : une nouvelle version est proposée dans un message, jamais appliquée d'office.
+- **Installation** : un bandeau propose d'installer l'application à partir de la 3e visite (une visite = une
+  session de navigation), « Plus tard » le masque 30 jours, et l'entrée « Installer l'application » reste dans
+  le menu utilisateur. Sur Safari iOS, qui n'a pas d'événement d'installation, le bandeau explique le geste
+  (Partager, puis « Sur l'écran d'accueil »). Rien n'est affiché si l'application est déjà installée.
 
 ## Ajouter une fonctionnalite en 5 etapes
 
