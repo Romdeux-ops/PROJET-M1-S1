@@ -18,14 +18,14 @@ import { accessibilityViolations } from './axe'
  * étiquette, rôle ou attribut ARIA invalide... Chaque page est rendue avec ses données de démonstration.
  */
 const PAGES: Array<[string, ReactElement, string | RegExp]> = [
-  ['Entraînements', <TrainingPage />, 'Push day'],
-  ['Programmes', <ProgramPage />, 'Full body débutant'],
-  ['Catalogue d’exercices', <CatalogPage />, /./],
-  ['Statistiques', <StatsPage />, /./],
-  ['Progression', <GamificationPage />, 'Badges'],
-  ['Planning', <PlanningPage />, /./],
-  ['Réservations', <BookingPage />, /./],
-  ['Coach IA', <AiPage />, /./],
+  ['Entraînements', <TrainingPage key="TrainingPage" />, 'Push day'],
+  ['Programmes', <ProgramPage key="ProgramPage" />, 'Full body débutant'],
+  ['Catalogue d’exercices', <CatalogPage key="CatalogPage" />, /./],
+  ['Statistiques', <StatsPage key="StatsPage" />, /./],
+  ['Progression', <GamificationPage key="GamificationPage" />, 'Badges'],
+  ['Planning', <PlanningPage key="PlanningPage" />, /./],
+  ['Réservations', <BookingPage key="BookingPage" />, /./],
+  ['Coach IA', <AiPage key="AiPage" />, /./],
 ]
 
 describe('accessibilité des pages (axe, WCAG A et AA)', () => {
