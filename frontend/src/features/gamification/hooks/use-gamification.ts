@@ -6,6 +6,7 @@ export const gamificationKeys = {
   all: ['gamification'] as const,
   me: () => [...gamificationKeys.all, 'me'] as const,
   leaderboard: () => [...gamificationKeys.all, 'leaderboard'] as const,
+  challenges: () => [...gamificationKeys.all, 'challenges'] as const,
 }
 
 export function useGamificationProfile() {
@@ -17,4 +18,8 @@ export function useLeaderboard() {
     queryKey: gamificationKeys.leaderboard(),
     queryFn: gamificationApi.leaderboard,
   })
+}
+
+export function useChallenges() {
+  return useQuery({ queryKey: gamificationKeys.challenges(), queryFn: gamificationApi.challenges })
 }

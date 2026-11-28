@@ -1,5 +1,10 @@
 export { gamificationApi } from './api/gamification-api'
-export { gamificationKeys, useGamificationProfile, useLeaderboard } from './hooks/use-gamification'
+export {
+  gamificationKeys,
+  useChallenges,
+  useGamificationProfile,
+  useLeaderboard,
+} from './hooks/use-gamification'
 export { announceNewBadges } from './use-new-badges'
 export { GamificationPage } from './pages/gamification-page'
-export type { Badge, GamificationProfile, LeaderboardEntry } from './schemas'
+export type { Badge, Challenge, GamificationProfile, LeaderboardEntry } from './schemas'

@@ -1,8 +1,14 @@
 package com.fitcoach.gamification.repository;
 
+import com.fitcoach.gamification.domain.ChallengeMetric;
+import com.fitcoach.gamification.domain.ChallengePeriod;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -20,6 +26,22 @@ public class GamificationQueries {
 
     /** Experience d'un utilisateur, pour le classement. */
     public record XpTotal(UUID userId, long xp) {}
+
+    /** Un defi du catalogue (lecture seule). */
+    public record ChallengeDefinition(
+            UUID id,
+            String code,
+            String name,
+            String description,
+            ChallengeMetric metric,
+            long target,
+            ChallengePeriod period) {}
+
+    /** Faits d'entrainement d'un athlete sur une periode. */
+    public record PeriodStats(long sessions, long trainingDays, long sets, long volumeKg) {}
+
+    /** Reussite d'un defi pour une periode. */
+    public record Completion(UUID challengeId, LocalDate periodStart, Instant completedAt) {}
 
     public static final int XP_PER_SESSION = 10;
     public static final int XP_PER_SET = 2;
@@ -95,5 +117,52 @@ public class GamificationQueries {
                 .param("limit", limit)
                 .query(XpTotal.class)
                 .list();
+    }
+
+    public List<ChallengeDefinition> challenges() {
+        return jdbcClient.sql("SELECT id, code, name, description, metric, target, period"
+                        + " FROM challenges ORDER BY position")
+                .query(ChallengeDefinition.class)
+                .list();
+    }
+
+    /** Faits de l'athlete sur {@code [from, to[}, jours comptes au fuseau {@code zone}. */
+    public PeriodStats periodStats(UUID userId, Instant from, Instant to, ZoneId zone) {
+        return jdbcClient.sql("""
+                        SELECT
+                          (SELECT COUNT(*) FROM workout_sessions
+                            WHERE athlete_id = :id AND performed_at >= :from AND performed_at < :to) AS sessions,
+                          (SELECT COUNT(DISTINCT (performed_at AT TIME ZONE :zone)::date) FROM workout_sessions
+                            WHERE athlete_id = :id AND performed_at >= :from AND performed_at < :to) AS training_days,
+                          (SELECT COUNT(*) FROM session_sets ss JOIN workout_sessions ws ON ws.id = ss.session_id
+                            WHERE ws.athlete_id = :id AND ws.performed_at >= :from AND ws.performed_at < :to) AS sets,
+                          (SELECT FLOOR(COALESCE(SUM(ss.weight_kg * ss.reps), 0))::bigint
+                            FROM session_sets ss JOIN workout_sessions ws ON ws.id = ss.session_id
+                            WHERE ws.athlete_id = :id AND ws.performed_at >= :from AND ws.performed_at < :to) AS volume_kg
+                        """)
+                .param("id", userId)
+                .param("from", OffsetDateTime.ofInstant(from, ZoneOffset.UTC))
+                .param("to", OffsetDateTime.ofInstant(to, ZoneOffset.UTC))
+                .param("zone", zone.getId())
+                .query(PeriodStats.class)
+                .single();
+    }
+
+    public List<Completion> completions(UUID userId) {
+        return jdbcClient.sql("SELECT challenge_id, period_start, completed_at"
+                        + " FROM user_challenge_completions WHERE user_id = :id")
+                .param("id", userId)
+                .query(Completion.class)
+                .list();
+    }
+
+    /** Enregistre la reussite d'un defi pour une periode ; sans effet si elle l'est deja. */
+    public void completeIfAbsent(UUID userId, UUID challengeId, LocalDate periodStart) {
+        jdbcClient.sql("INSERT INTO user_challenge_completions (user_id, challenge_id, period_start)"
+                        + " VALUES (:user, :challenge, :start) ON CONFLICT DO NOTHING")
+                .param("user", userId)
+                .param("challenge", challengeId)
+                .param("start", periodStart)
+                .update();
     }
 }
