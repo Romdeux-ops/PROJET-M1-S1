@@ -100,6 +100,28 @@ renseigner `VITE_PUBLIC_URL=http://<ip>:5173` dans `.env.local`, et ajouter cett
 `CORS_ALLOWED_ORIGINS` côté backend. En production, laisser `VITE_PUBLIC_URL` vide : l'adresse du site est
 utilisée.
 
+## Mode hors ligne et installation (PWA)
+
+L'application est installable (manifeste, icônes) et consultable sans réseau. Le service worker
+(`vite-plugin-pwa`, configuré dans `vite.config.ts`) n'existe **que dans le build de production** :
+
+```bash
+npm run build && npm run preview   # http://localhost:5173 (même port que `dev`, requis par le CORS du backend)
+```
+
+Puis, dans Chrome : DevTools → Application → Service Workers → cocher **Offline**, ou couper le Wi-Fi.
+Le bouton « Installer » apparaît dans la barre d'adresse.
+
+- **Coque de l'application** : précachée, elle s'ouvre sans réseau.
+- **Données** : seules les lectures de consultation sont gardées (`training`, `planning`, `programs`,
+  `gamification`, `stats`, `catalog`, `nutrition`, profil), 7 jours, stratégie _réseau d'abord_. Jamais la
+  messagerie, les notifications, les notes du coach ni l'authentification.
+- **Confidentialité** : le cache est indexé par adresse, pas par utilisateur ; il est donc **vidé à la
+  déconnexion et au changement de compte** (`src/lib/offline.ts`).
+- **Écritures** : impossibles hors connexion. Elles échouent tout de suite avec un message clair plutôt que
+  de partir seules au retour du réseau.
+- **Mises à jour** : une nouvelle version est proposée dans un message, jamais appliquée d'office.
+
 ## Ajouter une fonctionnalite en 5 etapes
 
 Exemple : la liste des programmes dans `features/program`.
