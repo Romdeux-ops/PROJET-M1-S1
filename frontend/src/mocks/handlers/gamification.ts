@@ -48,7 +48,7 @@ function xpForLevel(level: number) {
   return 50 * (level - 1) ** 2
 }
 
-/** Memes defis que la migration V19. */
+/** Memes defis que la migration V20. */
 const CHALLENGES: Array<
   Pick<Challenge, 'code' | 'name' | 'description' | 'metric' | 'period' | 'target'>
 > = [

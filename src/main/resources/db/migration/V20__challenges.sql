@@ -1,5 +1,5 @@
 -- =============================================================================
--- V19 : defis de la gamification
+-- V20 : defis de la gamification
 --
 -- Un defi fixe une cible sur une periode (semaine ou mois civil) : « 3 seances »,
 -- « 5 000 kg de volume »... La progression se derive des faits d'entrainement de la
