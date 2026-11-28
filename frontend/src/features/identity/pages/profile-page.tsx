@@ -109,6 +109,7 @@ function ProfileCard({ fullName }: { fullName: string }) {
             type="button"
             size="icon-sm"
             variant="secondary"
+            aria-label="Changer la photo de profil"
             className="absolute -right-1 -bottom-1 rounded-full shadow"
             disabled={uploadAvatar.isPending}
             onClick={() => fileInputRef.current?.click()}

@@ -42,7 +42,7 @@ export function CompleteSessionForm({
         Choisissez la séance de votre carnet d'entraînement correspondant à ce qui a été réalisé.
       </p>
       <Select value={workoutSessionId} onValueChange={setWorkoutSessionId}>
-        <SelectTrigger className="w-full">
+        <SelectTrigger className="w-full" aria-label="Séance réalisée">
           <SelectValue placeholder="Choisir une séance" />
         </SelectTrigger>
         <SelectContent>

@@ -42,7 +42,7 @@ export function ExerciseFiltersBar({
           onChange({ ...filters, muscleGroupId: value === ALL ? undefined : value })
         }
       >
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="w-[180px]" aria-label="Filtrer par muscle">
           <SelectValue placeholder="Muscle" />
         </SelectTrigger>
         <SelectContent>
@@ -61,7 +61,7 @@ export function ExerciseFiltersBar({
           onChange({ ...filters, tagId: value === ALL ? undefined : value })
         }
       >
-        <SelectTrigger className="w-[160px]">
+        <SelectTrigger className="w-[160px]" aria-label="Filtrer par tag">
           <SelectValue placeholder="Tag" />
         </SelectTrigger>
         <SelectContent>
@@ -83,7 +83,7 @@ export function ExerciseFiltersBar({
           })
         }
       >
-        <SelectTrigger className="w-[160px]">
+        <SelectTrigger className="w-[160px]" aria-label="Filtrer par difficulté">
           <SelectValue placeholder="Difficulté" />
         </SelectTrigger>
         <SelectContent>

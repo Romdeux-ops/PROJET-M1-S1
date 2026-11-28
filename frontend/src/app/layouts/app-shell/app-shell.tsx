@@ -25,6 +25,12 @@ export function AppShell() {
 
   return (
     <div className="relative flex min-h-dvh">
+      <a
+        href="#contenu"
+        className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg transition-transform focus:translate-y-0 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+      >
+        Aller au contenu
+      </a>
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute -top-32 right-[8%] size-[28rem] animate-float rounded-full bg-primary/10 blur-3xl" />
         <div className="absolute bottom-[-8rem] left-[22%] size-[26rem] animate-float-slow rounded-full bg-chart-2/10 blur-3xl" />
@@ -38,7 +44,7 @@ export function AppShell() {
         <Topbar />
         <OfflineBanner />
         <InstallBanner />
-        <main className="flex-1">
+        <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 8 }}

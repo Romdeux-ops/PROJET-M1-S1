@@ -21,7 +21,7 @@ export function ExerciseProgressionChart() {
   return (
     <div className="space-y-4">
       <Select value={exerciseId} onValueChange={setExerciseId}>
-        <SelectTrigger className="w-full sm:w-64">
+        <SelectTrigger className="w-full sm:w-64" aria-label="Exercice à afficher">
           <SelectValue placeholder="Choisir un exercice" />
         </SelectTrigger>
         <SelectContent>

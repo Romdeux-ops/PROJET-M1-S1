@@ -35,9 +35,12 @@
   --muted-foreground: oklch(0.5 0.025 265);
   --accent: oklch(0.95 0.035 var(--hue));
   --accent-foreground: oklch(0.38 0.16 var(--hue));
-  --destructive: oklch(0.62 0.23 17);
-  --success: oklch(0.68 0.16 160);
+  /* Texte compris : succes et erreur restent lisibles (>= 4.5:1) sur blanc et sur leur teinte a 15 %.
+     Le jaune d'avertissement sert aux remplissages ; son texte utilise --warning-text. */
+  --destructive: oklch(0.5 0.2 17);
+  --success: oklch(0.47 0.12 160);
   --warning: oklch(0.8 0.16 80);
+  --warning-text: oklch(0.45 0.1 80);
 
   --border: oklch(0.92 0.01 265);
   --input: oklch(0.9 0.012 265);
@@ -86,6 +89,7 @@
   --destructive: oklch(0.68 0.21 17);
   --success: oklch(0.74 0.15 160);
   --warning: oklch(0.82 0.15 80);
+  --warning-text: var(--warning);
 
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 13%);
@@ -148,6 +152,7 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

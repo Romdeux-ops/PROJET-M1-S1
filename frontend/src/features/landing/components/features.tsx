@@ -31,7 +31,7 @@ function SetRow({ index, kg, reps }: { index: number; kg: number; reps: number }
         {kg} kg × {reps}
         {last && (
           <motion.span
-            className="rounded-full bg-warning/20 px-2 py-0.5 text-[10px] font-bold tracking-wider text-warning"
+            className="rounded-full bg-warning/20 px-2 py-0.5 text-[10px] font-bold tracking-wider text-warning-text"
             initial={animated ? { scale: 0, rotate: -24 } : false}
             whileInView={{ scale: 1, rotate: 0 }}
             viewport={{ once: true }}

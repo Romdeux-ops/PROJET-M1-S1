@@ -154,8 +154,8 @@ function FollowAction({ profile }: { profile: PublicCoachProfile }) {
       return (
         <div className="space-y-3 text-center">
           <p className="flex items-center justify-center gap-2 text-sm font-medium">
-            <Hourglass className="size-4 text-warning" /> Demande envoyée, en attente de la réponse
-            du coach.
+            <Hourglass className="size-4 text-warning-text" /> Demande envoyée, en attente de la
+            réponse du coach.
           </p>
           <Button
             type="button"
