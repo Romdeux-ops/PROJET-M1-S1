@@ -2,7 +2,9 @@ package com.fitcoach.stats.service;
 
 import com.fitcoach.stats.api.AthleteActivity;
 import com.fitcoach.stats.repository.StatsQueries;
+import com.fitcoach.stats.dto.WeeklyAdherencePoint;
 import com.fitcoach.stats.repository.StatsQueries.DailyActivity;
+import com.fitcoach.stats.repository.StatsQueries.VolumeComparison;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -35,5 +37,26 @@ class JpaAthleteActivity implements AthleteActivity {
         List<LocalDate> latest = statsQueries.recentTrainingDays(athleteId, zone, today, 1);
         LocalDate lastSessionDate = latest.isEmpty() ? null : latest.get(0);
         return new Snapshot(sessions, lastSessionDate, statsService.streak(athleteId).currentStreakDays());
+    }
+
+    @Override
+    public Progress progress(UUID athleteId, int weeks) {
+        ZoneId zone = clock.getZone();
+        LocalDate to = LocalDate.now(clock);
+        int days = weeks * 7;
+        LocalDate from = to.minusDays(days - 1L);
+        LocalDate previousFrom = from.minusDays(days);
+
+        List<DailyActivity> daily = statsQueries.dailyActivity(athleteId, zone, from, to);
+        VolumeComparison volume = statsQueries.volumeComparison(athleteId, zone, previousFrom, from, to);
+        List<WeeklyAdherencePoint> adherence = statsQueries.weeklyAdherence(athleteId, from, to);
+        return new Progress(
+                daily.stream().mapToInt(DailyActivity::sessions).sum(),
+                (int) daily.stream().filter(day -> day.sessions() > 0).count(),
+                volume.recent(),
+                volume.previous(),
+                adherence.stream().mapToInt(WeeklyAdherencePoint::planned).sum(),
+                adherence.stream().mapToInt(WeeklyAdherencePoint::done).sum(),
+                statsService.streak(athleteId).currentStreakDays());
     }
 }
