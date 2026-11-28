@@ -100,6 +100,24 @@ renseigner `VITE_PUBLIC_URL=http://<ip>:5173` dans `.env.local`, et ajouter cett
 `CORS_ALLOWED_ORIGINS` côté backend. En production, laisser `VITE_PUBLIC_URL` vide : l'adresse du site est
 utilisée.
 
+## Accessibilité
+
+Trois garde-fous automatiques, du plus rapide au plus complet :
+
+- **Contrastes** : `src/styles/palette-contrast.test.ts` (boutons et dégradés des 4 palettes) et
+  `semantic-contrast.test.ts` (texte grisé, succès, erreur, avertissement, accent ; clair et sombre ; y compris
+  sur les pastilles teintées à 15 %). Un jeton qui passe sous 4,5:1 fait échouer les tests.
+- **Structure** : `src/test/a11y.test.tsx` passe axe-core (WCAG A et AA) sur les principales pages rendues avec
+  leurs données de démonstration : bouton ou liste déroulante sans nom, champ sans étiquette, ARIA invalide.
+  jsdom ne calcule pas les couleurs, le contraste y est donc exclu.
+- **Audit complet dans un vrai navigateur** : injecter `node_modules/axe-core/axe.min.js` dans chaque page
+  (clair et sombre, 4 palettes) mesure aussi le contraste réel. À relancer après un changement de thème.
+
+Règles à retenir : ne jamais atténuer un texte avec `opacity-*` (elle fait tomber le contraste ; utiliser un fond
+ou une couleur de jeton) ; le jaune `--warning` sert aux remplissages, son texte utilise `text-warning-text` ;
+toute liste déroulante hors formulaire a un `aria-label`. Un lien « Aller au contenu » (premier Tab) mène à la
+zone principale.
+
 ## Ajouter une fonctionnalite en 5 etapes
 
 Exemple : la liste des programmes dans `features/program`.

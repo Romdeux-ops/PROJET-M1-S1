@@ -89,7 +89,7 @@ export function ProgramPage() {
               }))
             }
           >
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-[160px]" aria-label="Filtrer par catégorie">
               <SelectValue placeholder="Catégorie" />
             </SelectTrigger>
             <SelectContent>
@@ -111,7 +111,7 @@ export function ProgramPage() {
               }))
             }
           >
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-[160px]" aria-label="Filtrer par niveau">
               <SelectValue placeholder="Niveau" />
             </SelectTrigger>
             <SelectContent>

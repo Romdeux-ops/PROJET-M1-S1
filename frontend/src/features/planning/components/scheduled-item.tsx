@@ -29,7 +29,11 @@ import { RescheduleDialog } from './reschedule-dialog'
 
 const TONES: Record<ScheduledStatus, { icon: LucideIcon; bar: string; chip: string }> = {
   PLANNED: { icon: CalendarClock, bar: 'bg-primary', chip: 'bg-primary/10 text-primary' },
-  PENDING_VALIDATION: { icon: Hourglass, bar: 'bg-warning', chip: 'bg-warning/15 text-warning' },
+  PENDING_VALIDATION: {
+    icon: Hourglass,
+    bar: 'bg-warning',
+    chip: 'bg-warning/15 text-warning-text',
+  },
   DONE: { icon: CheckCircle2, bar: 'bg-success', chip: 'bg-success/15 text-success' },
   SKIPPED: { icon: Ban, bar: 'bg-muted-foreground/40', chip: 'bg-muted text-muted-foreground' },
 }
@@ -49,7 +53,7 @@ export function ScheduledItem({ session }: { session: ScheduledSession }) {
       className={cn(
         'relative flex flex-col gap-3 overflow-hidden rounded-xl border bg-card p-4 pl-5',
         'transition-all hover:border-primary/40 hover:shadow-md sm:flex-row sm:items-center sm:justify-between',
-        session.status === 'SKIPPED' && 'opacity-70',
+        session.status === 'SKIPPED' && 'bg-muted/50',
       )}
     >
       <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1', tone.bar)} />

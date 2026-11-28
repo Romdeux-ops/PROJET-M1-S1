@@ -26,7 +26,8 @@ export function DayRow({ label, date, isToday, isPast, sessions, onAdd }: DayRow
       className={cn(
         'flex flex-col gap-3 rounded-2xl border p-3 sm:flex-row sm:gap-5 sm:p-4',
         isToday ? 'border-primary/50 bg-primary/5 ring-1 ring-primary/30' : 'bg-card/60',
-        isPast && !isToday && 'opacity-75',
+        // Jour passe : fond attenue. Jamais d'opacite sur le texte, elle fait tomber le contraste sous 4,5:1.
+        isPast && !isToday && 'bg-muted/50',
       )}
     >
       <div className="flex items-center gap-3 sm:w-28 sm:shrink-0 sm:flex-col sm:items-start sm:gap-1">

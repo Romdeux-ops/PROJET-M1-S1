@@ -11,7 +11,7 @@ const ITEMS: { status: ScheduledStatus; label: string; icon: LucideIcon; tone: s
     status: 'PENDING_VALIDATION',
     label: 'À valider',
     icon: Hourglass,
-    tone: 'text-warning bg-warning/15',
+    tone: 'text-warning-text bg-warning/15',
   },
   { status: 'DONE', label: 'Réalisées', icon: CheckCircle2, tone: 'text-success bg-success/15' },
   { status: 'SKIPPED', label: 'Sautées', icon: Ban, tone: 'text-muted-foreground bg-muted' },
