@@ -126,6 +126,14 @@ Le bouton « Installer » apparaît dans la barre d'adresse.
   le menu utilisateur. Sur Safari iOS, qui n'a pas d'événement d'installation, le bandeau explique le geste
   (Partager, puis « Sur l'écran d'accueil »). Rien n'est affiché si l'application est déjà installée.
 
+## Exports PDF et CSV
+
+Le carnet d'entraînement (CSV, PDF) et chaque programme (PDF) s'exportent depuis le navigateur : rien n'est
+envoyé au serveur. La bibliothèque PDF (`jspdf`) est chargée à la demande, elle n'alourdit pas le premier
+affichage. Les polices PDF standard ne dessinent que le latin : `src/lib/pdf.ts` (`pdfSafe`) remplace ou retire
+les symboles qu'elles ne connaissent pas (étoile, flèche, emoji), faute de quoi **toute** la chaîne s'affiche en
+signes espacés. À appliquer à tout texte saisi par l'utilisateur avant de le passer à jsPDF.
+
 ## Ajouter une fonctionnalite en 5 etapes
 
 Exemple : la liste des programmes dans `features/program`.

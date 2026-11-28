@@ -1,3 +1,5 @@
+import { pdfSafe } from '@/lib/pdf'
+
 import type { TrainingSession } from '../schemas'
 
 function formatDate(iso: string) {
@@ -25,12 +27,14 @@ export async function buildSessionsPdf(sessions: TrainingSession[], owner: strin
   const margin = 40
 
   doc.setFontSize(20)
-  doc.text('Carnet d’entraînement FitCoach', margin, 56)
+  doc.text(pdfSafe('Carnet d’entraînement FitCoach'), margin, 56)
   doc.setFontSize(10)
   doc.setTextColor(110)
   const totalVolume = sessions.reduce((sum, s) => sum + s.totalVolume, 0)
   doc.text(
-    `${owner} · ${sessions.length} séance${sessions.length > 1 ? 's' : ''} · volume total ${formatKg(totalVolume)} · édité le ${formatDate(new Date().toISOString())}`,
+    pdfSafe(
+      `${owner} · ${sessions.length} séance${sessions.length > 1 ? 's' : ''} · volume total ${formatKg(totalVolume)} · édité le ${formatDate(new Date().toISOString())}`,
+    ),
     margin,
     74,
   )
@@ -43,9 +47,11 @@ export async function buildSessionsPdf(sessions: TrainingSession[], owner: strin
   }
 
   for (const session of sessions) {
-    const heading = `${formatDate(session.performedAt)} · ${session.title}${
-      session.durationMinutes ? ` · ${session.durationMinutes} min` : ''
-    }`
+    const heading = pdfSafe(
+      `${formatDate(session.performedAt)} · ${session.title}${
+        session.durationMinutes ? ` · ${session.durationMinutes} min` : ''
+      }`,
+    )
     autoTable(doc, {
       startY: cursor,
       margin: { left: margin, right: margin },
@@ -56,7 +62,7 @@ export async function buildSessionsPdf(sessions: TrainingSession[], owner: strin
           : [
               ['Exercice', 'Série', 'Reps', 'Charge', 'Volume'],
               ...session.sets.map((set) => [
-                set.isPersonalRecord ? `${set.exerciseName} ★` : set.exerciseName,
+                pdfSafe(set.isPersonalRecord ? `${set.exerciseName} (record)` : set.exerciseName),
                 String(set.setNumber),
                 String(set.reps),
                 formatKg(set.weightKg),
@@ -78,7 +84,7 @@ export async function buildSessionsPdf(sessions: TrainingSession[], owner: strin
     if (session.notes) {
       doc.setFontSize(9)
       doc.setTextColor(110)
-      const lines = doc.splitTextToSize(`Notes : ${session.notes}`, 515) as string[]
+      const lines = doc.splitTextToSize(pdfSafe(`Notes : ${session.notes}`), 515) as string[]
       doc.text(lines, margin, cursor + 6)
       doc.setTextColor(0)
       cursor += 6 + lines.length * 11

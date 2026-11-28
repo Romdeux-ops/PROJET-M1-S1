@@ -70,4 +70,22 @@ describe('buildSessionsPdf', () => {
 
     expect(blob.size).toBeGreaterThan(500)
   })
+
+  it('reste lisible quand un nom contient un symbole que la police PDF ne dessine pas', async () => {
+    const blob = await buildSessionsPdf(
+      [
+        {
+          ...session,
+          title: 'Séance ★ du matin 🏃',
+          sets: [{ ...session.sets[0]!, exerciseName: 'Squat ★', isPersonalRecord: true }],
+        },
+      ],
+      'Test User',
+    )
+    // Un caractere non supporte ferait ecrire toute la chaine en UTF-16 (octets nuls entre les lettres).
+    const raw = new TextDecoder('latin1').decode(await blob.arrayBuffer())
+
+    expect(raw).toContain('Squat * \\(record\\)')
+    expect(raw).not.toContain('\u0000S\u0000q')
+  })
 })
