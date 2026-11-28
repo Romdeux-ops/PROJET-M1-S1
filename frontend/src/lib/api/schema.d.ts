@@ -1156,6 +1156,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/gamification/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["challenges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/gamification/badges": {
         parameters: {
             query?: never;
@@ -2283,6 +2299,28 @@ export interface components {
             /** Format: int32 */
             level?: number;
             you?: boolean;
+        };
+        ChallengeResponse: {
+            code?: string;
+            name?: string;
+            description?: string;
+            /** @enum {string} */
+            metric?: "SESSIONS" | "TRAINING_DAYS" | "SETS" | "VOLUME_KG";
+            /** @enum {string} */
+            period?: "WEEK" | "MONTH";
+            /** Format: int64 */
+            target?: number;
+            /** Format: int64 */
+            progress?: number;
+            completed?: boolean;
+            /** Format: date-time */
+            completedAt?: string;
+            /** Format: date */
+            periodStart?: string;
+            /** Format: date */
+            periodEnd?: string;
+            /** Format: int64 */
+            timesCompleted?: number;
         };
         PublicCoachProfileResponse: {
             /** Format: uuid */
@@ -4581,6 +4619,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["LeaderboardEntryResponse"][];
+                };
+            };
+        };
+    };
+    challenges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChallengeResponse"][];
                 };
             };
         };

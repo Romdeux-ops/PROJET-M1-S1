@@ -44,4 +44,13 @@ describe('GamificationPage', () => {
 
     expect(await screen.findByText(/personne n'a encore gagné/i)).toBeInTheDocument()
   })
+
+  it('présente les défis de la période avec leur avancement', async () => {
+    renderWithProviders(<GamificationPage />)
+
+    expect(await screen.findByText('Trois dans la semaine')).toBeInTheDocument()
+    expect(screen.getByText('Cinq tonnes')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Ce mois-ci' })).toBeInTheDocument()
+    expect(screen.getAllByRole('progressbar').length).toBeGreaterThan(6)
+  })
 })

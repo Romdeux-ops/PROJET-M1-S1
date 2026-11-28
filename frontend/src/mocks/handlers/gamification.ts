@@ -1,6 +1,11 @@
 import { http, HttpResponse } from 'msw'
 
-import type { Badge, GamificationProfile, LeaderboardEntry } from '@/features/gamification/schemas'
+import type {
+  Badge,
+  Challenge,
+  GamificationProfile,
+  LeaderboardEntry,
+} from '@/features/gamification/schemas'
 
 import { db, userFromRequest } from '../db'
 import { networkDelay, problem } from '../utils'
@@ -43,7 +48,113 @@ function xpForLevel(level: number) {
   return 50 * (level - 1) ** 2
 }
 
+/** Memes defis que la migration V19. */
+const CHALLENGES: Array<
+  Pick<Challenge, 'code' | 'name' | 'description' | 'metric' | 'period' | 'target'>
+> = [
+  {
+    code: 'WEEK_3_SESSIONS',
+    name: 'Trois dans la semaine',
+    description: 'Enregistrer 3 séances cette semaine.',
+    metric: 'SESSIONS',
+    period: 'WEEK',
+    target: 3,
+  },
+  {
+    code: 'WEEK_4_DAYS',
+    name: 'Quatre jours actifs',
+    description: 'S’entraîner 4 jours différents cette semaine.',
+    metric: 'TRAINING_DAYS',
+    period: 'WEEK',
+    target: 4,
+  },
+  {
+    code: 'WEEK_40_SETS',
+    name: 'Quarante séries',
+    description: 'Réaliser 40 séries cette semaine.',
+    metric: 'SETS',
+    period: 'WEEK',
+    target: 40,
+  },
+  {
+    code: 'WEEK_5T',
+    name: 'Cinq tonnes',
+    description: 'Soulever 5 000 kg de volume cette semaine.',
+    metric: 'VOLUME_KG',
+    period: 'WEEK',
+    target: 5000,
+  },
+  {
+    code: 'MONTH_12_SESSIONS',
+    name: 'Douze séances',
+    description: 'Enregistrer 12 séances ce mois-ci.',
+    metric: 'SESSIONS',
+    period: 'MONTH',
+    target: 12,
+  },
+  {
+    code: 'MONTH_25T',
+    name: 'Vingt-cinq tonnes',
+    description: 'Soulever 25 000 kg de volume ce mois-ci.',
+    metric: 'VOLUME_KG',
+    period: 'MONTH',
+    target: 25000,
+  },
+]
+
+function isoDay(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+function periodBounds(period: 'WEEK' | 'MONTH', now = new Date()) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  if (period === 'MONTH') {
+    return {
+      start: new Date(today.getFullYear(), today.getMonth(), 1),
+      end: new Date(today.getFullYear(), today.getMonth() + 1, 1),
+    }
+  }
+  const start = new Date(today)
+  start.setDate(today.getDate() - ((today.getDay() + 6) % 7))
+  const end = new Date(start)
+  end.setDate(start.getDate() + 7)
+  return { start, end }
+}
+
+function mockChallenges(): Challenge[] {
+  return CHALLENGES.map((challenge) => {
+    const { start, end } = periodBounds(challenge.period)
+    const inPeriod = db.sessions.filter((s) => {
+      const performed = new Date(s.performedAt)
+      return performed >= start && performed < end
+    })
+    const value = {
+      SESSIONS: inPeriod.length,
+      TRAINING_DAYS: new Set(inPeriod.map((s) => isoDay(new Date(s.performedAt)))).size,
+      SETS: inPeriod.reduce((sum, s) => sum + s.sets.length, 0),
+      VOLUME_KG: Math.floor(inPeriod.reduce((sum, s) => sum + s.totalVolume, 0)),
+    }[challenge.metric]
+    const completed = value >= challenge.target
+    return {
+      ...challenge,
+      progress: value,
+      completed,
+      completedAt: completed ? new Date().toISOString() : null,
+      periodStart: isoDay(start),
+      periodEnd: isoDay(end),
+      timesCompleted: completed ? 1 : 0,
+    }
+  })
+}
+
 export const gamificationHandlers = [
+  http.get('*/api/gamification/challenges', async ({ request }) => {
+    await networkDelay()
+    if (!userFromRequest(request)) return problem(401, 'Session invalide.')
+    return HttpResponse.json(mockChallenges())
+  }),
+
   http.get('*/api/gamification/me', async ({ request }) => {
     await networkDelay()
     const user = userFromRequest(request)

@@ -28,3 +28,26 @@ export interface LeaderboardEntry {
   /** Vrai pour la ligne de l'utilisateur connecte. */
   you: boolean
 }
+
+export type ChallengeMetric = 'SESSIONS' | 'TRAINING_DAYS' | 'SETS' | 'VOLUME_KG'
+export type ChallengePeriod = 'WEEK' | 'MONTH'
+
+/** Un defi de la periode en cours (GET /api/gamification/challenges). */
+export interface Challenge {
+  code: string
+  name: string
+  description: string
+  metric: ChallengeMetric
+  period: ChallengePeriod
+  target: number
+  /** Valeur atteinte sur la periode ; peut depasser la cible. */
+  progress: number
+  completed: boolean
+  completedAt: string | null
+  /** Premier jour de la periode (ISO yyyy-mm-dd). */
+  periodStart: string
+  /** Premier jour de la periode suivante (borne exclusive). */
+  periodEnd: string
+  /** Nombre de periodes ou le defi a deja ete reussi. */
+  timesCompleted: number
+}

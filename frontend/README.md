@@ -249,6 +249,7 @@ Contrats consommes par le front a ce jour :
 | PATCH   | `/api/messaging/conversations/{id}/read`                     | 204 (messages recus uniquement)                                                                                                                        |
 | GET     | `/api/gamification/me`                                       | `GamificationProfile` (XP, niveau, badges obtenus ou verrouilles)                                                                                      |
 | GET     | `/api/gamification/badges`                                   | `Badge[]` (catalogue, `awardedAt` nul)                                                                                                                 |
+| GET     | `/api/gamification/challenges`                               | `Challenge[]` (défis de la semaine et du mois en cours, avancement dérivé des séances)                                                                 |
 | GET     | `/api/gamification/leaderboard`                              | `LeaderboardEntry[]` (top 20 + ligne de l'utilisateur, `you`)                                                                                          |
 | POST    | `/api/ai/program-generation`                                 | `GeneratedProgram` (brouillon sans ecriture en base ; `source` RULES ou CLAUDE, `variant` fait tourner les regles ; 503 si `strategy=claude` sans cle) |
 
