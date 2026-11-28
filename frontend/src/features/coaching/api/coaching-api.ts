@@ -2,6 +2,7 @@ import { api, postMultipart, unwrap } from '@/lib/api/client'
 import type { SessionUser } from '@/lib/auth/session'
 
 import type {
+  AthleteComparison,
   AthleteOverview,
   CoachNote,
   CoachPost,
@@ -26,6 +27,7 @@ import type {
  *   GET    /api/coaching/invitations/received              -> Invitation[]    (role ATHLETE)
  *   POST   /api/coaching/invitations/received/{coachId}/accept  -> 204        (relation ACTIVE)
  *   POST   /api/coaching/invitations/received/{coachId}/decline -> 204
+ *   GET    /api/coaching/comparison?weeks=4                -> AthleteComparison (athletes actifs du coach, role COACH)
  *   GET    /api/coaching/athletes/{athleteId}/overview     -> AthleteOverview (coach de la relation active)
  *   GET    /api/coaching/athletes/{athleteId}/notes        -> PageResponse<CoachNote> (auteur uniquement, jamais l'athlete)
  *   POST   /api/coaching/athletes/{athleteId}/notes        -> CoachNote (201, relation active)
@@ -47,6 +49,10 @@ import type {
  *   DELETE /api/coaching/posts/{postId}                    -> 204              (auteur uniquement)
  */
 export const coachingApi = {
+  comparison: (weeks: number) =>
+    unwrap(
+      api.GET('/api/coaching/comparison', { params: { query: { weeks } } }),
+    ) as Promise<AthleteComparison>,
   inviteAthlete: (input: InviteAthleteInput) =>
     unwrap(api.POST('/api/coaching/athletes', { body: input })) as Promise<Invitation>,
   listAthletes: () => unwrap(api.GET('/api/coaching/athletes')) as Promise<SessionUser[]>,

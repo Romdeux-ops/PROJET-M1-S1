@@ -1364,6 +1364,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/coaching/comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["compare"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/coaching/coaches": {
         parameters: {
             query?: never;
@@ -2516,6 +2532,39 @@ export interface components {
             bio?: string;
             /** @enum {string} */
             viewerStatus?: "ANONYMOUS" | "SELF" | "NOT_ATHLETE" | "NONE" | "REQUESTED" | "INVITED" | "ACTIVE";
+        };
+        Athlete: {
+            /** Format: uuid */
+            id?: string;
+            firstName?: string;
+            lastName?: string;
+            avatarUrl?: string;
+        };
+        AthleteComparisonResponse: {
+            /** Format: int32 */
+            weeks?: number;
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            athletes?: components["schemas"]["Row"][];
+        };
+        Row: {
+            athlete?: components["schemas"]["Athlete"];
+            /** Format: int32 */
+            sessions?: number;
+            /** Format: int32 */
+            trainingDays?: number;
+            volumeKg?: number;
+            previousVolumeKg?: number;
+            /** Format: int32 */
+            plannedSessions?: number;
+            /** Format: int32 */
+            doneSessions?: number;
+            /** Format: int32 */
+            adherencePercent?: number;
+            /** Format: int32 */
+            currentStreakDays?: number;
         };
         AthleteOverviewResponse: {
             athlete?: components["schemas"]["UserSummary"];
@@ -5100,6 +5149,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["InvitationResponse"][];
+                };
+            };
+        };
+    };
+    compare: {
+        parameters: {
+            query?: {
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AthleteComparisonResponse"];
                 };
             };
         };

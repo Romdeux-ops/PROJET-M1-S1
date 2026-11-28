@@ -11,6 +11,7 @@ import { initials } from '@/lib/utils'
 
 import { PendingValidationsPanel } from '@/features/planning'
 
+import { AthleteComparisonPanel } from '../components/athlete-comparison-panel'
 import { AthleteDetail } from '../components/athlete-detail'
 import { EndRelationDialog } from '../components/end-relation-dialog'
 import { InviteAthleteForm } from '../components/invite-athlete-form'
@@ -103,6 +104,7 @@ function CoachView() {
           </CardContent>
         </Card>
       </div>
+      <AthleteComparisonPanel />
       {selectedAthlete && (
         <AthleteDetail
           key={selectedAthlete.id}

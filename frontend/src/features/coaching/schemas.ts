@@ -96,3 +96,33 @@ export interface AthleteOverview {
   pendingValidations: number
   upcomingSessions: UpcomingSession[]
 }
+
+/** Un athlete dans la comparaison : identite minimale, jamais l'e-mail. */
+export interface ComparedAthlete {
+  id: string
+  firstName: string
+  lastName: string
+  avatarUrl: string | null
+}
+
+/** Ligne de GET /api/coaching/comparison. */
+export interface AthleteComparisonRow {
+  athlete: ComparedAthlete
+  sessions: number
+  trainingDays: number
+  volumeKg: number
+  /** Volume de la periode precedente, de meme duree : sert a la tendance. */
+  previousVolumeKg: number
+  plannedSessions: number
+  doneSessions: number
+  /** Null quand aucune seance n'etait planifiee. */
+  adherencePercent: number | null
+  currentStreakDays: number
+}
+
+export interface AthleteComparison {
+  weeks: number
+  from: string
+  to: string
+  athletes: AthleteComparisonRow[]
+}

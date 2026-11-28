@@ -12,6 +12,7 @@ export const coachingKeys = {
   all: ['coaching'] as const,
   athletes: () => [...coachingKeys.all, 'athletes'] as const,
   coaches: () => [...coachingKeys.all, 'coaches'] as const,
+  comparison: (weeks: number) => [...coachingKeys.all, 'comparison', weeks] as const,
   sentInvitations: () => [...coachingKeys.all, 'invitations', 'sent'] as const,
   receivedInvitations: () => [...coachingKeys.all, 'invitations', 'received'] as const,
   overview: (athleteId: string) => [...coachingKeys.all, 'overview', athleteId] as const,
@@ -254,5 +255,14 @@ export function useDeclineFollowRequest() {
     mutationFn: (athleteId: string) => coachingApi.declineRequest(athleteId),
     meta: { successMessage: 'Demande refusée' },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: coachingKeys.receivedRequests() }),
+  })
+}
+
+export function useAthleteComparison(weeks: number) {
+  return useQuery({
+    queryKey: coachingKeys.comparison(weeks),
+    queryFn: () => coachingApi.comparison(weeks),
+    // Garde l'affichage precedent pendant le changement de periode : pas de clignotement.
+    placeholderData: (previous) => previous,
   })
 }

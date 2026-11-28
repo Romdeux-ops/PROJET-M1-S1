@@ -108,7 +108,55 @@ function overviewOf(athlete: MockUser): AthleteOverview {
   }
 }
 
+/** Chiffres deterministes : la demo mock n'a pas de seances par athlete. */
+function mockComparisonRow(athleteId: string, index: number) {
+  const user = db.users.find((u) => u.id === athleteId)!
+  const sessions = 3 + ((index * 5) % 9)
+  const volumeKg = sessions * (1100 + index * 140)
+  const planned = 6
+  const done = Math.min(planned, 2 + ((index * 2) % 5))
+  return {
+    athlete: {
+      id: user.id,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      avatarUrl: user.avatarUrl ?? null,
+    },
+    sessions,
+    trainingDays: Math.max(1, sessions - 1),
+    volumeKg,
+    previousVolumeKg: Math.round(volumeKg * (index % 2 === 0 ? 0.85 : 1.2)),
+    plannedSessions: planned,
+    doneSessions: done,
+    adherencePercent: Math.round((done / planned) * 100),
+    currentStreakDays: (index * 3) % 8,
+  }
+}
+
 export const coachingHandlers = [
+  http.get('*/api/coaching/comparison', async ({ request }) => {
+    await networkDelay()
+    const user = userFromRequest(request)
+    if (!user) return problem(401, 'Session invalide.')
+    if (!user.roles.includes('COACH')) return problem(403, 'Réservé aux coachs.')
+    const weeks = Math.min(
+      12,
+      Math.max(1, Number(new URL(request.url).searchParams.get('weeks') ?? 4)),
+    )
+    const to = new Date()
+    const from = new Date(to)
+    from.setDate(to.getDate() - weeks * 7 + 1)
+    const athletes = db.coachAthletes
+      .filter((c) => c.coachId === user.id && c.status === 'ACTIVE')
+      .map((c, index) => mockComparisonRow(c.athleteId, index))
+    return HttpResponse.json({
+      weeks,
+      from: from.toISOString().slice(0, 10),
+      to: to.toISOString().slice(0, 10),
+      athletes,
+    })
+  }),
+
   http.post<never, InviteAthleteInput>('*/api/coaching/athletes', async ({ request }) => {
     await networkDelay()
     const user = userFromRequest(request)
