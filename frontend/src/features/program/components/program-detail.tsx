@@ -1,6 +1,7 @@
 import { Loader2 } from 'lucide-react'
 
 import { useProgram } from '../hooks/use-programs'
+import { ExportProgramButton } from './export-program-button'
 import { ProgramDayList } from './program-day-list'
 import { RatingWidget, StaticStars } from './rating-widget'
 
@@ -13,6 +14,10 @@ export function ProgramDetail({ programId }: { programId: string }) {
 
   return (
     <div className="space-y-4">
+      <div className="flex justify-end">
+        <ExportProgramButton program={program} />
+      </div>
+
       {program.mine && program.shareToken && (
         <p className="rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
           Lien de partage public : <code>/programs/shared/{program.shareToken}</code>

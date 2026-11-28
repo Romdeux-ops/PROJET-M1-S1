@@ -79,6 +79,20 @@ describe('ProgramPage', () => {
     })
   })
 
+  it('permet d’exporter un programme en PDF depuis son détail', async () => {
+    const createObjectURL = vi.fn(() => 'blob:test')
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }))
+    const { user } = renderWithProviders(<ProgramPage />)
+    await screen.findByText('Full body débutant')
+
+    await user.click(screen.getAllByRole('button', { name: /voir/i })[0]!)
+    await user.click(await screen.findByRole('button', { name: /exporter en pdf/i }))
+
+    expect(await screen.findByText('Programme exporté en PDF')).toBeInTheDocument()
+    expect(createObjectURL).toHaveBeenCalledOnce()
+    vi.unstubAllGlobals()
+  })
+
   it('ne propose pas la visibilité "Mes athlètes" à un athlète', async () => {
     const { user } = renderWithProviders(<ProgramPage />)
     await screen.findByText('Full body débutant')

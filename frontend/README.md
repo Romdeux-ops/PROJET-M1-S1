@@ -100,6 +100,14 @@ renseigner `VITE_PUBLIC_URL=http://<ip>:5173` dans `.env.local`, et ajouter cett
 `CORS_ALLOWED_ORIGINS` côté backend. En production, laisser `VITE_PUBLIC_URL` vide : l'adresse du site est
 utilisée.
 
+## Exports PDF et CSV
+
+Le carnet d'entraînement (CSV, PDF) et chaque programme (PDF) s'exportent depuis le navigateur : rien n'est
+envoyé au serveur. La bibliothèque PDF (`jspdf`) est chargée à la demande, elle n'alourdit pas le premier
+affichage. Les polices PDF standard ne dessinent que le latin : `src/lib/pdf.ts` (`pdfSafe`) remplace ou retire
+les symboles qu'elles ne connaissent pas (étoile, flèche, emoji), faute de quoi **toute** la chaîne s'affiche en
+signes espacés. À appliquer à tout texte saisi par l'utilisateur avant de le passer à jsPDF.
+
 ## Ajouter une fonctionnalite en 5 etapes
 
 Exemple : la liste des programmes dans `features/program`.
