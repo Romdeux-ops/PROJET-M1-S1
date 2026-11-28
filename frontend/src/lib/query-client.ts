@@ -18,13 +18,19 @@ export function createQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
+        // Hors connexion on tente quand meme la requete : le service worker repond depuis son cache.
+        networkMode: 'offlineFirst',
         staleTime: 30_000,
         refetchOnWindowFocus: false,
         retry: (failureCount, error) => {
           if (error instanceof ApiError && error.isClientError) return false
+          if (!navigator.onLine) return false
           return failureCount < 2
         },
       },
+      // Une ecriture hors connexion echoue tout de suite (message clair) au lieu de rester en attente
+      // puis de partir seule, sans prevenir, a la reconnexion.
+      mutations: { networkMode: 'always' },
     },
     mutationCache: new MutationCache({
       onSuccess: (_data, _vars, _ctx, mutation) => {

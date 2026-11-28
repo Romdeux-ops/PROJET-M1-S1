@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+import { purgeOfflineData } from '@/lib/offline'
+
 export type Role = 'ATHLETE' | 'COACH' | 'ADMIN'
 
 export interface SessionUser {
@@ -22,12 +24,19 @@ interface SessionState {
 
 export const useSession = create<SessionState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       token: null,
       user: null,
-      setSession: (token, user) => set({ token, user }),
+      setSession: (token, user) => {
+        // Autre compte que le precedent : ses donnees gardees hors connexion ne doivent pas suivre.
+        if (get().user?.id !== user.id) void purgeOfflineData()
+        set({ token, user })
+      },
       setUser: (user) => set({ user }),
-      logout: () => set({ token: null, user: null }),
+      logout: () => {
+        void purgeOfflineData()
+        set({ token: null, user: null })
+      },
     }),
     { name: 'fitcoach-session' },
   ),
