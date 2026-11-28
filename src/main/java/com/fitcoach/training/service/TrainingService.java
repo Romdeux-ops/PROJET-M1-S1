@@ -82,7 +82,8 @@ public class TrainingService {
         requireNotInFuture(request.performedAt());
         WorkoutSession session = new WorkoutSession(athleteId, request.title(), request.performedAt());
         applyFields(session, request);
-        SessionResponse response = toResponse(sessionRepository.save(session));
+        // Ecriture immediate : la gamification lit en SQL natif et doit voir la nouvelle seance.
+        SessionResponse response = toResponse(sessionRepository.saveAndFlush(session));
         achievements.evaluate(athleteId);
         return response;
     }
@@ -115,7 +116,7 @@ public class TrainingService {
                 session.getId(), request.exerciseId(), position, request.setNumber(), request.reps(), request.weightKg());
         set.setRpe(request.rpe());
         set.setRestSeconds(request.restSeconds());
-        sessionSetRepository.save(set);
+        sessionSetRepository.saveAndFlush(set);
 
         personalRecordService.recompute(athleteId, Set.of(request.exerciseId()));
         achievements.evaluate(athleteId);

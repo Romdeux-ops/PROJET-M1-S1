@@ -47,18 +47,21 @@ public class GamificationService implements Achievements {
     private final GamificationQueries queries;
     private final UserDirectory userDirectory;
     private final Clock clock;
+    private final ChallengeService challengeService;
 
     public GamificationService(
             BadgeRepository badgeRepository,
             UserBadgeRepository userBadgeRepository,
             GamificationQueries queries,
             UserDirectory userDirectory,
-            Clock clock) {
+            Clock clock,
+            ChallengeService challengeService) {
         this.badgeRepository = badgeRepository;
         this.userBadgeRepository = userBadgeRepository;
         this.queries = queries;
         this.userDirectory = userDirectory;
         this.clock = clock;
+        this.challengeService = challengeService;
     }
 
     /** Niveau L des que l'experience atteint {@code 50 * (L-1)^2} : 0, 50, 200, 450... */
@@ -139,6 +142,7 @@ public class GamificationService implements Achievements {
                 userBadgeRepository.awardIfAbsent(userId, badge.getId());
             }
         }
+        challengeService.evaluate(userId);
     }
 
     private static boolean isEarned(Badge badge, Counters counters, int longestStreak) {
