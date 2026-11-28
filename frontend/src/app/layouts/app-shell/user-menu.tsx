@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { LogOut, Monitor, Moon, Sun, UserRound } from 'lucide-react'
+import { Download, LogOut, Monitor, Moon, Sun, UserRound } from 'lucide-react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useLogout } from '@/features/identity'
 import { ROLE_LABELS, useSession } from '@/lib/auth/session'
+import { useInstallPrompt } from '@/lib/install-prompt'
 import { type Theme, useTheme } from '@/lib/theme'
 import { initials } from '@/lib/utils'
 
@@ -28,6 +29,7 @@ export function UserMenu() {
   const theme = useTheme((s) => s.theme)
   const setTheme = useTheme((s) => s.setTheme)
   const logout = useLogout()
+  const { canInstall, ios, install } = useInstallPrompt()
   if (!user) return null
 
   const fullName = `${user.firstName} ${user.lastName}`
@@ -63,6 +65,11 @@ export function UserMenu() {
             <UserRound /> Mon profil
           </Link>
         </DropdownMenuItem>
+        {canInstall && !ios && (
+          <DropdownMenuItem onSelect={() => void install()}>
+            <Download /> Installer l&apos;application
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-xs text-muted-foreground">Thème</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>

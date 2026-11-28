@@ -15,6 +15,7 @@ async function enableMocks() {
 function registerOfflineSupport() {
   if (!import.meta.env.PROD || import.meta.env.VITE_ENABLE_MOCKS === 'true') return
   void import('@/lib/pwa').then(({ registerServiceWorker }) => registerServiceWorker())
+  void import('@/lib/install-prompt').then(({ initInstallPrompt }) => initInstallPrompt())
 }
 
 registerOfflineSupport()

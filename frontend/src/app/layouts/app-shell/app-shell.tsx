@@ -6,6 +6,7 @@ import { useSession } from '@/lib/auth/session'
 
 import { CelebrationHost } from './celebration-host'
 import { CommandMenu } from './command-menu'
+import { InstallBanner } from './install-banner'
 import { MobileNav } from './mobile-nav'
 import { OfflineBanner } from './offline-banner'
 import { RouteProgress } from './route-progress'
@@ -36,6 +37,7 @@ export function AppShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
         <OfflineBanner />
+        <InstallBanner />
         <main className="flex-1">
           <motion.div
             key={pathname}
