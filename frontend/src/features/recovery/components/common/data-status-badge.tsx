@@ -10,13 +10,13 @@ interface DataStatusBadgeProps {
 const STATUS_CONFIG = {
   COMPLETE: {
     icon: CheckCircle2,
-    className: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+    className: 'border-emerald-500/20 bg-emerald-500/10 text-success',
     description: 'Les informations attendues par le modèle sont disponibles.',
   },
 
   PARTIAL: {
     icon: AlertTriangle,
-    className: 'border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-400',
+    className: 'border-amber-500/20 bg-amber-500/10 text-warning-text',
     description:
       'Certaines informations sont manquantes ou estimées. Les résultats doivent être interprétés avec prudence.',
   },

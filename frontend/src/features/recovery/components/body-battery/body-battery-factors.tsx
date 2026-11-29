@@ -80,9 +80,7 @@ export function BodyBatteryFactors({ assessment }: BodyBatteryFactorsProps) {
 
           const value = available ? Math.max(0, factor.value ?? 0) : null
 
-          const color = factor.positive
-            ? 'text-emerald-600 dark:text-emerald-400'
-            : 'text-red-600 dark:text-red-400'
+          const color = factor.positive ? 'text-success' : 'text-destructive'
 
           const barColor = factor.positive ? 'bg-emerald-500' : 'bg-red-500'
 

@@ -44,7 +44,7 @@ export function DailyActions({ overview }: DailyActionsProps) {
           </div>
 
           {sleep && (
-            <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
+            <div className="flex items-center gap-2 text-xs text-success">
               <CheckCircle2 className="size-4" />
               Sommeil renseigné
             </div>
