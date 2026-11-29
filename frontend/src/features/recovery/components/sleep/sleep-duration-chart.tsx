@@ -78,7 +78,7 @@ export function SleepDurationChart({ data, targetMinutes }: SleepDurationChartPr
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <svg
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               className="h-auto w-full min-w-[320px]"

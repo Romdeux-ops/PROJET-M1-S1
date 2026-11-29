@@ -40,7 +40,7 @@ export function ExerciseProgressionChart() {
       ) : points.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aucune série enregistrée pour cet exercice.</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-muted-foreground">
               <tr>
