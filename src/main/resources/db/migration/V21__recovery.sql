@@ -1,5 +1,5 @@
 -- =============================================================================
--- V19 : module Recovery
+-- V21 : module Recovery
 --
 -- Suivi du sommeil, reserve energetique, preparation a l'entrainement
 -- et informations complementaires des seances sportives.
