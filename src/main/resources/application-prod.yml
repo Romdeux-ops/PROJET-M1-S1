@@ -1,0 +1,38 @@
+# Profil de production (SPRING_PROFILES_ACTIVE=prod). Aucun secret ici : tout passe par les variables
+# d'environnement (voir doc/deploiement.md). JWT_SECRET est obligatoire et refuse s'il est faible.
+
+spring:
+  jpa:
+    show-sql: false
+
+  flyway:
+    # Jamais de nettoyage de la base en production.
+    clean-disabled: true
+
+# La documentation interactive de l'API (Swagger) n'est pas exposee publiquement.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+server:
+  # Derriere le proxy HTTPS de l'hebergeur : adresse, schema et IP du client viennent de ses en-tetes.
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json,image/svg+xml
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.fitcoach: INFO

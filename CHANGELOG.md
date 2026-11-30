@@ -3,6 +3,14 @@
 Toutes les evolutions notables de FitCoach. Format inspire de
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnement semantique.
 
+## [Non publie]
+
+### Ajouts
+- **Deploiement** : `Dockerfile` (image unique API + application), profil `prod`, `docker-compose.prod.yml`,
+  `render.yaml` et guide `doc/deploiement.md`. L'application est servie par Spring (une seule adresse, pas de CORS) ;
+  en-tetes de securite dont une politique de contenu (CSP), Swagger ferme et aucun compte de demo en production.
+- Plus de mot de passe aleatoire ecrit dans le journal au demarrage ; manifeste servi en `application/manifest+json`.
+
 ## [0.1.3] - 2026-11-30
 
 Version de test pour la relecture de l'equipe (branche `release/v0.1.3`, sans tag). Le schema va de

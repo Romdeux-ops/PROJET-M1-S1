@@ -196,6 +196,19 @@ GitHub ; il sera branche a ce moment-la. La qualite du frontend est controlee
 par `oxlint` et `prettier` dans la CI. Aucun badge de licence n'est affiche
 tant que le depot ne contient pas de fichier `LICENSE`.
 
+## Deploiement
+
+FitCoach se deploie comme **un seul service** : une image Docker (`Dockerfile`) qui contient l'API Spring Boot et
+l'application React, plus une base PostgreSQL. Essai local de la version de production :
+
+```bash
+cp .env.production.example .env.production      # remplir JWT_SECRET et DB_PASSWORD
+docker compose --env-file .env.production -f docker-compose.prod.yml up --build   # http://localhost:8080
+```
+
+`render.yaml` decrit le deploiement sur Render (Blueprint). Variables, limites de l'offre gratuite, liste de
+controle et depannage : [doc/deploiement.md](doc/deploiement.md).
+
 ## Equipe et features majeures
 
 Une feature majeure par etudiant, dans son module (backend `com.fitcoach.<module>`,

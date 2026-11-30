@@ -75,12 +75,28 @@ public class SecurityConfig {
                         .hasAuthority(COACH)
                         .requestMatchers(HttpMethod.POST, "/api/coaching/posts", "/api/coaching/posts/images")
                         .hasAuthority(COACH)
+                        // Application React servie par le meme processus (voir SpaResourceConfig) : ses fichiers et
+                        // ses routes sont publics, l'API (/api/**) reste protegee par le meme anyRequest ci-dessous.
+                        .requestMatchers(SecurityConfig::isPublicPageRequest)
+                        .permitAll()
                         .anyRequest()
                         .authenticated())
+                .headers(headers -> headers
+                        .contentSecurityPolicy(csp -> csp.policyDirectives(ContentSecurityPolicy.policy()))
+                        .referrerPolicy(referrer -> referrer.policy(
+                                org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter
+                                        .ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)))
                 .exceptionHandling(eh -> eh.authenticationEntryPoint(SecurityProblemResponses.authenticationEntryPoint())
                         .accessDeniedHandler(SecurityProblemResponses.accessDeniedHandler()))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
+    }
+
+    /** Lecture (GET ou HEAD) d'une adresse qui n'est pas l'API : fichier ou route de l'application. */
+    private static boolean isPublicPageRequest(jakarta.servlet.http.HttpServletRequest request) {
+        String method = request.getMethod();
+        boolean read = HttpMethod.GET.matches(method) || HttpMethod.HEAD.matches(method);
+        return read && !request.getRequestURI().startsWith("/api/");
     }
 
     @Bean

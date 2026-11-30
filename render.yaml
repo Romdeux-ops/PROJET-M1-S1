@@ -1,0 +1,50 @@
+# Plan de deploiement Render ("Blueprint") : un service web (image unique) + une base PostgreSQL.
+# Mode d'emploi pas a pas : doc/deploiement.md
+
+databases:
+  - name: fitcoach-db
+    databaseName: fitcoach
+    user: fitcoach
+    plan: free
+
+services:
+  - type: web
+    name: fitcoach
+    runtime: docker
+    plan: free
+    # Deploiement automatique a chaque push sur la branche choisie. Pour un rendu, preferer "main" apres
+    # fusion, ou desactiver (autoDeploy: false) et deployer a la main.
+    autoDeploy: true
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      # Genere par Render, aleatoire, jamais visible dans le depot.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: fitcoach-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: fitcoach-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: fitcoach-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: fitcoach-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: fitcoach-db
+          property: password
+      # Coach IA sans cle d'API (generateur a regles).
+      - key: FITCOACH_AI_STRATEGY
+        value: rules
+      # 512 Mo sur l'offre gratuite : on laisse de la marge a la JVM.
+      - key: JAVA_OPTS
+        value: "-XX:MaxRAMPercentage=65 -XX:+ExitOnOutOfMemoryError"
