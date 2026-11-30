@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.time.temporal.ChronoUnit;
 
 @Service
 @Transactional(readOnly = true)
@@ -44,16 +45,37 @@ public class MealLogService {
         this.mealLogItemRepository = mealLogItemRepository;
         this.foodRepository = foodRepository;
     }
-
     @Transactional
+    
     public MealLogResponse createMealLog(
-            UUID userId,
-            MealLogRequest request
+        UUID userId,
+        MealLogRequest request
     ) {
+        Instant consumedAt = request.consumedAt() != null
+                    ? request.consumedAt()
+                : Instant.now();
+
+        Instant minuteStart = consumedAt.truncatedTo(ChronoUnit.MINUTES);
+        Instant minuteEnd = minuteStart.plus(1, ChronoUnit.MINUTES);
+
+        boolean mealAlreadyExists =
+                    mealLogRepository
+                            .existsByUserIdAndConsumedAtGreaterThanEqualAndConsumedAtLessThan(
+                                    userId,
+                                minuteStart,
+                                minuteEnd
+                        );
+
+        if (mealAlreadyExists) {
+                throw new InvalidMealLogException(
+                        "Un repas est déjà enregistré à cette date et à cette heure."
+                );
+        }
+
         MealLog mealLog = new MealLog(
-                userId,
+                    userId,
                 request.mealType(),
-                request.consumedAt(),
+                consumedAt,
                 request.notes()
         );
 

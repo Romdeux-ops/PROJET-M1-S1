@@ -76,9 +76,9 @@ public class RecipeService {
 
     @Transactional
     public RecipeResponse updateRecipe(
-            UUID userId,
-            UUID recipeId,
-            RecipeRequest request
+        UUID userId,
+        UUID recipeId,
+        RecipeRequest request
     ) {
         validateRequest(request);
 
@@ -93,6 +93,10 @@ public class RecipeService {
         );
 
         recipeItemRepository.deleteAllByRecipeId(recipeId);
+
+        // Execute les suppressions SQL avant les nouvelles insertions.
+        recipeItemRepository.flush();
+
         saveRecipeItems(recipeId, request.items());
 
         return toResponse(recipe);

@@ -1,4 +1,3 @@
-
 package com.fitcoach.nutrition.repository;
 
 import com.fitcoach.nutrition.domain.MealLog;
@@ -17,4 +16,10 @@ public interface MealLogRepository extends JpaRepository<MealLog, UUID> {
     );
 
     Optional<MealLog> findByIdAndUserId(UUID id, UUID userId);
+
+    boolean existsByUserIdAndConsumedAtGreaterThanEqualAndConsumedAtLessThan(
+            UUID userId,
+            Instant start,
+            Instant end
+    );
 }
