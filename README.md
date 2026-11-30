@@ -26,7 +26,7 @@ Le frontend React / TypeScript / Tailwind vit dans [`frontend/`](frontend/README
 Version deployee, figee par le tag `v0.1.3`
 ([release GitHub](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.3)). **En ligne :**
 <https://fitcoach-wgig.onrender.com> (offre gratuite : le service s'endort apres ~15 min, la premiere visite
-suivante prend 30 a 60 s). Le detail des changements est dans [CHANGELOG.md](CHANGELOG.md).
+suivante prend plus d'une minute, parfois plusieurs). Le detail des changements est dans [CHANGELOG.md](CHANGELOG.md).
 
 **Prerequis** : JDK 21, Docker Desktop **lance**, Node.js 22 ou plus, Git.
 
@@ -219,7 +219,7 @@ frontend `frontend/src/features/<module>`). Le detail est dans
 | Membre  | Compte GitHub   | Feature majeure                                                                                                                | v0.1.3                                                      |
 | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
 | Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`), socle commun, FitMatch (module `matching`) et mise en ligne                   | Livree                                                      |
-| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach (modules `coaching`, `program`) | Livree                                                      |
+| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach, JWT cote backend, reservation de creneaux (modules `coaching`, `program`, `booking`) | Livree                                                      |
 | Mathieu | `Mathieuleboss` | Nutrition (module `nutrition`) et sommeil / recuperation (module `recovery`)                                                   | Livree (tests ajoutes par l'equipe)                         |
 
 ## Organisation du code

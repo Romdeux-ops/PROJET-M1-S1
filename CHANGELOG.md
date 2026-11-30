@@ -5,8 +5,8 @@ Toutes les evolutions notables de FitCoach. Format inspire de
 
 ## [0.1.3] - 2026-11-30
 
-Version **deployee** : <https://fitcoach-wgig.onrender.com> (tag `v0.1.3`, commit `8817b13`, fusion de la PR #21
-dans `main`). Le schema va de `V1` a `V21`.
+Version **deployee** : <https://fitcoach-wgig.onrender.com> (tag `v0.1.3`, commit `8817b13`, code de la v0.1.3 issu de la
+fusion de la PR #21). Le schema va de `V1` a `V21`.
 
 ### Ajouts
 - **FitMatch** (`matching`, V19, Romain) : rencontres sportives entre athletes et coachs, reservees aux

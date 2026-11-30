@@ -24,8 +24,8 @@ conflits de fusion.
 
 | Membre | Compte GitHub | Feature majeure | État dans la v0.1.3 |
 | --- | --- | --- | --- |
-| Romain | `Romdeux-ops` (propriétaire du dépôt) | Messagerie coach ↔ athlète, socle commun (architecture, JWT, Flyway, outillage frontend), **FitMatch** (rencontres sportives, 18 ans et plus) et **mise en ligne** | **Livrée** : conversation unique par paire, historique paginé par curseur, accusés de lecture, envoi conditionné à une relation active ou à un match FitMatch ; relecture de la version et déploiement sur Render |
-| Youcef | `Krat0s-web` | Portail de coaching | **Livré** : invitations coach → athlète (acceptation, refus, annulation, fin de suivi), notes privées, suivi d'un athlète, publications à images protégées, validation hiérarchique des séances, programmes visibles par les athlètes du coach avec notation, **profil public par QR code et demandes de suivi** (v0.1.2), **défis**, **comparaison des athlètes d'un coach**, **exports PDF/CSV**, **mode hors ligne**, **accessibilité** et **configuration de déploiement** (v0.1.3) |
+| Romain | `Romdeux-ops` (propriétaire du dépôt) | Messagerie coach ↔ athlète, socle commun (architecture, Spring, Flyway, outillage et authentification côté frontend), **FitMatch** (rencontres sportives, 18 ans et plus) et **mise en ligne** | **Livrée** : conversation unique par paire, historique paginé par curseur, accusés de lecture, envoi conditionné à une relation active ou à un match FitMatch ; relecture de la version et déploiement sur Render |
+| Youcef | `Krat0s-web` | Portail de coaching | **Livré** : authentification JWT côté backend, réservation de créneaux (phase 9), passage de FitMatch aux 18 ans et plus, invitations coach → athlète (acceptation, refus, annulation, fin de suivi), notes privées, suivi d'un athlète, publications à images protégées, validation hiérarchique des séances, programmes visibles par les athlètes du coach avec notation, **profil public par QR code et demandes de suivi** (v0.1.2), **défis**, **comparaison des athlètes d'un coach**, **exports PDF/CSV**, **mode hors ligne**, **accessibilité** et **configuration de déploiement** (v0.1.3) |
 | Mathieu | `Mathieuleboss` | Nutrition (plans alimentaires, journal des repas, besoins caloriques, recettes) et **sommeil / récupération** | **Intégrées dans la v0.1.3** : le code est celui de ses branches `feature/nutrition` et `feature/recovery` (commits de `Mathieuleboss`). Ses modules n'avaient aucun test : l'équipe en a ajouté 24 (nutrition et sommeil), qui ont révélé et fait corriger un défaut (modifier une recette échouait) ; l'équipe a aussi renuméroté ses migrations (V17, V18, V21) |
 
 Ce dossier présente l'état réel de la v0.1.3, qui réunit les trois features majeures et qui est **en ligne**.
@@ -36,9 +36,9 @@ Une fonctionnalité supplémentaire (génération de programmes, gamification, n
 
 - Dépôt principal (backend, frontend, documentation) :
   <https://github.com/Romdeux-ops/PROJET-M1-S1>
-- **Release GitHub de la v0.1.3** (tag `v0.1.3`, commit `8817b13`, tête de `main`) :
+- **Release GitHub de la v0.1.3** (tag `v0.1.3`, commit `8817b13` : le code de la v0.1.3, `main` pouvant avancer ensuite) :
   <https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.3>
-- **Application déployée** (même commit) : <https://fitcoach-wgig.onrender.com>
+- **Application déployée** (code de la v0.1.3) : <https://fitcoach-wgig.onrender.com>
 - Version figée par le tag **`v0.1.3`** : `git checkout v0.1.3` donne exactement la version
   livrée et déployée. Les versions précédentes restent disponibles :
   [v0.1.2](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.2) et
@@ -53,8 +53,9 @@ se fusionne sans tests verts (`./gradlew test` et CI frontend).
 **Pull Requests.** La **PR #21** (« release v0.1.3 : toutes les fonctionnalités + déploiement ») a été
 relue par Romain, corrigée (commit `e0c54a0`) puis **fusionnée dans `main`** : elle réunit le contenu des
 PR #7 à #20 (dossier, gamification, rappels, invitations, programmes, génération de programmes,
-intégration continue, corrections, design, FitMatch). Ces PR restent ouvertes à la date du dossier et sont
-à fermer, leur contenu étant déjà dans `main`. Les migrations ont été renumérotées pour s'enchaîner
+intégration continue, corrections, design, FitMatch). Les PR #7, #8, #10, #11, #12, #14 et #15 ont été
+marquées fusionnées avec la PR #21 ; les PR #9, #13, #16, #17, #18, #19 et #20 restent ouvertes à la date du
+dossier et sont à fermer, leur contenu étant déjà dans `main`. Les migrations ont été renumérotées pour s'enchaîner
 (V15 validation, V16 profil public, V17-V18 nutrition, V19 FitMatch, V20 défis, V21 récupération).
 
 ## 3. Le projet et son caractère innovant
@@ -192,7 +193,7 @@ déploiement, puis les corrections de deux relectures. Le schéma de base de don
 | Accessibilité | Audit WCAG AA avec axe-core dans un vrai navigateur (clair, sombre, quatre palettes) : contrastes, noms accessibles, lien « Aller au contenu » ; tests automatiques qui échouent si un défaut revient |
 | Déploiement | Image Docker unique (API + application React servie par Spring), profil de production, `render.yaml`, guide `doc/deploiement.md` |
 
-**Vérifications de la v0.1.3** (2026-11-30) : **298 tests backend** (migrations V1 à V21 sur base neuve) et
+**Vérifications de la v0.1.3** (2026-11-30) : **303 tests backend** (migrations V1 à V21 sur base neuve) et
 **286 tests frontend** verts ; lint, typecheck, Prettier et build propres ; `npm audit` des dépendances de
 production à 0 ; audit d'accessibilité sans défaut ; parcours de 66 pages avec trois rôles sans erreur
 JavaScript ni erreur serveur ; image de production construite et lancée sur une base vide (démarrage,
@@ -266,7 +267,7 @@ Ils s'exécutent à chaque Pull Request concernée. Sur la Pull Request brouillo
 deux workflows (backend et frontend) sont **passés au vert** sur le commit `407cd7c`, celui
 que désigne le tag `v0.1.0`.
 
-**Tests et couverture.** Mesures de la v0.1.0 (2026-11-17), conservées pour comparaison ; la v0.1.3 compte **298 tests backend** et **286 tests frontend** (couverture backend de la v0.1.3 : **56 %** des lignes, mesurée lors de la relecture, plus basse qu'en v0.1.0 car les nouveaux modules sont moins couverts ; couverture frontend non remesurée) :
+**Tests et couverture.** Mesures de la v0.1.0 (2026-11-17), conservées pour comparaison ; la v0.1.3 compte **303 tests backend** et **286 tests frontend** (couverture backend de la v0.1.3, mesurée sur le code de `main` : **84,8 %** des lignes, soit 5 539 sur 6 534, et 65 % des branches, au-dessus des 81 % de la v0.1.0 ; couverture frontend non remesurée) :
 
 | Périmètre | Tests | Couverture (lignes) |
 | --- | --- | --- |
@@ -308,7 +309,7 @@ restent humaines**.
 ## 9. Utiliser, installer et tester la v0.1.3
 
 **En ligne** : <https://fitcoach-wgig.onrender.com> (créer un compte). Sur l'offre gratuite, le service
-s'endort après environ 15 minutes : la première visite suivante prend 30 à 60 secondes.
+s'endort après environ 15 minutes : la première visite suivante prend plus d'une minute, parfois plusieurs.
 
 **En local.** Prérequis : JDK 21, Docker Desktop lancé, Node.js 22 ou plus, Git. Le pas à pas complet, le
 parcours de test et le dépannage sont dans la section « Tester la v0.1.3 » du `README.md`.
@@ -332,17 +333,18 @@ l'installation n'existent que dans la version de production (`build` + `preview`
 
 ## 10. Limites connues et feuille de route
 
-- **Offre gratuite de l'hébergeur** : le service s'endort après ~15 minutes ; les **photos de profil et images
+- **Offre gratuite de l'hébergeur** : le service s'endort après ~15 minutes (réveil : plus d'une minute, parfois plusieurs) ; les **photos de profil et images
   de publications envoyées ne survivent pas à un redémarrage** (pas de disque persistant) ; la base gratuite
   expire au bout de 30 jours (sauvegarde à prévoir) ; 512 Mo de mémoire, suffisant pour une démonstration.
 - **Scores de récupération** : estimations issues de modèles expérimentaux à partir de données déclaratives, sans
   valeur médicale ; un jour recalculé coûte de l'ordre de 0,3 s, d'où la fenêtre d'historique de 90 jours.
 - **FitMatch** : l'âge repose sur la date de naissance déclarée (aucune vérification d'identité) ; les comptes
   de 16-17 ans existants ne sont pas supprimés mais deviennent invisibles et bloqués.
-- **Couverture de tests** : 56 % des lignes côté backend (nouveaux modules moins couverts) ; la nutrition et le
-  sommeil ont des tests d'API (isolation, validations) mais pas de tests unitaires de leurs calculs.
+- **Couverture de tests** : 84,8 % des lignes côté backend ; le point faible est le calcul des scores de
+  récupération (`recovery/service/scoring`, 35,6 %). La nutrition et le sommeil ont des tests d'API (isolation,
+  validations) mais peu de tests unitaires de leurs calculs.
 - **Back-office d'administration** : non réalisé.
-- **Pull Requests #7 à #20** : encore ouvertes, leur contenu est dans `main` (à fermer).
+- **Pull Requests** : les #9, #13, #16, #17, #18, #19 et #20 restent ouvertes, leur contenu est dans `main` (à fermer).
 - **Bases de développement** ayant appliqué l'ancienne `V19__recovery.sql` : `flyway repair` ou base neuve
   (sans effet sur une base de production neuve).
 - **Badges dynamiques** de couverture et de qualité de code : à brancher par le
