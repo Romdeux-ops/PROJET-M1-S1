@@ -1,9 +1,13 @@
 package com.fitcoach.program.service;
 
 import com.fitcoach.catalog.api.ExerciseCatalog;
+import com.fitcoach.coaching.api.CoachRelations;
 import com.fitcoach.common.domain.Positions;
 import com.fitcoach.identity.api.UserDirectory;
 import com.fitcoach.identity.api.UserSummary;
+import com.fitcoach.program.api.ProgramAccess;
+import com.fitcoach.program.api.ProgramDayMismatchException;
+import com.fitcoach.program.api.UnusableProgramException;
 import com.fitcoach.program.domain.Program;
 import com.fitcoach.program.domain.ProgramCategory;
 import com.fitcoach.program.domain.ProgramDay;
@@ -41,7 +45,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class ProgramService {
+public class ProgramService implements ProgramAccess {
 
     private final ProgramRepository programRepository;
     private final ProgramDayRepository programDayRepository;
@@ -49,6 +53,7 @@ public class ProgramService {
     private final ProgramRatingRepository programRatingRepository;
     private final ExerciseCatalog exerciseCatalog;
     private final UserDirectory userDirectory;
+    private final CoachRelations coachRelations;
 
     public ProgramService(
             ProgramRepository programRepository,
@@ -56,13 +61,15 @@ public class ProgramService {
             ProgramExerciseRepository programExerciseRepository,
             ProgramRatingRepository programRatingRepository,
             ExerciseCatalog exerciseCatalog,
-            UserDirectory userDirectory) {
+            UserDirectory userDirectory,
+            CoachRelations coachRelations) {
         this.programRepository = programRepository;
         this.programDayRepository = programDayRepository;
         this.programExerciseRepository = programExerciseRepository;
         this.programRatingRepository = programRatingRepository;
         this.exerciseCatalog = exerciseCatalog;
         this.userDirectory = userDirectory;
+        this.coachRelations = coachRelations;
     }
 
     public Page<ProgramResponse> search(
@@ -70,6 +77,17 @@ public class ProgramService {
         Page<Program> page = programRepository.search(viewerId, mineOnly, category, level, pageable);
         List<ProgramResponse> content = toResponseList(page.getContent(), viewerId);
         return new PageImpl<>(content, pageable, page.getTotalElements());
+    }
+
+    /** Programmes CLIENTS des coachs ayant une relation ACTIVE avec {@code athleteId} (relue a chaque appel). */
+    public Page<ProgramResponse> searchFromMyCoaches(
+            UUID athleteId, ProgramCategory category, ProgramLevel level, Pageable pageable) {
+        List<UUID> coachIds = coachRelations.activeCoachIds(athleteId);
+        if (coachIds.isEmpty()) {
+            return new PageImpl<>(List.of(), pageable, 0);
+        }
+        Page<Program> page = programRepository.searchSharedByOwners(coachIds, category, level, pageable);
+        return new PageImpl<>(toResponseList(page.getContent(), athleteId), pageable, page.getTotalElements());
     }
 
     public ProgramResponse get(UUID programId, UUID viewerId) {
@@ -191,8 +209,11 @@ public class ProgramService {
 
     @Transactional
     public ProgramResponse rate(UUID programId, UUID userId, RatingRequest request) {
-        Program program = programRepository.findById(programId).orElseThrow(ProgramNotFoundException::new);
-        if (program.getVisibility() != ProgramVisibility.PUBLIC) {
+        // Visibilite d'abord (404) : un programme invisible ne doit pas se reveler par une erreur metier.
+        // CLIENTS : relation ACTIVE relue maintenant ; une fois terminee, la note deja donnee reste comptee
+        // dans la moyenne mais ne peut plus etre modifiee.
+        Program program = findVisibleOrThrow(programId, userId);
+        if (program.getVisibility() == ProgramVisibility.PRIVATE) {
             throw new ProgramNotPublicException();
         }
         if (program.isOwnedBy(userId)) {
@@ -215,8 +236,31 @@ public class ProgramService {
         program.setVisibility(request.visibility());
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public void assertCanUse(UUID userId, UUID programId, UUID programDayId) {
+        if (programId == null) {
+            if (programDayId != null) {
+                throw new ProgramDayMismatchException();
+            }
+            return;
+        }
+        Program program = programRepository
+                .findById(programId)
+                .filter(p -> canView(p, userId))
+                .orElseThrow(UnusableProgramException::new);
+        if (programDayId != null
+                && programDayRepository
+                        .findById(programDayId)
+                        .filter(d -> d.getProgramId().equals(program.getId()))
+                        .isEmpty()) {
+            throw new ProgramDayMismatchException();
+        }
+    }
+
+    /** 404 si invisible, puis 403 si visible mais pas a soi (ex. programme CLIENTS de son coach). */
     private Program findOwnedOrThrow(UUID programId, UUID ownerId) {
-        Program program = programRepository.findById(programId).orElseThrow(ProgramNotFoundException::new);
+        Program program = findVisibleOrThrow(programId, ownerId);
         if (!program.isOwnedBy(ownerId)) {
             throw new NotProgramOwnerException();
         }
@@ -225,10 +269,18 @@ public class ProgramService {
 
     private Program findVisibleOrThrow(UUID programId, UUID viewerId) {
         Program program = programRepository.findById(programId).orElseThrow(ProgramNotFoundException::new);
-        if (!program.isVisibleTo(viewerId)) {
+        if (!canView(program, viewerId)) {
             throw new ProgramNotFoundException();
         }
         return program;
+    }
+
+    private boolean canView(Program program, UUID viewerId) {
+        if (program.isOwnedBy(viewerId) || program.getVisibility() == ProgramVisibility.PUBLIC) {
+            return true;
+        }
+        return program.getVisibility() == ProgramVisibility.CLIENTS
+                && coachRelations.isActiveClient(program.getOwnerId(), viewerId);
     }
 
     private ProgramDay findDayOrThrow(UUID dayId, UUID programId) {

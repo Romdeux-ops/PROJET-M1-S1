@@ -20,7 +20,7 @@ export function StatsPage() {
       <PageHeader title="Statistiques" description="Votre progression, séance après séance." />
 
       <div className="space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             icon={Flame}
             label="Série en cours"
@@ -45,7 +45,7 @@ export function StatsPage() {
           />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle>Activité des 7 derniers jours</CardTitle>
@@ -57,7 +57,7 @@ export function StatsPage() {
           <ProgressionScoreCard />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>Volume hebdomadaire</CardTitle>

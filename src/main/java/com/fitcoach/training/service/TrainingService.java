@@ -1,6 +1,8 @@
 package com.fitcoach.training.service;
 
 import com.fitcoach.catalog.api.ExerciseCatalog;
+import com.fitcoach.gamification.api.Achievements;
+import com.fitcoach.program.api.ProgramAccess;
 import com.fitcoach.training.domain.PersonalRecordMetric;
 import com.fitcoach.training.domain.SessionSet;
 import com.fitcoach.training.domain.WorkoutSession;
@@ -10,17 +12,23 @@ import com.fitcoach.training.dto.SessionResponse;
 import com.fitcoach.training.dto.SessionSetRequest;
 import com.fitcoach.training.dto.SessionSetResponse;
 import com.fitcoach.training.exception.InvalidSessionExerciseException;
+import com.fitcoach.training.exception.SessionInFutureException;
 import com.fitcoach.training.exception.SessionNotFoundException;
 import com.fitcoach.training.exception.SessionSetNotFoundException;
 import com.fitcoach.training.repository.PersonalRecordRepository;
 import com.fitcoach.training.repository.PersonalRecordView;
 import com.fitcoach.training.repository.SessionSetRepository;
 import com.fitcoach.training.repository.WorkoutSessionRepository;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import com.fitcoach.training.api.WorkoutChanged;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -31,23 +39,38 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class TrainingService {
 
+    /** Tolere un leger decalage entre l'horloge du client et celle du serveur. */
+    private static final Duration CLOCK_SKEW_TOLERANCE = Duration.ofMinutes(5);
+
     private final WorkoutSessionRepository sessionRepository;
     private final SessionSetRepository sessionSetRepository;
     private final PersonalRecordRepository personalRecordRepository;
     private final PersonalRecordService personalRecordService;
     private final ExerciseCatalog exerciseCatalog;
+    private final Achievements achievements;
+    private final ProgramAccess programAccess;
+    private final Clock clock;
+    private final ApplicationEventPublisher events;
 
     public TrainingService(
             WorkoutSessionRepository sessionRepository,
             SessionSetRepository sessionSetRepository,
             PersonalRecordRepository personalRecordRepository,
             PersonalRecordService personalRecordService,
-            ExerciseCatalog exerciseCatalog) {
+            ExerciseCatalog exerciseCatalog,
+            Achievements achievements,
+            ProgramAccess programAccess,
+            Clock clock,
+            ApplicationEventPublisher events) {
         this.sessionRepository = sessionRepository;
         this.sessionSetRepository = sessionSetRepository;
         this.personalRecordRepository = personalRecordRepository;
         this.personalRecordService = personalRecordService;
         this.exerciseCatalog = exerciseCatalog;
+        this.achievements = achievements;
+        this.programAccess = programAccess;
+        this.clock = clock;
+        this.events = events;
     }
 
     public Page<SessionResponse> listSessions(UUID athleteId, Pageable pageable) {
@@ -61,15 +84,24 @@ public class TrainingService {
 
     @Transactional
     public SessionResponse createSession(UUID athleteId, SessionRequest request) {
+        requireNotInFuture(request.performedAt());
         WorkoutSession session = new WorkoutSession(athleteId, request.title(), request.performedAt());
         applyFields(session, request);
-        return toResponse(sessionRepository.save(session));
+        // Ecriture immediate : la gamification lit en SQL natif et doit voir la nouvelle seance.
+        SessionResponse response = toResponse(sessionRepository.saveAndFlush(session));
+        achievements.evaluate(athleteId);
+        publishChange(athleteId, session.getPerformedAt());
+        return response;
     }
 
     @Transactional
     public SessionResponse updateSession(UUID sessionId, UUID athleteId, SessionRequest request) {
+        requireNotInFuture(request.performedAt());
         WorkoutSession session = findOwnedOrThrow(sessionId, athleteId);
+        Instant before = session.getPerformedAt();
         applyFields(session, request);
+        // Une seance deplacee concerne l'ancienne et la nouvelle date : on part de la plus ancienne.
+        publishChange(athleteId, before.isBefore(session.getPerformedAt()) ? before : session.getPerformedAt());
         return toResponse(session);
     }
 
@@ -79,6 +111,7 @@ public class TrainingService {
         Set<UUID> exerciseIds = sessionSetRepository.findDistinctExerciseIdsBySessionId(session.getId());
         sessionRepository.delete(session);
         personalRecordService.recompute(athleteId, exerciseIds);
+        publishChange(athleteId, session.getPerformedAt());
     }
 
     @Transactional
@@ -93,9 +126,11 @@ public class TrainingService {
                 session.getId(), request.exerciseId(), position, request.setNumber(), request.reps(), request.weightKg());
         set.setRpe(request.rpe());
         set.setRestSeconds(request.restSeconds());
-        sessionSetRepository.save(set);
+        sessionSetRepository.saveAndFlush(set);
 
         personalRecordService.recompute(athleteId, Set.of(request.exerciseId()));
+        achievements.evaluate(athleteId);
+        publishChange(athleteId, session.getPerformedAt());
         return toResponse(session);
     }
 
@@ -108,7 +143,13 @@ public class TrainingService {
                 .orElseThrow(SessionSetNotFoundException::new);
         sessionSetRepository.delete(set);
         personalRecordService.recompute(athleteId, Set.of(set.getExerciseId()));
+        publishChange(athleteId, session.getPerformedAt());
         return toResponse(session);
+    }
+
+    /** Previent les modules abonnes (recuperation) que le carnet a change a partir de ce jour (heure locale). */
+    private void publishChange(UUID athleteId, Instant performedAt) {
+        events.publishEvent(new WorkoutChanged(athleteId, performedAt.atZone(clock.getZone()).toLocalDate()));
     }
 
     public List<PersonalRecordResponse> listPersonalRecords(UUID athleteId) {
@@ -120,7 +161,14 @@ public class TrainingService {
                 .toList();
     }
 
+    private void requireNotInFuture(Instant performedAt) {
+        if (performedAt.isAfter(Instant.now(clock).plus(CLOCK_SKEW_TOLERANCE))) {
+            throw new SessionInFutureException();
+        }
+    }
+
     private void applyFields(WorkoutSession session, SessionRequest request) {
+        programAccess.assertCanUse(session.getAthleteId(), request.programId(), request.programDayId());
         session.setTitle(request.title());
         session.setPerformedAt(request.performedAt());
         session.setDurationMinutes(request.durationMinutes());

@@ -19,15 +19,18 @@ import { Route as AppCatalogRouteImport } from './routes/_app/catalog'
 import { Route as AppCoachingRouteImport } from './routes/_app/coaching'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppGamificationRouteImport } from './routes/_app/gamification'
+import { Route as AppMatchingRouteImport } from './routes/_app/matching'
 import { Route as AppMessagingRouteImport } from './routes/_app/messaging'
 import { Route as AppNutritionRouteImport } from './routes/_app/nutrition'
 import { Route as AppPlanningRouteImport } from './routes/_app/planning'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppProgramRouteImport } from './routes/_app/program'
+import { Route as AppRecoveryRouteImport } from './routes/_app/recovery'
 import { Route as AppStatsRouteImport } from './routes/_app/stats'
 import { Route as AppTrainingRouteImport } from './routes/_app/training'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
+import { Route as CoachCoachIdRouteImport } from './routes/coach.$coachId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -77,6 +80,11 @@ const AppGamificationRoute = AppGamificationRouteImport.update({
   path: '/gamification',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMatchingRoute = AppMatchingRouteImport.update({
+  id: '/matching',
+  path: '/matching',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppMessagingRoute = AppMessagingRouteImport.update({
   id: '/messaging',
   path: '/messaging',
@@ -102,6 +110,11 @@ const AppProgramRoute = AppProgramRouteImport.update({
   path: '/program',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRecoveryRoute = AppRecoveryRouteImport.update({
+  id: '/recovery',
+  path: '/recovery',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStatsRoute = AppStatsRouteImport.update({
   id: '/stats',
   path: '/stats',
@@ -122,6 +135,11 @@ const AuthRegisterRoute = AuthRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => AuthRoute,
 } as any)
+const CoachCoachIdRoute = CoachCoachIdRouteImport.update({
+  id: '/coach/$coachId',
+  path: '/coach/$coachId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -132,15 +150,18 @@ export interface FileRoutesByFullPath {
   '/coaching': typeof AppCoachingRoute
   '/dashboard': typeof AppDashboardRoute
   '/gamification': typeof AppGamificationRoute
+  '/matching': typeof AppMatchingRoute
   '/messaging': typeof AppMessagingRoute
   '/nutrition': typeof AppNutritionRoute
   '/planning': typeof AppPlanningRoute
   '/profile': typeof AppProfileRoute
   '/program': typeof AppProgramRoute
+  '/recovery': typeof AppRecoveryRoute
   '/stats': typeof AppStatsRoute
   '/training': typeof AppTrainingRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
+  '/coach/$coachId': typeof CoachCoachIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -151,15 +172,18 @@ export interface FileRoutesByTo {
   '/coaching': typeof AppCoachingRoute
   '/dashboard': typeof AppDashboardRoute
   '/gamification': typeof AppGamificationRoute
+  '/matching': typeof AppMatchingRoute
   '/messaging': typeof AppMessagingRoute
   '/nutrition': typeof AppNutritionRoute
   '/planning': typeof AppPlanningRoute
   '/profile': typeof AppProfileRoute
   '/program': typeof AppProgramRoute
+  '/recovery': typeof AppRecoveryRoute
   '/stats': typeof AppStatsRoute
   '/training': typeof AppTrainingRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
+  '/coach/$coachId': typeof CoachCoachIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -173,15 +197,18 @@ export interface FileRoutesById {
   '/_app/coaching': typeof AppCoachingRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/gamification': typeof AppGamificationRoute
+  '/_app/matching': typeof AppMatchingRoute
   '/_app/messaging': typeof AppMessagingRoute
   '/_app/nutrition': typeof AppNutritionRoute
   '/_app/planning': typeof AppPlanningRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/program': typeof AppProgramRoute
+  '/_app/recovery': typeof AppRecoveryRoute
   '/_app/stats': typeof AppStatsRoute
   '/_app/training': typeof AppTrainingRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
+  '/coach/$coachId': typeof CoachCoachIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -194,15 +221,18 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/dashboard'
     | '/gamification'
+    | '/matching'
     | '/messaging'
     | '/nutrition'
     | '/planning'
     | '/profile'
     | '/program'
+    | '/recovery'
     | '/stats'
     | '/training'
     | '/login'
     | '/register'
+    | '/coach/$coachId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -213,15 +243,18 @@ export interface FileRouteTypes {
     | '/coaching'
     | '/dashboard'
     | '/gamification'
+    | '/matching'
     | '/messaging'
     | '/nutrition'
     | '/planning'
     | '/profile'
     | '/program'
+    | '/recovery'
     | '/stats'
     | '/training'
     | '/login'
     | '/register'
+    | '/coach/$coachId'
   id:
     | '__root__'
     | '/'
@@ -234,21 +267,25 @@ export interface FileRouteTypes {
     | '/_app/coaching'
     | '/_app/dashboard'
     | '/_app/gamification'
+    | '/_app/matching'
     | '/_app/messaging'
     | '/_app/nutrition'
     | '/_app/planning'
     | '/_app/profile'
     | '/_app/program'
+    | '/_app/recovery'
     | '/_app/stats'
     | '/_app/training'
     | '/_auth/login'
     | '/_auth/register'
+    | '/coach/$coachId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
+  CoachCoachIdRoute: typeof CoachCoachIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -323,6 +360,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGamificationRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/matching': {
+      id: '/_app/matching'
+      path: '/matching'
+      fullPath: '/matching'
+      preLoaderRoute: typeof AppMatchingRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/messaging': {
       id: '/_app/messaging'
       path: '/messaging'
@@ -358,6 +402,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProgramRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/recovery': {
+      id: '/_app/recovery'
+      path: '/recovery'
+      fullPath: '/recovery'
+      preLoaderRoute: typeof AppRecoveryRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/stats': {
       id: '/_app/stats'
       path: '/stats'
@@ -386,6 +437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/coach/$coachId': {
+      id: '/coach/$coachId'
+      path: '/coach/$coachId'
+      fullPath: '/coach/$coachId'
+      preLoaderRoute: typeof CoachCoachIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -397,11 +455,13 @@ interface AppRouteChildren {
   AppCoachingRoute: typeof AppCoachingRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppGamificationRoute: typeof AppGamificationRoute
+  AppMatchingRoute: typeof AppMatchingRoute
   AppMessagingRoute: typeof AppMessagingRoute
   AppNutritionRoute: typeof AppNutritionRoute
   AppPlanningRoute: typeof AppPlanningRoute
   AppProfileRoute: typeof AppProfileRoute
   AppProgramRoute: typeof AppProgramRoute
+  AppRecoveryRoute: typeof AppRecoveryRoute
   AppStatsRoute: typeof AppStatsRoute
   AppTrainingRoute: typeof AppTrainingRoute
 }
@@ -414,11 +474,13 @@ const AppRouteChildren: AppRouteChildren = {
   AppCoachingRoute: AppCoachingRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppGamificationRoute: AppGamificationRoute,
+  AppMatchingRoute: AppMatchingRoute,
   AppMessagingRoute: AppMessagingRoute,
   AppNutritionRoute: AppNutritionRoute,
   AppPlanningRoute: AppPlanningRoute,
   AppProfileRoute: AppProfileRoute,
   AppProgramRoute: AppProgramRoute,
+  AppRecoveryRoute: AppRecoveryRoute,
   AppStatsRoute: AppStatsRoute,
   AppTrainingRoute: AppTrainingRoute,
 }
@@ -441,6 +503,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
+  CoachCoachIdRoute: CoachCoachIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

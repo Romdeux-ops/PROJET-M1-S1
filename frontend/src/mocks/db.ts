@@ -1,8 +1,10 @@
 import type { Booking, Slot } from '@/features/booking/schemas'
-import type { CoachPost } from '@/features/coaching/schemas'
+import type { CoachNote, CoachPost } from '@/features/coaching/schemas'
 import type { Exercise, MuscleGroup, Tag } from '@/features/catalog/schemas'
 import type { ProfileResponse } from '@/features/identity/schemas'
+import type { MatchProfileDetails, MatchSide, SwipeDecision } from '@/features/matching/schemas'
 import type { Message } from '@/features/messaging/schemas'
+import type { AppNotification } from '@/features/notification/schemas'
 import type { ScheduledSession } from '@/features/planning/schemas'
 import type { Program } from '@/features/program/schemas'
 import type { TrainingSession } from '@/features/training'
@@ -22,7 +24,21 @@ export interface MockUser extends SessionUser {
 export interface MockCoachAthlete {
   coachId: string
   athleteId: string
-  status: 'ACTIVE' | 'ENDED'
+  status: 'PENDING' | 'REQUESTED' | 'ACTIVE' | 'DECLINED' | 'ENDED'
+  invitedAt?: string
+}
+
+/** Profil public d'un coach (V16) : invisible tant que `enabled` est faux. */
+export interface MockPublicProfile {
+  coachId: string
+  enabled: boolean
+  headline: string | null
+  bio: string | null
+}
+
+/** Note privee d'un coach ; `coachId` n'est jamais renvoye par l'API. */
+export interface MockCoachNote extends CoachNote {
+  coachId: string
 }
 
 /** Conversation telle que stockee ; le handler en derive la vue de chaque participant. */
@@ -30,6 +46,98 @@ export interface MockConversation {
   id: string
   coachId: string
   athleteId: string
+  createdAt: string
+}
+
+/** Notification telle que stockee ; le handler ne renvoie que celles du destinataire. */
+export interface MockNotification extends AppNotification {
+  userId: string
+}
+
+function seedNotifications(): MockNotification[] {
+  const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString()
+  return [
+    {
+      id: 'notif-1',
+      userId: 'u-athlete',
+      type: 'SESSION_REMINDER',
+      title: "Séance prévue aujourd'hui",
+      body: "« Push day » est au programme aujourd'hui.",
+      link: '/planning',
+      createdAt: minutesAgo(20),
+      readAt: null,
+    },
+    {
+      id: 'notif-2',
+      userId: 'u-athlete',
+      type: 'SESSION_VALIDATED',
+      title: 'Séance validée',
+      body: 'Votre coach a validé « Leg day ».',
+      link: '/planning',
+      createdAt: minutesAgo(26 * 60),
+      readAt: minutesAgo(25 * 60),
+    },
+    {
+      id: 'notif-3',
+      userId: 'u-coach',
+      type: 'SESSION_PENDING_VALIDATION',
+      title: 'Séance à valider',
+      body: 'Léa Martin a terminé « Pull day » : elle attend votre validation.',
+      link: '/coaching',
+      createdAt: minutesAgo(45),
+      readAt: null,
+    },
+    {
+      id: 'notif-4',
+      userId: 'u-coach',
+      type: 'BOOKING_CREATED',
+      title: 'Nouvelle réservation',
+      body: 'Léa Martin a réservé le créneau du 20/01/2026 à 18:30.',
+      link: '/booking',
+      createdAt: minutesAgo(10),
+      readAt: null,
+    },
+    {
+      id: 'notif-5',
+      userId: 'u-coach',
+      type: 'BOOKING_CANCELLED',
+      title: 'Réservation annulée',
+      body: 'Léa Martin a annulé la réservation du 18/01/2026 à 10:00.',
+      link: '/booking',
+      createdAt: minutesAgo(3 * 60),
+      readAt: minutesAgo(2 * 60),
+    },
+    {
+      id: 'notif-6',
+      userId: 'u-athlete',
+      type: 'BOOKING_REMINDER',
+      title: 'Rendez-vous demain',
+      body: 'Rendez-vous avec Hugo Bernard demain à 18:30.',
+      link: '/booking',
+      createdAt: minutesAgo(5 * 60),
+      readAt: minutesAgo(4 * 60),
+    },
+  ]
+}
+
+/** Profil FitMatch tel que stocke ; prenom, age et taille restent dans l'utilisateur. */
+export interface MockMatchProfile extends MatchProfileDetails {
+  userId: string
+  side: MatchSide
+  updatedAt: string
+}
+
+export interface MockSwipe {
+  swiperId: string
+  targetId: string
+  decision: SwipeDecision
+}
+
+export interface MockMatch {
+  id: string
+  coachId: string
+  athleteId: string
+  status: 'ACTIVE' | 'ENDED'
   createdAt: string
 }
 
@@ -48,6 +156,10 @@ export function defaultProfile(): MockUser['profile'] {
 }
 
 function seedUsers(): MockUser[] {
+  return [...seedAccounts(), ...seedFitMatchPeople()]
+}
+
+function seedAccounts(): MockUser[] {
   return [
     {
       id: 'u-athlete',
@@ -207,6 +319,31 @@ function seedPrograms(): Program[] {
       createdAt: now,
       updatedAt: now,
     },
+    {
+      id: 'prog-2',
+      ownerId: 'u-coach',
+      ownerName: 'Hugo Bernard',
+      title: 'Prise de masse sur mesure',
+      description: 'Programme réservé à mes athlètes.',
+      category: 'STRENGTH',
+      level: 'INTERMEDIATE',
+      visibility: 'CLIENTS',
+      shareToken: 'share-prog-2',
+      averageRating: 0,
+      ratingsCount: 0,
+      mine: false,
+      days: [
+        {
+          id: 'day-2',
+          position: 0,
+          name: 'Haut du corps',
+          restDay: false,
+          exercises: [],
+        },
+      ],
+      createdAt: now,
+      updatedAt: now,
+    },
   ]
 }
 
@@ -243,7 +380,41 @@ function seedPosts(): CoachPost[] {
 }
 
 function seedCoachAthletes(): MockCoachAthlete[] {
-  return [{ coachId: 'u-coach', athleteId: 'u-athlete', status: 'ACTIVE' }]
+  return [
+    { coachId: 'u-coach', athleteId: 'u-athlete', status: 'ACTIVE' },
+    // Invitation en attente : visible dans l'espace coaching de l'athlete de demo.
+    {
+      coachId: 'u-admin',
+      athleteId: 'u-athlete',
+      status: 'PENDING',
+      invitedAt: new Date().toISOString(),
+    },
+  ]
+}
+
+function seedPublicProfiles(): MockPublicProfile[] {
+  return [
+    {
+      coachId: 'u-coach',
+      enabled: true,
+      headline: 'Préparateur physique · Musculation',
+      bio: 'Dix ans à accompagner des débutants comme des compétiteurs.\nMon approche : progresser en sécurité, avec un plan clair et des charges suivies séance après séance.',
+    },
+  ]
+}
+
+function seedCoachNotes(): MockCoachNote[] {
+  const now = new Date().toISOString()
+  return [
+    {
+      id: 'note-1',
+      coachId: 'u-coach',
+      athleteId: 'u-athlete',
+      content: 'Reprise après une gêne à l’épaule : charges légères sur le développé.',
+      createdAt: now,
+      updatedAt: now,
+    },
+  ]
 }
 
 /** Instant ISO dans `days` jours, a `hour` heure locale. */
@@ -353,6 +524,150 @@ function seedSessions(): TrainingSession[] {
   ]
 }
 
+/**
+ * Date de naissance `YYYY-MM-DD` donnant exactement `age` ans aujourd'hui : un
+ * mois avant l'anniversaire, pour que l'age ne change pas selon la date du test.
+ */
+function birthDateForAge(age: number) {
+  const d = new Date()
+  d.setFullYear(d.getFullYear() - age)
+  d.setMonth(d.getMonth() - 1)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+/** Personnes de demo FitMatch : elles n'ont pas de mot de passe connu, on ne s'y connecte pas. */
+function seedFitMatchPeople(): MockUser[] {
+  const person = (
+    id: string,
+    firstName: string,
+    lastName: string,
+    role: 'ATHLETE' | 'COACH',
+    age: number,
+    heightCm: number,
+    fitnessGoal: MockUser['profile']['fitnessGoal'] = 'GENERAL_FITNESS',
+    experienceLevel: MockUser['profile']['experienceLevel'] = 'BEGINNER',
+  ): MockUser => ({
+    id,
+    email: `${id}@fitmatch.demo`,
+    firstName,
+    lastName,
+    roles: [role],
+    password: crypto.randomUUID(),
+    profile: {
+      ...defaultProfile(),
+      birthDate: birthDateForAge(age),
+      heightCm,
+      fitnessGoal,
+      experienceLevel,
+    },
+  })
+  return [
+    person('u-fm-sarah', 'Sarah', 'Lemoine', 'COACH', 31, 168),
+    person('u-fm-karim', 'Karim', 'Haddad', 'COACH', 38, 181),
+    person('u-fm-julie', 'Julie', 'Roux', 'COACH', 27, 165),
+    person('u-fm-thomas', 'Thomas', 'Petit', 'COACH', 44, 178),
+    person('u-fm-ines', 'Inès', 'Garcia', 'COACH', 29, 170),
+    person('u-fm-nathan', 'Nathan', 'Moreau', 'ATHLETE', 22, 183, 'MUSCLE_GAIN', 'INTERMEDIATE'),
+    person('u-fm-chloe', 'Chloé', 'Fournier', 'ATHLETE', 34, 162, 'ENDURANCE', 'BEGINNER'),
+    person('u-fm-mehdi', 'Mehdi', 'Benali', 'ATHLETE', 27, 176, 'WEIGHT_LOSS', 'BEGINNER'),
+  ]
+}
+
+type SeedDetails = Partial<MatchProfileDetails> & Pick<MatchProfileDetails, 'headline' | 'sports'>
+
+function seedMatchProfiles(): MockMatchProfile[] {
+  const at = hoursAgo(3)
+  const base = (userId: string, side: MatchSide): MockMatchProfile => ({
+    userId,
+    side,
+    headline: '',
+    about: null,
+    sports: [],
+    goals: [],
+    levels: [],
+    availability: ['EVENING', 'WEEKEND'],
+    trainingMode: 'BOTH',
+    city: 'Paris',
+    maxBudgetEur: side === 'ATHLETE' ? 50 : null,
+    sessionRateEur: side === 'COACH' ? 45 : null,
+    visible: true,
+    updatedAt: at,
+  })
+  const coach = (userId: string, details: SeedDetails) => ({ ...base(userId, 'COACH'), ...details })
+  const athlete = (userId: string, details: SeedDetails) => ({
+    ...base(userId, 'ATHLETE'),
+    ...details,
+  })
+  return [
+    coach('u-fm-sarah', {
+      headline: 'Coach force et remise en forme, je te fais aimer la salle',
+      about: 'BPJEPS AF, 8 ans de coaching. Spécialiste des débutants qui veulent se sentir forts.',
+      sports: ['STRENGTH', 'HIIT', 'RUNNING'],
+      goals: ['GENERAL_FITNESS', 'MUSCLE_GAIN', 'WEIGHT_LOSS'],
+      levels: ['BEGINNER', 'INTERMEDIATE'],
+      sessionRateEur: 40,
+    }),
+    coach('u-fm-karim', {
+      headline: 'Préparateur running : du premier 10 km au marathon',
+      sports: ['RUNNING', 'TRIATHLON', 'CYCLING'],
+      goals: ['ENDURANCE'],
+      levels: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'],
+      availability: ['MORNING', 'WEEKEND'],
+      sessionRateEur: 55,
+    }),
+    coach('u-fm-julie', {
+      headline: 'Yoga et mobilité pour sportifs raides comme des piquets',
+      sports: ['YOGA', 'PILATES'],
+      availability: ['MORNING', 'NOON'],
+      trainingMode: 'REMOTE',
+      city: null,
+      sessionRateEur: 30,
+    }),
+    coach('u-fm-thomas', {
+      headline: 'Ancien boxeur pro, cardio et confiance en soi garantis',
+      sports: ['BOXING', 'MARTIAL_ARTS', 'HIIT'],
+      goals: ['WEIGHT_LOSS', 'GENERAL_FITNESS'],
+      levels: ['BEGINNER', 'INTERMEDIATE'],
+      city: 'Lyon',
+      trainingMode: 'ONSITE',
+      sessionRateEur: 60,
+    }),
+    coach('u-fm-ines', {
+      headline: 'CrossFit L2 : technique d’haltérophilie et WOD',
+      sports: ['CROSSFIT', 'STRENGTH'],
+      goals: ['MUSCLE_GAIN'],
+      levels: ['INTERMEDIATE', 'ADVANCED'],
+      availability: ['EVENING'],
+      sessionRateEur: 50,
+    }),
+    athlete('u-fm-nathan', {
+      headline: 'Je veux prendre 5 kg de muscle propre cette année',
+      sports: ['STRENGTH', 'CROSSFIT'],
+      availability: ['EVENING'],
+    }),
+    athlete('u-fm-chloe', {
+      headline: 'Objectif : finir mon premier semi-marathon',
+      sports: ['RUNNING', 'YOGA'],
+      availability: ['MORNING', 'WEEKEND'],
+      trainingMode: 'REMOTE',
+    }),
+    athlete('u-fm-mehdi', {
+      headline: 'Reprise du sport après 3 ans de canapé',
+      sports: ['STRENGTH', 'BOXING', 'HIIT'],
+      maxBudgetEur: 35,
+    }),
+  ]
+}
+
+/** Sarah a déjà liké Léa et Nathan a super-liké Hugo : un like en retour suffit pour matcher. */
+function seedSwipes(): MockSwipe[] {
+  return [
+    { swiperId: 'u-fm-sarah', targetId: 'u-athlete', decision: 'LIKE' },
+    { swiperId: 'u-fm-nathan', targetId: 'u-coach', decision: 'SUPER_LIKE' },
+  ]
+}
+
 export const db = {
   users: seedUsers(),
   sessions: seedSessions(),
@@ -363,10 +678,16 @@ export const db = {
   scheduledSessions: seedScheduledSessions(),
   posts: seedPosts(),
   coachAthletes: seedCoachAthletes(),
+  coachPublicProfiles: seedPublicProfiles(),
+  coachNotes: seedCoachNotes(),
   slots: seedSlots(),
   bookings: seedBookings(),
   conversations: seedConversations(),
   messages: seedMessages(),
+  notifications: seedNotifications(),
+  matchProfiles: seedMatchProfiles(),
+  swipes: seedSwipes(),
+  matches: [] as MockMatch[],
 }
 
 export function resetDb() {
@@ -379,10 +700,16 @@ export function resetDb() {
   db.scheduledSessions = seedScheduledSessions()
   db.posts = seedPosts()
   db.coachAthletes = seedCoachAthletes()
+  db.coachPublicProfiles = seedPublicProfiles()
+  db.coachNotes = seedCoachNotes()
   db.slots = seedSlots()
   db.bookings = seedBookings()
   db.conversations = seedConversations()
   db.messages = seedMessages()
+  db.notifications = seedNotifications()
+  db.matchProfiles = seedMatchProfiles()
+  db.swipes = seedSwipes()
+  db.matches = []
 }
 
 export function tokenFor(userId: string) {

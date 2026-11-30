@@ -21,7 +21,23 @@ function toSessionBody(input: CreateSessionInput) {
  *   DELETE /api/training/sessions/{id}/sets/{setId}  -> TrainingSession
  *   GET    /api/training/personal-records            -> PersonalRecord[]
  */
+const EXPORT_PAGE_SIZE = 100
+/** Garde-fou : 5 000 séances, bien au-delà d'un carnet réel, pour ne jamais boucler sur une réponse anormale. */
+const EXPORT_MAX_PAGES = 50
+
 export const trainingApi = {
+  /** Toutes les séances, page après page (le serveur plafonne chaque page à 100). Sert aux exports. */
+  listAll: async () => {
+    const sessions: TrainingSession[] = []
+    for (let page = 0; page < EXPORT_MAX_PAGES; page += 1) {
+      const result = await unwrap(
+        api.GET('/api/training/sessions', { params: { query: { page, size: EXPORT_PAGE_SIZE } } }),
+      )
+      sessions.push(...((result.content ?? []) as TrainingSession[]))
+      if (page + 1 >= (result.totalPages ?? 1)) break
+    }
+    return sessions
+  },
   list: async () => {
     const page = await unwrap(
       api.GET('/api/training/sessions', { params: { query: { size: 100 } } }),

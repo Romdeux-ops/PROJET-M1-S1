@@ -33,7 +33,7 @@ export function BookingPage() {
 
 function CoachView({ from, to }: { from: string; to: string }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <Card className="lg:col-span-1">
         <CardHeader>
           <CardTitle>Publier un créneau</CardTitle>
@@ -60,7 +60,7 @@ function CoachView({ from, to }: { from: string; to: string }) {
 
 function AthleteView({ from, to }: { from: string; to: string }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle>Créneaux disponibles</CardTitle>

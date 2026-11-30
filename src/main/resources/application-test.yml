@@ -23,3 +23,13 @@ app:
   # Hors de ./uploads pour que les fichiers deposes par les tests restent dans build/.
   uploads:
     dir: build/test-uploads
+
+  notifications:
+    # Le job de rappels est coupe en test : les tests appellent SessionReminderService directement.
+    scheduling-enabled: false
+
+# Fenetre d historique du module Recovery : courte en test pour que les recalculs restent rapides.
+fitcoach:
+  recovery:
+    max-history-days: 10
+    recalculation-delay-ms: 50

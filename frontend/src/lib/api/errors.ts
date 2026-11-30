@@ -57,8 +57,11 @@ export async function toApiError(response: Response, body?: unknown): Promise<Ap
 
 export function getErrorMessage(error: unknown): string {
   if (error instanceof ApiError) return error.message
-  if (error instanceof TypeError)
-    return 'Impossible de joindre le serveur. Vérifiez votre connexion.'
+  if (error instanceof TypeError) {
+    return typeof navigator !== 'undefined' && !navigator.onLine
+      ? 'Vous êtes hors connexion : cette action nécessite une connexion.'
+      : 'Impossible de joindre le serveur. Vérifiez votre connexion.'
+  }
   if (error instanceof Error) return error.message
   return 'Une erreur inattendue est survenue.'
 }

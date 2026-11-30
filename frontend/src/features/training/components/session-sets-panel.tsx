@@ -96,7 +96,7 @@ export function SessionSetsPanel({ sessionId }: { sessionId: string }) {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleAddSet)}
-          className="grid gap-2 rounded-md border p-3 sm:grid-cols-3"
+          className="grid grid-cols-1 gap-2 rounded-md border p-3 sm:grid-cols-3"
         >
           <FormField
             control={form.control}

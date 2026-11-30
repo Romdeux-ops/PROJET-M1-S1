@@ -1,11 +1,43 @@
 export { coachingApi } from './api/coaching-api'
 export {
-  useAddAthlete,
+  useAcceptFollowRequest,
+  useAcceptInvitation,
+  useAthleteOverview,
+  useCancelFollowRequest,
+  useCancelInvitation,
+  useCreateNote,
   useCreatePost,
+  useDeclineFollowRequest,
+  useDeclineInvitation,
+  useDeleteNote,
   useDeletePost,
+  useEndAthlete,
+  useEndCoach,
+  useInviteAthlete,
   useMyAthletes,
   useMyCoaches,
+  useNotes,
   usePosts,
+  usePublicProfile,
+  usePublicSettings,
+  useReceivedFollowRequests,
+  useReceivedInvitations,
+  useRequestFollow,
+  useSentFollowRequests,
+  useSentInvitations,
+  useUpdateNote,
+  useUpdatePublicSettings,
 } from './hooks/use-coaching'
+export { CoachProfilePage } from './pages/coach-profile-page'
 export { CoachingPage } from './pages/coaching-page'
-export type { AddAthleteInput, CoachPost, CreatePostInput } from './schemas'
+export type {
+  AthleteOverview,
+  CoachNote,
+  CoachPost,
+  CreatePostInput,
+  InviteAthleteInput,
+  Invitation,
+  PublicCoachProfile,
+  PublicProfileSettings,
+  ViewerStatus,
+} from './schemas'

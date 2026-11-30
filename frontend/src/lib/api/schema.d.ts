@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/users/me/profile/weight/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["saveWeight"];
+        post?: never;
+        delete: operations["deleteWeight"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/training/sessions/{sessionId}": {
         parameters: {
             query?: never;
@@ -15,6 +31,70 @@ export interface paths {
         put: operations["updateSession"];
         post?: never;
         delete: operations["deleteSession"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/training/workouts/{workoutSessionId}/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDetails"];
+        put: operations["saveDetails"];
+        post?: never;
+        delete: operations["deleteDetails"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/sleep/{sleepLogId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSleepLog"];
+        put: operations["updateSleepLog"];
+        post?: never;
+        delete: operations["deleteSleepLog"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSettings"];
+        put: operations["updateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/checkins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCheckins"];
+        put: operations["saveCheckin"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -36,7 +116,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/catalog/exercises/{exerciseId}": {
+    "/api/nutrition/recipes/{recipeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getRecipe"];
+        put: operations["updateRecipe"];
+        post?: never;
+        delete: operations["deleteRecipe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/meals/{mealLogId}/items/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateMealItem"];
+        post?: never;
+        delete: operations["deleteMealItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/matching/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["profile"];
+        put: operations["saveProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/public-profile": {
         parameters: {
             query?: never;
             header?: never;
@@ -45,6 +173,38 @@ export interface paths {
         };
         get: operations["get_1"];
         put: operations["update_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/athletes/{athleteId}/notes/{noteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateNote"];
+        post?: never;
+        delete: operations["deleteNote"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/exercises/{exerciseId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_2"];
+        put: operations["update_2"];
         post?: never;
         delete: operations["delete_1"];
         options?: never;
@@ -94,6 +254,70 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["addSet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/sleep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSleepLogs"];
+        put?: never;
+        post: operations["createSleepLog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/overview/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refreshOverview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/assessments/{date}/calculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["calculateAssessment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/assessments/recalculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recalculateRange"];
         delete?: never;
         options?: never;
         head?: never;
@@ -196,6 +420,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/nutrition/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAllRecipes"];
+        put?: never;
+        post: operations["createRecipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAllPlans"];
+        put?: never;
+        post: operations["createPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMealLogs"];
+        put?: never;
+        post: operations["createMealLog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/meals/{mealLogId}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addFoodToMeal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/messaging/conversations": {
         parameters: {
             query?: never;
@@ -222,6 +510,38 @@ export interface paths {
         get: operations["messages"];
         put?: never;
         post: operations["send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/matching/swipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["swipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/public/coaches/{coachId}/follow-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestFollow"];
         delete?: never;
         options?: never;
         head?: never;
@@ -260,6 +580,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/coaching/invitations/received/{coachId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/invitations/received/{coachId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/follow-requests/received/{athleteId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decline_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/follow-requests/received/{athleteId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["accept_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/coaching/athletes": {
         parameters: {
             query?: never;
@@ -269,7 +653,23 @@ export interface paths {
         };
         get: operations["list_1"];
         put?: never;
-        post: operations["add"];
+        post: operations["invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/athletes/{athleteId}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listNotes"];
+        put?: never;
+        post: operations["createNote"];
         delete?: never;
         options?: never;
         head?: never;
@@ -356,6 +756,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/program-generation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["generate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/me/profile": {
         parameters: {
             query?: never;
@@ -363,13 +779,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_2"];
+        get: operations["get_3"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["update_2"];
+        patch: operations["update_3"];
         trace?: never;
     };
     "/api/programs/{programId}/days/{dayId}/exercises/positions": {
@@ -468,7 +884,7 @@ export interface paths {
         patch: operations["complete"];
         trace?: never;
     };
-    "/api/messaging/conversations/{conversationId}/read": {
+    "/api/notifications/{notificationId}/read": {
         parameters: {
             query?: never;
             header?: never;
@@ -482,6 +898,38 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["markRead"];
+        trace?: never;
+    };
+    "/api/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["markAllRead"];
+        trace?: never;
+    };
+    "/api/messaging/conversations/{conversationId}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["markRead_1"];
         trace?: never;
     };
     "/api/booking/bookings/{bookingId}/cancel": {
@@ -508,6 +956,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/me/profile/weight": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWeightHistory"];
         put?: never;
         post?: never;
         delete?: never;
@@ -644,6 +1108,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/recovery/training/workouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWorkouts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/training/workouts/{workoutSessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWorkout"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/training/daily": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDailySummaries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/training/daily/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDailySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/checkins/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCheckin"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteCheckin"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/assessments/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAssessment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recovery/assessments/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getToday"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/programs/shared/{shareToken}": {
         parameters: {
             query?: never;
@@ -652,6 +1260,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getShared"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/programs/from-my-coaches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["fromMyCoaches"];
         put?: never;
         post?: never;
         delete?: never;
@@ -692,6 +1316,262 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/nutrition/plans/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCurrentPlan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/plans/by-date": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPlanForDate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/meals/{mealLogId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMealLog"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteMealLog"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAllFoods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/foods/{foodId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFoodById"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/foods/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchFoods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/nutrition/foods/category": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFoodsByCategory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["unreadCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/matching/matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["matches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/matching/feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["feed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["me_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["leaderboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["challenges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/badges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["badges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/public/coaches/{coachId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/coaching/posts/{coachId}": {
         parameters: {
             query?: never;
@@ -724,14 +1604,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/coaching/coaches": {
+    "/api/coaching/invitations/sent": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["listSent"];
         put?: never;
         post?: never;
         delete?: never;
@@ -740,7 +1620,71 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/catalog/tags": {
+    "/api/coaching/invitations/received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReceived"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/follow-requests/sent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSent_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/follow-requests/received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReceived_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["compare"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/coaches": {
         parameters: {
             query?: never;
             header?: never;
@@ -756,7 +1700,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/catalog/muscle-groups": {
+    "/api/coaching/athletes/{athleteId}/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["overview_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/tags": {
         parameters: {
             query?: never;
             header?: never;
@@ -764,6 +1724,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["list_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/muscle-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_6"];
         put?: never;
         post?: never;
         delete?: never;
@@ -852,6 +1828,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/matching/matches/{matchId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["unmatch"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/coaching/posts/{postId}": {
         parameters: {
             query?: never;
@@ -863,6 +1855,70 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["delete_3"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/invitations/sent/{athleteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["cancel_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/follow-requests/sent/{coachId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["cancel_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/coaches/{coachId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["end"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coaching/athletes/{athleteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["end_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -888,6 +1944,20 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        BodyWeightRequest: {
+            weightKg: number;
+            note?: string;
+        };
+        BodyWeightResponse: {
+            /** Format: uuid */
+            id?: string;
+            weightKg?: number;
+            /** Format: date */
+            measuredOn?: string;
+            note?: string;
+            /** Format: date-time */
+            createdAt?: string;
+        };
         SessionRequest: {
             title: string;
             /** Format: date-time */
@@ -937,6 +2007,105 @@ export interface components {
             volume?: number;
             isPersonalRecord?: boolean;
         };
+        RecoveryWorkoutDetailsRequest: {
+            /** @enum {string} */
+            activityType?: "STRENGTH" | "CARDIO" | "HIIT" | "RUNNING" | "CYCLING" | "WALKING" | "SWIMMING" | "YOGA" | "STRETCHING" | "OTHER";
+            sessionRpe?: number;
+        };
+        RecoveryWorkoutDetailsResponse: {
+            /** Format: uuid */
+            workoutSessionId?: string;
+            /** @enum {string} */
+            activityType?: "STRENGTH" | "CARDIO" | "HIIT" | "RUNNING" | "CYCLING" | "WALKING" | "SWIMMING" | "YOGA" | "STRETCHING" | "OTHER";
+            sessionRpe?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        SleepLogRequest: {
+            /** Format: date-time */
+            bedtime: string;
+            /** Format: date-time */
+            wakeTime: string;
+            /** Format: int32 */
+            awakeMinutes?: number;
+            /** Format: int32 */
+            sleepQuality: number;
+            /** Format: int32 */
+            nightAwakenings?: number;
+            notes?: string;
+        };
+        SleepLogResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date */
+            sleepDate?: string;
+            /** Format: date-time */
+            bedtime?: string;
+            /** Format: date-time */
+            wakeTime?: string;
+            /** Format: int64 */
+            timeInBedMinutes?: number;
+            /** Format: int64 */
+            estimatedSleepMinutes?: number;
+            sleepDurationApproximate?: boolean;
+            /** Format: int32 */
+            awakeMinutes?: number;
+            /** Format: int32 */
+            sleepQuality?: number;
+            /** Format: int32 */
+            nightAwakenings?: number;
+            notes?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        RecoverySettingsRequest: {
+            /** Format: int32 */
+            sleepTargetMinutes: number;
+        };
+        RecoverySettingsResponse: {
+            /** Format: int32 */
+            sleepTargetMinutes?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        RecoveryCheckinRequest: {
+            /** Format: date */
+            checkinDate: string;
+            /** Format: int32 */
+            energyLevel: number;
+            /** Format: int32 */
+            fatigueLevel: number;
+            /** Format: int32 */
+            stressLevel: number;
+            /** Format: int32 */
+            muscleSoreness: number;
+            notes?: string;
+        };
+        RecoveryCheckinResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date */
+            checkinDate?: string;
+            /** Format: int32 */
+            energyLevel?: number;
+            /** Format: int32 */
+            fatigueLevel?: number;
+            /** Format: int32 */
+            stressLevel?: number;
+            /** Format: int32 */
+            muscleSoreness?: number;
+            notes?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
         ProgramRequest: {
             title: string;
             description?: string;
@@ -945,7 +2114,7 @@ export interface components {
             /** @enum {string} */
             level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
             /** @enum {string} */
-            visibility: "PUBLIC" | "PRIVATE";
+            visibility: "PUBLIC" | "PRIVATE" | "CLIENTS";
         };
         ProgramDayResponse: {
             /** Format: uuid */
@@ -984,7 +2153,7 @@ export interface components {
             /** @enum {string} */
             level?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
             /** @enum {string} */
-            visibility?: "PUBLIC" | "PRIVATE";
+            visibility?: "PUBLIC" | "PRIVATE" | "CLIENTS";
             shareToken?: string;
             /** Format: double */
             averageRating?: number;
@@ -992,6 +2161,157 @@ export interface components {
             ratingsCount?: number;
             mine?: boolean;
             days?: components["schemas"]["ProgramDayResponse"][];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        RecipeItemRequest: {
+            /** Format: uuid */
+            foodId: string;
+            quantityG: number;
+        };
+        RecipeRequest: {
+            name: string;
+            description?: string;
+            /** Format: int32 */
+            servings?: number;
+            /** Format: int32 */
+            preparationMinutes?: number;
+            instructions?: string;
+            items: components["schemas"]["RecipeItemRequest"][];
+        };
+        RecipeItemResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            foodId?: string;
+            foodName?: string;
+            quantityG?: number;
+            caloriesKcal?: number;
+            proteinG?: number;
+            carbohydratesG?: number;
+            fatG?: number;
+            fiberG?: number;
+        };
+        RecipeResponse: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            description?: string;
+            /** Format: int32 */
+            servings?: number;
+            /** Format: int32 */
+            preparationMinutes?: number;
+            instructions?: string;
+            items?: components["schemas"]["RecipeItemResponse"][];
+            caloriesPerServing?: number;
+            proteinPerServingG?: number;
+            carbohydratesPerServingG?: number;
+            fatPerServingG?: number;
+            fiberPerServingG?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        UpdateMealLogItemRequest: {
+            quantityG: number;
+        };
+        MealLogItemResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            foodId?: string;
+            foodName?: string;
+            quantityG?: number;
+            caloriesKcal?: number;
+            proteinG?: number;
+            carbohydratesG?: number;
+            fatG?: number;
+            fiberG?: number;
+        };
+        MealLogResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** @enum {string} */
+            mealType?: "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
+            /** Format: date-time */
+            consumedAt?: string;
+            notes?: string;
+            items?: components["schemas"]["MealLogItemResponse"][];
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        MatchProfileRequest: {
+            headline: string;
+            about?: string;
+            sports: string[];
+            goals?: string[];
+            levels?: string[];
+            availability: string[];
+            /** @enum {string} */
+            trainingMode: "ONSITE" | "REMOTE" | "BOTH";
+            city?: string;
+            /** Format: int32 */
+            maxBudgetEur?: number;
+            /** Format: int32 */
+            sessionRateEur?: number;
+            visible?: boolean;
+            /** Format: date */
+            birthDate?: string;
+            heightCm?: number;
+        };
+        Details: {
+            headline?: string;
+            about?: string;
+            sports?: string[];
+            goals?: string[];
+            levels?: string[];
+            availability?: string[];
+            /** @enum {string} */
+            trainingMode?: "ONSITE" | "REMOTE" | "BOTH";
+            city?: string;
+            /** Format: int32 */
+            maxBudgetEur?: number;
+            /** Format: int32 */
+            sessionRateEur?: number;
+            visible?: boolean;
+        };
+        MyMatchProfileResponse: {
+            /** @enum {string} */
+            side?: "ATHLETE" | "COACH";
+            firstName?: string;
+            avatarUrl?: string;
+            /** Format: date */
+            birthDate?: string;
+            /** Format: int32 */
+            age?: number;
+            heightCm?: number;
+            fitnessGoal?: string;
+            experienceLevel?: string;
+            missing?: string[];
+            profile?: components["schemas"]["Details"];
+        };
+        UpdatePublicProfileRequest: {
+            enabled?: boolean;
+            headline?: string;
+            bio?: string;
+        };
+        PublicProfileSettingsResponse: {
+            enabled?: boolean;
+            headline?: string;
+            bio?: string;
+        };
+        NoteRequest: {
+            content: string;
+        };
+        NoteResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            athleteId?: string;
+            content?: string;
             /** Format: date-time */
             createdAt?: string;
             /** Format: date-time */
@@ -1065,6 +2385,225 @@ export interface components {
             /** Format: int32 */
             restSeconds?: number;
         };
+        RecoveryAssessmentResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date */
+            assessmentDate?: string;
+            /** Format: int32 */
+            sleepScore?: number;
+            /** Format: int32 */
+            bodyBattery?: number;
+            /** Format: int32 */
+            trainingReadiness?: number;
+            trainingLoad?: number;
+            recentTrainingLoad?: number;
+            activeCaloriesKcal?: number;
+            previousBodyBattery?: number;
+            sleepRecharge?: number;
+            trainingDrain?: number;
+            stressDrain?: number;
+            dailyDrain?: number;
+            /** @enum {string} */
+            dataStatus?: "COMPLETE" | "PARTIAL" | "INSUFFICIENT";
+            /** @enum {string} */
+            recommendation?: "NORMAL_TRAINING" | "MODERATE_TRAINING" | "LIGHT_ACTIVITY" | "REST";
+            calculationDetails?: {
+                [key: string]: unknown;
+            };
+            algorithmVersion?: string;
+            /** Format: date-time */
+            calculatedAt?: string;
+        };
+        RecoveryDailyTrendResponse: {
+            /** Format: date */
+            date?: string;
+            /** Format: int32 */
+            sleepScore?: number;
+            /** Format: int32 */
+            bodyBattery?: number;
+            /** Format: int32 */
+            trainingReadiness?: number;
+            /** Format: int64 */
+            estimatedSleepMinutes?: number;
+            /** Format: int32 */
+            sleepQuality?: number;
+            sleepDurationApproximate?: boolean;
+            /** Format: int32 */
+            energyLevel?: number;
+            /** Format: int32 */
+            fatigueLevel?: number;
+            /** Format: int32 */
+            stressLevel?: number;
+            /** Format: int32 */
+            muscleSoreness?: number;
+            /** Format: int32 */
+            workoutCount?: number;
+            /** Format: int64 */
+            recordedDurationMinutes?: number;
+            trainingLoad?: number;
+            activeCaloriesKcal?: number;
+            /** @enum {string} */
+            dataStatus?: "COMPLETE" | "PARTIAL" | "INSUFFICIENT";
+        };
+        RecoveryOverviewResponse: {
+            /** Format: date */
+            date?: string;
+            /** Format: date-time */
+            generatedAt?: string;
+            timeZone?: string;
+            todayAssessment?: components["schemas"]["RecoveryAssessmentResponse"];
+            todaySleep?: components["schemas"]["SleepLogResponse"];
+            todayCheckin?: components["schemas"]["RecoveryCheckinResponse"];
+            todayTraining?: components["schemas"]["RecoveryTrainingSummaryResponse"];
+            settings?: components["schemas"]["RecoverySettingsResponse"];
+            weeklySummary?: components["schemas"]["RecoveryWeeklySummaryResponse"];
+            weightSummary?: components["schemas"]["RecoveryWeightSummaryResponse"];
+            dailyTrends?: components["schemas"]["RecoveryDailyTrendResponse"][];
+        };
+        RecoveryPlanningSummaryResponse: {
+            /** Format: int32 */
+            totalScheduledSessions?: number;
+            /** Format: int32 */
+            elapsedScheduledSessions?: number;
+            /** Format: int32 */
+            completedSessions?: number;
+            /** Format: int32 */
+            pendingValidationSessions?: number;
+            /** Format: int32 */
+            skippedSessions?: number;
+            /** Format: int32 */
+            unconfirmedSessions?: number;
+            /** Format: int32 */
+            futureScheduledSessions?: number;
+            /** Format: int32 */
+            declaredCompletedSessions?: number;
+            adherencePercentage?: number;
+        };
+        RecoveryTrainingSummaryResponse: {
+            /** Format: date */
+            date?: string;
+            /** Format: int32 */
+            totalSessions?: number;
+            /** Format: int32 */
+            sessionsWithDuration?: number;
+            /** Format: int32 */
+            sessionsWithTrainingLoad?: number;
+            /** Format: int32 */
+            sessionsWithCalories?: number;
+            /** Format: int32 */
+            sessionsWithEstimatedRpe?: number;
+            /** Format: int64 */
+            recordedDurationMinutes?: number;
+            trainingLoad?: number;
+            activeCaloriesKcal?: number;
+            knownTrainingLoad?: number;
+            knownActiveCaloriesKcal?: number;
+            /** @enum {string} */
+            dataStatus?: "COMPLETE" | "PARTIAL" | "INSUFFICIENT";
+            workouts?: components["schemas"]["RecoveryWorkoutResponse"][];
+        };
+        RecoveryWeeklySummaryResponse: {
+            /** Format: date */
+            weekStart?: string;
+            /** Format: date */
+            weekEnd?: string;
+            /** Format: date */
+            evaluatedThrough?: string;
+            /** Format: int32 */
+            elapsedDays?: number;
+            /** Format: int32 */
+            workoutCount?: number;
+            /** Format: int32 */
+            trainingDays?: number;
+            /** Format: int32 */
+            daysWithoutRecordedTraining?: number;
+            /** Format: int64 */
+            recordedDurationMinutes?: number;
+            totalTrainingLoad?: number;
+            totalActiveCaloriesKcal?: number;
+            knownTrainingLoad?: number;
+            knownActiveCaloriesKcal?: number;
+            /** Format: int32 */
+            sessionsWithDuration?: number;
+            /** Format: int32 */
+            sessionsWithTrainingLoad?: number;
+            /** Format: int32 */
+            sessionsWithCalories?: number;
+            /** Format: int32 */
+            sessionsWithEstimatedRpe?: number;
+            durationComplete?: boolean;
+            trainingLoadComplete?: boolean;
+            caloriesComplete?: boolean;
+            /** Format: int32 */
+            sleepLogsCount?: number;
+            /** Format: int32 */
+            approximateSleepLogsCount?: number;
+            averageSleepMinutes?: number;
+            averageSleepQuality?: number;
+            averageSleepScore?: number;
+            averageBodyBattery?: number;
+            averageTrainingReadiness?: number;
+            /** Format: int32 */
+            daysWithSleepScore?: number;
+            /** Format: int32 */
+            daysWithBodyBattery?: number;
+            /** Format: int32 */
+            daysWithTrainingReadiness?: number;
+            /** Format: int32 */
+            checkinsCount?: number;
+            averageEnergyLevel?: number;
+            averageFatigueLevel?: number;
+            averageStressLevel?: number;
+            averageMuscleSoreness?: number;
+            planning?: components["schemas"]["RecoveryPlanningSummaryResponse"];
+        };
+        RecoveryWeightSummaryResponse: {
+            currentWeightKg?: number;
+            /** Format: date */
+            currentWeightMeasuredOn?: string;
+            referenceWeightKg?: number;
+            /** Format: date */
+            referenceWeightMeasuredOn?: string;
+            weightChangeKg?: number;
+            weightChangePercentage?: number;
+            history?: components["schemas"]["WeightPoint"][];
+        };
+        RecoveryWorkoutResponse: {
+            /** Format: uuid */
+            workoutSessionId?: string;
+            title?: string;
+            /** Format: date-time */
+            performedAt?: string;
+            /** Format: int32 */
+            durationMinutes?: number;
+            /** @enum {string} */
+            activityType?: "STRENGTH" | "CARDIO" | "HIIT" | "RUNNING" | "CYCLING" | "WALKING" | "SWIMMING" | "YOGA" | "STRETCHING" | "OTHER";
+            sessionRpe?: number;
+            averageSetRpe?: number;
+            effectiveRpe?: number;
+            rpeSource?: string;
+            /** Format: int32 */
+            totalSets?: number;
+            /** Format: int32 */
+            setsWithRpe?: number;
+            weightKg?: number;
+            /** Format: date */
+            weightMeasuredOn?: string;
+            met?: number;
+            intensity?: string;
+            totalCaloriesKcal?: number;
+            activeCaloriesKcal?: number;
+            trainingLoad?: number;
+            /** @enum {string} */
+            dataStatus?: "COMPLETE" | "PARTIAL" | "INSUFFICIENT";
+            missingData?: string[];
+        };
+        WeightPoint: {
+            /** Format: date */
+            date?: string;
+            weightKg?: number;
+        };
         RatingRequest: {
             /** Format: int32 */
             stars?: number;
@@ -1113,6 +2652,42 @@ export interface components {
             athleteId?: string;
             athleteName?: string;
         };
+        NutritionPlanRequest: {
+            caloriesGoal: number;
+            proteinGoalG: number;
+            carbohydratesGoalG: number;
+            fatGoalG: number;
+            fiberGoalG?: number;
+            /** Format: date */
+            validFrom?: string;
+            /** Format: date */
+            validTo?: string;
+        };
+        NutritionPlanResponse: {
+            /** Format: uuid */
+            id?: string;
+            caloriesGoal?: number;
+            proteinGoalG?: number;
+            carbohydratesGoalG?: number;
+            fatGoalG?: number;
+            fiberGoalG?: number;
+            /** Format: date */
+            validFrom?: string;
+            /** Format: date */
+            validTo?: string;
+        };
+        MealLogRequest: {
+            /** @enum {string} */
+            mealType: "BREAKFAST" | "LUNCH" | "DINNER" | "SNACK";
+            /** Format: date-time */
+            consumedAt?: string;
+            notes?: string;
+        };
+        MealLogItemRequest: {
+            /** Format: uuid */
+            foodId: string;
+            quantityG: number;
+        };
         StartConversationRequest: {
             /** Format: uuid */
             counterpartId: string;
@@ -1147,6 +2722,49 @@ export interface components {
             /** Format: date-time */
             readAt?: string;
         };
+        SwipeRequest: {
+            /** Format: uuid */
+            targetId: string;
+            /** @enum {string} */
+            decision: "LIKE" | "SUPER_LIKE" | "PASS";
+        };
+        MatchResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            counterpartId?: string;
+            /** @enum {string} */
+            counterpartSide?: "ATHLETE" | "COACH";
+            counterpartFirstName?: string;
+            /** Format: int32 */
+            counterpartAge?: number;
+            counterpartAvatarUrl?: string;
+            counterpartHeadline?: string;
+            counterpartSports?: string[];
+            /** Format: date-time */
+            createdAt?: string;
+        };
+        SwipeResponse: {
+            /** @enum {string} */
+            decision?: "LIKE" | "SUPER_LIKE" | "PASS";
+            match?: components["schemas"]["MatchResponse"];
+            newMatch?: boolean;
+        };
+        InvitationResponse: {
+            coach?: components["schemas"]["UserSummary"];
+            athlete?: components["schemas"]["UserSummary"];
+            /** Format: date-time */
+            invitedAt?: string;
+        };
+        UserSummary: {
+            /** Format: uuid */
+            id?: string;
+            email?: string;
+            firstName?: string;
+            lastName?: string;
+            roles?: ("ATHLETE" | "COACH" | "ADMIN")[];
+            avatarUrl?: string;
+        };
         PostRequest: {
             content: string;
             imageUrl?: string;
@@ -1171,15 +2789,6 @@ export interface components {
         AddAthleteRequest: {
             /** Format: email */
             athleteEmail: string;
-        };
-        UserSummary: {
-            /** Format: uuid */
-            id?: string;
-            email?: string;
-            firstName?: string;
-            lastName?: string;
-            roles?: ("ATHLETE" | "COACH" | "ADMIN")[];
-            avatarUrl?: string;
         };
         SlotRequest: {
             /** Format: date-time */
@@ -1251,6 +2860,43 @@ export interface components {
             /** Format: email */
             email: string;
             password: string;
+        };
+        ProgramGenerationRequest: {
+            /** @enum {string} */
+            goal: "WEIGHT_LOSS" | "MUSCLE_GAIN" | "ENDURANCE" | "GENERAL_FITNESS";
+            /** @enum {string} */
+            level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+            /** Format: int32 */
+            sessionsPerWeek?: number;
+            equipment?: string;
+            constraints?: string;
+            /** Format: int32 */
+            variant?: number;
+        };
+        Day: {
+            label?: string;
+            exercises?: components["schemas"]["Item"][];
+        };
+        GeneratedProgramResponse: {
+            name?: string;
+            description?: string;
+            /** @enum {string} */
+            category?: "STRENGTH" | "CARDIO" | "HIIT" | "YOGA" | "STRETCHING";
+            /** @enum {string} */
+            level?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+            /** @enum {string} */
+            source?: "RULES" | "CLAUDE";
+            days?: components["schemas"]["Day"][];
+        };
+        Item: {
+            /** Format: uuid */
+            exerciseId?: string;
+            exerciseName?: string;
+            /** Format: int32 */
+            sets?: number;
+            reps?: string;
+            /** Format: int32 */
+            restSeconds?: number;
         };
         UpdateProfileRequest: {
             firstName?: string;
@@ -1386,10 +3032,205 @@ export interface components {
             /** Format: int32 */
             totalPages?: number;
         };
+        FoodResponse: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            category?: string;
+            caloriesKcal?: number;
+            proteinG?: number;
+            carbohydratesG?: number;
+            fatG?: number;
+            fiberG?: number;
+        };
+        NotificationResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** @enum {string} */
+            type?: "SESSION_REMINDER" | "SESSION_PENDING_VALIDATION" | "SESSION_VALIDATED" | "BOOKING_CREATED" | "BOOKING_CANCELLED" | "BOOKING_REMINDER" | "FOLLOW_REQUESTED" | "FOLLOW_ACCEPTED" | "FOLLOW_DECLINED";
+            title?: string;
+            body?: string;
+            link?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            readAt?: string;
+        };
+        PageResponseNotificationResponse: {
+            content?: components["schemas"]["NotificationResponse"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        UnreadCountResponse: {
+            /** Format: int64 */
+            count?: number;
+        };
         MessagePageResponse: {
             items?: components["schemas"]["MessageResponse"][];
             /** Format: uuid */
             nextCursor?: string;
+        };
+        CandidateResponse: {
+            /** Format: uuid */
+            userId?: string;
+            /** @enum {string} */
+            side?: "ATHLETE" | "COACH";
+            firstName?: string;
+            /** Format: int32 */
+            age?: number;
+            heightCm?: number;
+            avatarUrl?: string;
+            headline?: string;
+            about?: string;
+            sports?: string[];
+            goals?: string[];
+            levels?: string[];
+            availability?: string[];
+            /** @enum {string} */
+            trainingMode?: "ONSITE" | "REMOTE" | "BOTH";
+            city?: string;
+            /** Format: int32 */
+            sessionRateEur?: number;
+            /** Format: int32 */
+            score?: number;
+            reasons?: string[];
+            superLikedYou?: boolean;
+        };
+        BadgeResponse: {
+            /** Format: uuid */
+            id?: string;
+            code?: string;
+            name?: string;
+            description?: string;
+            /** Format: int32 */
+            threshold?: number;
+            /** Format: date-time */
+            awardedAt?: string;
+        };
+        GamificationProfileResponse: {
+            /** Format: int64 */
+            xp?: number;
+            /** Format: int32 */
+            level?: number;
+            /** Format: int64 */
+            levelStartXp?: number;
+            /** Format: int64 */
+            nextLevelXp?: number;
+            badges?: components["schemas"]["BadgeResponse"][];
+        };
+        LeaderboardEntryResponse: {
+            /** Format: int32 */
+            rank?: number;
+            /** Format: uuid */
+            userId?: string;
+            displayName?: string;
+            /** Format: int64 */
+            xp?: number;
+            /** Format: int32 */
+            level?: number;
+            you?: boolean;
+        };
+        ChallengeResponse: {
+            code?: string;
+            name?: string;
+            description?: string;
+            /** @enum {string} */
+            metric?: "SESSIONS" | "TRAINING_DAYS" | "SETS" | "VOLUME_KG";
+            /** @enum {string} */
+            period?: "WEEK" | "MONTH";
+            /** Format: int64 */
+            target?: number;
+            /** Format: int64 */
+            progress?: number;
+            completed?: boolean;
+            /** Format: date-time */
+            completedAt?: string;
+            /** Format: date */
+            periodStart?: string;
+            /** Format: date */
+            periodEnd?: string;
+            /** Format: int64 */
+            timesCompleted?: number;
+        };
+        PublicCoachProfileResponse: {
+            /** Format: uuid */
+            id?: string;
+            firstName?: string;
+            lastName?: string;
+            avatarUrl?: string;
+            headline?: string;
+            bio?: string;
+            /** @enum {string} */
+            viewerStatus?: "ANONYMOUS" | "SELF" | "NOT_ATHLETE" | "NONE" | "REQUESTED" | "INVITED" | "ACTIVE";
+        };
+        Athlete: {
+            /** Format: uuid */
+            id?: string;
+            firstName?: string;
+            lastName?: string;
+            avatarUrl?: string;
+        };
+        AthleteComparisonResponse: {
+            /** Format: int32 */
+            weeks?: number;
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            athletes?: components["schemas"]["Row"][];
+        };
+        Row: {
+            athlete?: components["schemas"]["Athlete"];
+            /** Format: int32 */
+            sessions?: number;
+            /** Format: int32 */
+            trainingDays?: number;
+            volumeKg?: number;
+            previousVolumeKg?: number;
+            /** Format: int32 */
+            plannedSessions?: number;
+            /** Format: int32 */
+            doneSessions?: number;
+            /** Format: int32 */
+            adherencePercent?: number;
+            /** Format: int32 */
+            currentStreakDays?: number;
+        };
+        AthleteOverviewResponse: {
+            athlete?: components["schemas"]["UserSummary"];
+            /** Format: int32 */
+            sessionsLast30Days?: number;
+            /** Format: date */
+            lastSessionDate?: string;
+            /** Format: int32 */
+            currentStreakDays?: number;
+            /** Format: int32 */
+            pendingValidations?: number;
+            upcomingSessions?: components["schemas"]["UpcomingSession"][];
+        };
+        UpcomingSession: {
+            /** Format: uuid */
+            id?: string;
+            title?: string;
+            /** Format: date */
+            scheduledDate?: string;
+        };
+        PageResponseNoteResponse: {
+            content?: components["schemas"]["NoteResponse"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
         };
         MuscleGroupResponse: {
             /** Format: uuid */
@@ -1417,6 +3258,52 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    saveWeight: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BodyWeightRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BodyWeightResponse"];
+                };
+            };
+        };
+    };
+    deleteWeight: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     getSession: {
         parameters: {
             query?: never;
@@ -1482,6 +3369,233 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    getDetails: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workoutSessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryWorkoutDetailsResponse"];
+                };
+            };
+        };
+    };
+    saveDetails: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workoutSessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoveryWorkoutDetailsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryWorkoutDetailsResponse"];
+                };
+            };
+        };
+    };
+    deleteDetails: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workoutSessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getSleepLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sleepLogId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SleepLogResponse"];
+                };
+            };
+        };
+    };
+    updateSleepLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sleepLogId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SleepLogRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SleepLogResponse"];
+                };
+            };
+        };
+    };
+    deleteSleepLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sleepLogId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoverySettingsResponse"];
+                };
+            };
+        };
+    };
+    updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoverySettingsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoverySettingsResponse"];
+                };
+            };
+        };
+    };
+    getCheckins: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryCheckinResponse"][];
+                };
+            };
+        };
+    };
+    saveCheckin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecoveryCheckinRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryCheckinResponse"];
+                };
             };
         };
     };
@@ -1553,7 +3667,261 @@ export interface operations {
             };
         };
     };
+    getRecipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecipeResponse"];
+                };
+            };
+        };
+    };
+    updateRecipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecipeResponse"];
+                };
+            };
+        };
+    };
+    deleteRecipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateMealItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mealLogId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMealLogItemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealLogResponse"];
+                };
+            };
+        };
+    };
+    deleteMealItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mealLogId: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealLogResponse"];
+                };
+            };
+        };
+    };
+    profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MyMatchProfileResponse"];
+                };
+            };
+        };
+    };
+    saveProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MyMatchProfileResponse"];
+                };
+            };
+        };
+    };
     get_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PublicProfileSettingsResponse"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePublicProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PublicProfileSettingsResponse"];
+                };
+            };
+        };
+    };
+    updateNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NoteResponse"];
+                };
+            };
+        };
+    };
+    deleteNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1575,7 +3943,7 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    update_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1717,6 +4085,118 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SessionResponse"];
+                };
+            };
+        };
+    };
+    getSleepLogs: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SleepLogResponse"][];
+                };
+            };
+        };
+    };
+    createSleepLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SleepLogRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SleepLogResponse"];
+                };
+            };
+        };
+    };
+    refreshOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryOverviewResponse"];
+                };
+            };
+        };
+    };
+    calculateAssessment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryAssessmentResponse"];
+                };
+            };
+        };
+    };
+    recalculateRange: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryAssessmentResponse"][];
                 };
             };
         };
@@ -1919,6 +4399,167 @@ export interface operations {
             };
         };
     };
+    getAllRecipes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecipeResponse"][];
+                };
+            };
+        };
+    };
+    createRecipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecipeResponse"];
+                };
+            };
+        };
+    };
+    getAllPlans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NutritionPlanResponse"][];
+                };
+            };
+        };
+    };
+    createPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NutritionPlanRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NutritionPlanResponse"];
+                };
+            };
+        };
+    };
+    getMealLogs: {
+        parameters: {
+            query: {
+                start: string;
+                end: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealLogResponse"][];
+                };
+            };
+        };
+    };
+    createMealLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MealLogRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealLogResponse"];
+                };
+            };
+        };
+    };
+    addFoodToMeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mealLogId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MealLogItemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealLogResponse"];
+                };
+            };
+        };
+    };
     list: {
         parameters: {
             query?: never;
@@ -2014,6 +4655,52 @@ export interface operations {
             };
         };
     };
+    swipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwipeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SwipeResponse"];
+                };
+            };
+        };
+    };
+    requestFollow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                coachId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationResponse"];
+                };
+            };
+        };
+    };
     create_1: {
         parameters: {
             query?: never;
@@ -2065,6 +4752,86 @@ export interface operations {
             };
         };
     };
+    decline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                coachId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                coachId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    decline_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    accept_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_1: {
         parameters: {
             query?: never;
@@ -2085,7 +4852,7 @@ export interface operations {
             };
         };
     };
-    add: {
+    invite: {
         parameters: {
             query?: never;
             header?: never;
@@ -2104,7 +4871,58 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["UserSummary"];
+                    "*/*": components["schemas"]["InvitationResponse"];
+                };
+            };
+        };
+    };
+    listNotes: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path: {
+                athleteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseNoteResponse"];
+                };
+            };
+        };
+    };
+    createNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NoteResponse"];
                 };
             };
         };
@@ -2302,7 +5120,31 @@ export interface operations {
             };
         };
     };
-    get_2: {
+    generate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgramGenerationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GeneratedProgramResponse"];
+                };
+            };
+        };
+    };
+    get_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -2322,7 +5164,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -2500,6 +5342,44 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                notificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    markRead_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
                 conversationId: string;
             };
             cookie?: never;
@@ -2553,6 +5433,29 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UserSummary"];
+                };
+            };
+        };
+    };
+    getWeightHistory: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BodyWeightResponse"][];
                 };
             };
         };
@@ -2725,6 +5628,223 @@ export interface operations {
             };
         };
     };
+    getWorkouts: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryWorkoutResponse"][];
+                };
+            };
+        };
+    };
+    getWorkout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workoutSessionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryWorkoutResponse"];
+                };
+            };
+        };
+    };
+    getDailySummaries: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryTrainingSummaryResponse"][];
+                };
+            };
+        };
+    };
+    getDailySummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryTrainingSummaryResponse"];
+                };
+            };
+        };
+    };
+    getOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryOverviewResponse"];
+                };
+            };
+        };
+    };
+    getCheckin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryCheckinResponse"];
+                };
+            };
+        };
+    };
+    deleteCheckin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getHistory: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryAssessmentResponse"][];
+                };
+            };
+        };
+    };
+    getAssessment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryAssessmentResponse"];
+                };
+            };
+        };
+    };
+    getToday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RecoveryAssessmentResponse"];
+                };
+            };
+        };
+    };
     getShared: {
         parameters: {
             query?: never;
@@ -2743,6 +5863,31 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ProgramResponse"];
+                };
+            };
+        };
+    };
+    fromMyCoaches: {
+        parameters: {
+            query?: {
+                category?: "STRENGTH" | "CARDIO" | "HIIT" | "YOGA" | "STRETCHING";
+                level?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseProgramResponse"];
                 };
             };
         };
@@ -2783,6 +5928,363 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ScheduledSessionResponse"][];
+                };
+            };
+        };
+    };
+    getCurrentPlan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NutritionPlanResponse"];
+                };
+            };
+        };
+    };
+    getPlanForDate: {
+        parameters: {
+            query: {
+                date: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NutritionPlanResponse"];
+                };
+            };
+        };
+    };
+    getMealLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mealLogId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealLogResponse"];
+                };
+            };
+        };
+    };
+    deleteMealLog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mealLogId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getAllFoods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FoodResponse"][];
+                };
+            };
+        };
+    };
+    getFoodById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                foodId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FoodResponse"];
+                };
+            };
+        };
+    };
+    searchFoods: {
+        parameters: {
+            query: {
+                name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FoodResponse"][];
+                };
+            };
+        };
+    };
+    getFoodsByCategory: {
+        parameters: {
+            query: {
+                name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FoodResponse"][];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseNotificationResponse"];
+                };
+            };
+        };
+    };
+    unreadCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UnreadCountResponse"];
+                };
+            };
+        };
+    };
+    matches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MatchResponse"][];
+                };
+            };
+        };
+    };
+    feed: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CandidateResponse"][];
+                };
+            };
+        };
+    };
+    me_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GamificationProfileResponse"];
+                };
+            };
+        };
+    };
+    leaderboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LeaderboardEntryResponse"][];
+                };
+            };
+        };
+    };
+    challenges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ChallengeResponse"][];
+                };
+            };
+        };
+    };
+    badges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BadgeResponse"][];
+                };
+            };
+        };
+    };
+    get_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                coachId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PublicCoachProfileResponse"];
                 };
             };
         };
@@ -2832,7 +6334,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    listSent: {
         parameters: {
             query?: never;
             header?: never;
@@ -2847,7 +6349,89 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["UserSummary"][];
+                    "*/*": components["schemas"]["InvitationResponse"][];
+                };
+            };
+        };
+    };
+    listReceived: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationResponse"][];
+                };
+            };
+        };
+    };
+    listSent_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationResponse"][];
+                };
+            };
+        };
+    };
+    listReceived_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationResponse"][];
+                };
+            };
+        };
+    };
+    compare: {
+        parameters: {
+            query?: {
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AthleteComparisonResponse"];
                 };
             };
         };
@@ -2867,12 +6451,54 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["TagResponse"][];
+                    "*/*": components["schemas"]["UserSummary"][];
+                };
+            };
+        };
+    };
+    overview_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AthleteOverviewResponse"];
                 };
             };
         };
     };
     list_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TagResponse"][];
+                };
+            };
+        };
+    };
+    list_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -3005,12 +6631,112 @@ export interface operations {
             };
         };
     };
+    unmatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                matchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     delete_3: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 postId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cancel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cancel_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                coachId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                coachId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    end_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                athleteId: string;
             };
             cookie?: never;
         };

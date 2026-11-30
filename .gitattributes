@@ -4,6 +4,9 @@
 # Linux start script should use lf
 /gradlew        text eol=lf
 
+# La CSP autorise le script de cette page par son empreinte, qui depend des fins de ligne
+/frontend/index.html text eol=lf
+
 # These are Windows script files and should use crlf
 *.bat           text eol=crlf
 

@@ -1,0 +1,49 @@
+# Essai local de la version de PRODUCTION (image unique + PostgreSQL), comme chez un hebergeur :
+#
+#   cp .env.production.example .env.production      # puis remplir JWT_SECRET et DB_PASSWORD
+#   docker compose --env-file .env.production -f docker-compose.prod.yml up --build
+#   -> http://localhost:8080
+#
+# Distinct de docker-compose.yml (developpement : seulement PostgreSQL et pgAdmin).
+
+name: fitcoach-prod
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-fitcoach}
+      POSTGRES_USER: ${DB_USER:-fitcoach}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD est obligatoire}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-fitcoach} -d ${DB_NAME:-fitcoach}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET est obligatoire (32 caracteres minimum)}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-fitcoach}
+      DB_USER: ${DB_USER:-fitcoach}
+      DB_PASSWORD: ${DB_PASSWORD}
+      FITCOACH_AI_STRATEGY: ${FITCOACH_AI_STRATEGY:-rules}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - uploads:/data/uploads
+
+volumes:
+  db-data:
+  uploads:

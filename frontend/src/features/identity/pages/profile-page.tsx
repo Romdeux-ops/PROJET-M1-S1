@@ -51,7 +51,7 @@ export function ProfilePage() {
   return (
     <>
       <PageHeader title="Mon profil" description="Informations du compte et préférences." />
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <ProfileCard fullName={fullName} />
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -109,6 +109,7 @@ function ProfileCard({ fullName }: { fullName: string }) {
             type="button"
             size="icon-sm"
             variant="secondary"
+            aria-label="Changer la photo de profil"
             className="absolute -right-1 -bottom-1 rounded-full shadow"
             disabled={uploadAvatar.isPending}
             onClick={() => fileInputRef.current?.click()}
@@ -170,7 +171,7 @@ function ProfileForm({ profile }: { profile: NonNullable<ReturnType<typeof usePr
   return (
     <Form {...form}>
       <form onSubmit={onSubmit} className="space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="firstName"
@@ -213,7 +214,7 @@ function ProfileForm({ profile }: { profile: NonNullable<ReturnType<typeof usePr
           )}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="fitnessGoal"
@@ -264,7 +265,7 @@ function ProfileForm({ profile }: { profile: NonNullable<ReturnType<typeof usePr
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="unitSystem"
