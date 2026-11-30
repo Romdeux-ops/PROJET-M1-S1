@@ -24,8 +24,8 @@ conflits de fusion.
 
 | Membre | Compte GitHub | Feature majeure | État dans la v0.1.3 |
 | --- | --- | --- | --- |
-| Romain | `Romdeux-ops` (propriétaire du dépôt) | Messagerie coach ↔ athlète, socle commun (architecture, Spring, Flyway, outillage et authentification côté frontend), **FitMatch** (rencontres sportives, 18 ans et plus) et **mise en ligne** | **Livrée** : conversation unique par paire, historique paginé par curseur, accusés de lecture, envoi conditionné à une relation active ou à un match FitMatch ; relecture de la version et déploiement sur Render |
-| Youcef | `Krat0s-web` | Portail de coaching | **Livré** : authentification JWT côté backend, réservation de créneaux (phase 9), passage de FitMatch aux 18 ans et plus, invitations coach → athlète (acceptation, refus, annulation, fin de suivi), notes privées, suivi d'un athlète, publications à images protégées, validation hiérarchique des séances, programmes visibles par les athlètes du coach avec notation, **profil public par QR code et demandes de suivi** (v0.1.2), **défis**, **comparaison des athlètes d'un coach**, **exports PDF/CSV**, **mode hors ligne**, **accessibilité** et **configuration de déploiement** (v0.1.3) |
+| Romain | `Romdeux-ops` (propriétaire du dépôt) | Messagerie coach ↔ athlète, socle commun (architecture, Spring, Flyway, outillage et authentification côté frontend), **réservation de créneaux** (phase 9), **FitMatch** (rencontres sportives, 18 ans et plus) et **mise en ligne** | **Livrée** : conversation unique par paire, historique paginé par curseur, accusés de lecture, envoi conditionné à une relation active ou à un match FitMatch ; relecture de la version et déploiement sur Render |
+| Youcef | `Krat0s-web` | Portail de coaching | **Livré** : authentification JWT côté backend, passage de FitMatch aux 18 ans et plus, notifications et rappels de réservation, invitations coach → athlète (acceptation, refus, annulation, fin de suivi), notes privées, suivi d'un athlète, publications à images protégées, validation hiérarchique des séances, programmes visibles par les athlètes du coach avec notation, **profil public par QR code et demandes de suivi** (v0.1.2), **défis**, **comparaison des athlètes d'un coach**, **exports PDF/CSV**, **mode hors ligne**, **accessibilité** et **configuration de déploiement** (v0.1.3) |
 | Mathieu | `Mathieuleboss` | Nutrition (plans alimentaires, journal des repas, besoins caloriques, recettes) et **sommeil / récupération** | **Intégrées dans la v0.1.3** : le code est celui de ses branches `feature/nutrition` et `feature/recovery` (commits de `Mathieuleboss`). Ses modules n'avaient aucun test : l'équipe en a ajouté 24 (nutrition et sommeil), qui ont révélé et fait corriger un défaut (modifier une recette échouait) ; l'équipe a aussi renuméroté ses migrations (V17, V18, V21) |
 
 Ce dossier présente l'état réel de la v0.1.3, qui réunit les trois features majeures et qui est **en ligne**.
@@ -225,7 +225,7 @@ base PostgreSQL), décrit par `render.yaml` ; guide pas à pas dans `doc/deploie
 | --- | --- |
 | Frontend | TypeScript strict, Vite, React 19 ; TanStack Router et Query ; react-hook-form + zod ; zustand ; Tailwind v4 + shadcn/ui (Radix) ; client typé `openapi-typescript` / `openapi-fetch` ; MSW ; Vitest + Testing Library ; oxlint, Prettier |
 | API / Backend | Java 21, Spring Boot 4.1 (Web MVC, Validation, Data JPA, Actuator) ; Spring Security + JWT (jjwt) ; contrôle d'accès par rôle (`@PreAuthorize`) et par relation coach/athlète ; erreurs ProblemDetail (RFC 9457) à codes stables ; springdoc-openapi (Swagger UI) ; tâches planifiées (rappels) |
-| Base de données | PostgreSQL 16 + pgAdmin via Docker Compose ; Flyway seule source de vérité du schéma (`ddl-auto=validate`), migrations V1 à V21 ; base `fitcoach_test` séparée pour les tests, même moteur qu'en production |
+| Base de données | PostgreSQL 16 + pgAdmin via Docker Compose ; Flyway seule source de vérité du schéma (`ddl-auto=validate`), migrations V1 à V21 ; base `fitcoach_test` séparée pour les tests, PostgreSQL aussi (en version 18 en production) |
 | Qualité / CI | JUnit 5 et Spring (tests d'intégration sur PostgreSQL réel), ArchUnit, JaCoCo ; Vitest, Testing Library, oxlint ; GitHub Actions |
 
 **Organisation du code.** Le backend est un monolithe modulaire découpé par fonctionnalité :
@@ -345,7 +345,7 @@ l'installation n'existent que dans la version de production (`build` + `preview`
   validations) mais peu de tests unitaires de leurs calculs.
 - **Back-office d'administration** : non réalisé.
 - **Pull Requests** : les #9, #13, #16, #17, #18, #19 et #20 restent ouvertes, leur contenu est dans `main` (à fermer).
-- **Bases de développement** ayant appliqué l'ancienne `V19__recovery.sql` : `flyway repair` ou base neuve
+- **Bases de développement** ayant appliqué l'ancienne `V19__recovery.sql` : à recréer sur une base neuve
   (sans effet sur une base de production neuve).
 - **Badges dynamiques** de couverture et de qualité de code : à brancher par le
   propriétaire du dépôt (compte Codecov ou SonarCloud et jeton).

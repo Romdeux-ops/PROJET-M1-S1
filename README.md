@@ -218,8 +218,8 @@ frontend `frontend/src/features/<module>`). Le detail est dans
 
 | Membre  | Compte GitHub   | Feature majeure                                                                                                                | v0.1.3                                                      |
 | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`), socle commun, FitMatch (module `matching`) et mise en ligne                   | Livree                                                      |
-| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach, JWT cote backend, reservation de creneaux (modules `coaching`, `program`, `booking`) | Livree                                                      |
+| Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`), socle commun, reservation de creneaux (module `booking`), FitMatch (module `matching`) et mise en ligne                   | Livree                                                      |
+| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach, JWT cote backend, notifications et rappels de reservation (modules `coaching`, `program`) | Livree                                                      |
 | Mathieu | `Mathieuleboss` | Nutrition (module `nutrition`) et sommeil / recuperation (module `recovery`)                                                   | Livree (tests ajoutes par l'equipe)                         |
 
 ## Organisation du code
