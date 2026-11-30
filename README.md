@@ -23,16 +23,17 @@ Le frontend React / TypeScript / Tailwind vit dans [`frontend/`](frontend/README
 
 ## Tester la v0.1.3
 
-Version de test, sur la branche `release/v0.1.3` (pas encore de tag : la v0.1.2, figee par son tag, reste
-la version du Rendu 3 — [release GitHub](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.2)). Le detail des changements est dans
-[CHANGELOG.md](CHANGELOG.md).
+Version deployee, figee par le tag `v0.1.3`
+([release GitHub](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.3)). **En ligne :**
+<https://fitcoach-wgig.onrender.com> (offre gratuite : le service s'endort apres ~15 min, la premiere visite
+suivante prend plus d'une minute, parfois plusieurs). Le detail des changements est dans [CHANGELOG.md](CHANGELOG.md).
 
 **Prerequis** : JDK 21, Docker Desktop **lance**, Node.js 22 ou plus, Git.
 
 ```bash
 git clone https://github.com/Romdeux-ops/PROJET-M1-S1.git
 cd PROJET-M1-S1
-git checkout release/v0.1.3
+git checkout v0.1.3
 cp .env.example .env               # PowerShell : Copy-Item .env.example .env
 docker compose up -d               # PostgreSQL (5432) et pgAdmin (5050)
 ./gradlew bootRun                  # Windows : .\gradlew.bat bootRun
@@ -217,9 +218,9 @@ frontend `frontend/src/features/<module>`). Le detail est dans
 
 | Membre  | Compte GitHub   | Feature majeure                                                                                                                | v0.1.3                                                      |
 | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`) et socle commun                                                                | Livree                                                      |
-| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach (modules `coaching`, `program`) | Livree                                                      |
-| Mathieu | `Mathieuleboss` | Nutrition et Recuperation                                                                                               | Livree (branche `feature/nutrition`, integree a la release) |
+| Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`), socle commun, reservation de creneaux (module `booking`), FitMatch (module `matching`) et mise en ligne                   | Livree                                                      |
+| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach, JWT cote backend, notifications et rappels de reservation (modules `coaching`, `program`) | Livree                                                      |
+| Mathieu | `Mathieuleboss` | Nutrition (module `nutrition`) et sommeil / recuperation (module `recovery`)                                                   | Livree (tests ajoutes par l'equipe)                         |
 
 ## Organisation du code
 
@@ -294,8 +295,8 @@ frontend.
 - [x] Phase 10 — messagerie
 - [x] Phase 11 — gamification
 - [x] Phase 12 — generation par IA
-- [ ] Phase 13 — nutrition 
-- [x] Phase 14 — back-office, CI, deploiement
+- [x] Phase 13 — nutrition
+- [x] Phase 14 — CI et deploiement (back-office non realise)
 - [x] Phase 15 — recuperation
 - [x] FitMatch — rencontres sportives athletes / coachs (hors plan, migration V19)
 
@@ -311,4 +312,4 @@ ouvre la messagerie, sans creer de relation de coaching ; retirer le match
 ferme l'envoi de messages et garde l'historique.
 
 La migration est V19, a la suite de V16 a V18 (profil public du coach,
-nutrition) apportees par `release/v0.1.2`.
+nutrition) apportees par la v0.1.2.

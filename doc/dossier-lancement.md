@@ -1,14 +1,16 @@
 # FitCoach — Dossier de lancement
 
-**Projet M1 S1 — Rendu 3 : v0.1.2 de l'application** · Plateforme fitness pour athlètes et coachs
+**Projet M1 S1 — Rendu 3 : v0.1.3 de l'application, déployée** · Plateforme fitness pour athlètes et coachs
 Romain (`Romdeux-ops`), Youcef (`Krat0s-web`) et Mathieu (`Mathieuleboss`)
-Release : <https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.2>
+Release : <https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.3>
+Application en ligne : <https://fitcoach-wgig.onrender.com>
 
 | Version | Date | Objet |
 | --- | --- | --- |
 | 1.0 | novembre 2026 | Rendu 1 : dossier de lancement |
 | 1.1 | 2026-11-17 | Rendu 2 : v0.1.0 de l'application, intégration continue, évolution du dossier |
 | 1.2 | 2026-11-25 | Rendu 3 : v0.1.2, version complète (nutrition, profil public par QR code, nouveau design, corrections) |
+| 1.3 | 2026-11-30 | Rendu 3 : v0.1.3, **version déployée** (FitMatch, sommeil et récupération, défis, exports, hors ligne, accessibilité, déploiement) |
 
 Ce dossier est versionné avec le code dans [`/doc`](.) : `dossier-lancement.md` est la source
 lisible, `dossier-lancement.pdf` en est la version compilée (voir `doc/README.md` pour la
@@ -20,13 +22,13 @@ Nous sommes trois. Chacun porte une **feature majeure** dans son propre module (
 `com.fitcoach.<module>`, frontend `frontend/src/features/<module>`), ce qui limite les
 conflits de fusion.
 
-| Membre | Compte GitHub | Feature majeure | État dans la v0.1.2 |
+| Membre | Compte GitHub | Feature majeure | État dans la v0.1.3 |
 | --- | --- | --- | --- |
-| Romain | `Romdeux-ops` (propriétaire du dépôt) | Messagerie coach ↔ athlète, et socle commun (architecture, JWT, Flyway, outillage frontend) | **Livrée** : conversation unique par paire, historique paginé par curseur, accusés de lecture, envoi conditionné à une relation active |
-| Youcef | `Krat0s-web` | Portail de coaching | **Livré** : invitations coach → athlète (acceptation, refus, annulation, fin de suivi), notes privées, suivi d'un athlète, publications à images protégées, validation hiérarchique des séances, programmes visibles par les athlètes du coach avec notation, **profil public par QR code et demandes de suivi** (v0.1.2) |
-| Mathieu | `Mathieuleboss` | Nutrition (plans alimentaires, journal des repas, besoins caloriques, recettes) | **Intégrée dans la v0.1.2** : le code est celui de sa branche `feature/nutrition` (commits de `Mathieuleboss`), fusionné dans `release/v0.1.2` ; l'équipe n'a fait que renuméroter ses deux migrations en V17 et V18 et formater ses fichiers (Prettier). Sa Pull Request n'est pas encore ouverte : elle reste à faire par Mathieu |
+| Romain | `Romdeux-ops` (propriétaire du dépôt) | Messagerie coach ↔ athlète, socle commun (architecture, Spring, Flyway, outillage et authentification côté frontend), **réservation de créneaux** (phase 9), **FitMatch** (rencontres sportives, 18 ans et plus) et **mise en ligne** | **Livrée** : conversation unique par paire, historique paginé par curseur, accusés de lecture, envoi conditionné à une relation active ou à un match FitMatch ; relecture de la version et déploiement sur Render |
+| Youcef | `Krat0s-web` | Portail de coaching | **Livré** : authentification JWT côté backend, passage de FitMatch aux 18 ans et plus, notifications et rappels de réservation, invitations coach → athlète (acceptation, refus, annulation, fin de suivi), notes privées, suivi d'un athlète, publications à images protégées, validation hiérarchique des séances, programmes visibles par les athlètes du coach avec notation, **profil public par QR code et demandes de suivi** (v0.1.2), **défis**, **comparaison des athlètes d'un coach**, **exports PDF/CSV**, **mode hors ligne**, **accessibilité** et **configuration de déploiement** (v0.1.3) |
+| Mathieu | `Mathieuleboss` | Nutrition (plans alimentaires, journal des repas, besoins caloriques, recettes) et **sommeil / récupération** | **Intégrées dans la v0.1.3** : le code est celui de ses branches `feature/nutrition` et `feature/recovery` (commits de `Mathieuleboss`). Ses modules n'avaient aucun test : l'équipe en a ajouté 24 (nutrition et sommeil), qui ont révélé et fait corriger un défaut (modifier une recette échouait) ; l'équipe a aussi renuméroté ses migrations (V17, V18, V21) |
 
-Ce dossier présente l'état réel de la v0.1.2, qui réunit les trois features majeures.
+Ce dossier présente l'état réel de la v0.1.3, qui réunit les trois features majeures et qui est **en ligne**.
 Une fonctionnalité supplémentaire (génération de programmes, gamification, notifications) a
 été développée par l'équipe en plus des fonctionnalités majeures individuelles.
 
@@ -34,25 +36,27 @@ Une fonctionnalité supplémentaire (génération de programmes, gamification, n
 
 - Dépôt principal (backend, frontend, documentation) :
   <https://github.com/Romdeux-ops/PROJET-M1-S1>
-- **Release GitHub de la v0.1.2** (tag `v0.1.2`) :
-  <https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.2>
-- Version figée par le tag **`v0.1.2`** : `git checkout v0.1.2` donne exactement la version
-  livrée. La branche `release/v0.1.2` porte le même code. La release précédente reste
-  disponible : <https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.0>.
+- **Release GitHub de la v0.1.3** (tag `v0.1.3`, commit `8817b13` : le code de la v0.1.3, `main` pouvant avancer ensuite) :
+  <https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.3>
+- **Application déployée** (code de la v0.1.3) : <https://fitcoach-wgig.onrender.com>
+- Version figée par le tag **`v0.1.3`** : `git checkout v0.1.3` donne exactement la version
+  livrée et déployée. Les versions précédentes restent disponibles :
+  [v0.1.2](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.2) et
+  [v0.1.0](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.0).
 - Monorepo : backend Spring Boot à la racine, frontend React dans `frontend/`.
 
-**Règles d'équipe.** Aucun commit direct sur `main` : chaque fonctionnalité a sa branche
+**Règles d'équipe.** En règle générale, aucun commit direct sur `main` : chaque fonctionnalité a sa branche
 (`feature/...`, `fix/...`, `doc/...`) et passe par une Pull Request relue par un autre
 membre. Une migration de base de données n'est jamais modifiée après sa fusion. Rien ne
 se fusionne sans tests verts (`./gradlew test` et CI frontend).
 
-**Pull Requests de la v0.1.0** (ouvertes, non fusionnées à la date du dossier ; #15 est la
-Pull Request brouillon de la branche `release/v0.1.0`) : #7 dossier,
-#8 gamification (V11), #9 correction du statut 403, #10 rappels et notifications (V12),
-#11 invitations et suivi (V13), #12 programmes pour les athlètes (V14), #13 génération de
-programmes, #14 intégration continue et couverture. Elles sont fusionnées dans l'ordre des
-migrations ; la branche `release/v0.1.0` les réunit toutes pour permettre de tester la
-version complète sans attendre.
+**Pull Requests.** La **PR #21** (« release v0.1.3 : toutes les fonctionnalités + déploiement ») a été
+relue par Romain, corrigée (commit `e0c54a0`) puis **fusionnée dans `main`** : elle réunit le contenu des
+PR #7 à #20 (dossier, gamification, rappels, invitations, programmes, génération de programmes,
+intégration continue, corrections, design, FitMatch). Les PR #7, #8, #10, #11, #12, #14 et #15 ont été
+marquées fusionnées avec la PR #21 ; les PR #9, #13, #16, #17, #18, #19 et #20 restent ouvertes à la date du
+dossier et sont à fermer, leur contenu étant déjà dans `main`. Les migrations ont été renumérotées pour s'enchaîner
+(V15 validation, V16 profil public, V17-V18 nutrition, V19 FitMatch, V20 défis, V21 récupération).
 
 ## 3. Le projet et son caractère innovant
 
@@ -109,17 +113,31 @@ Trois rôles : ATHLETE, COACH, ADMIN.
 5. **Les rappels et notifications (livré)** — une cloche signale les séances prévues
    aujourd'hui ou demain, les séances à valider ou validées et les réservations.
 6. **La progression gamifiée (livré)** — badges (première séance, 10 et 50 séances, premier
-   programme, séries de 7 et 30 jours, premier record, 10 records), niveaux et classement.
-7. **La nutrition (en cours, prochaine version)** — plans alimentaires, journal des repas et besoins caloriques.
-8. **L'administrateur (prévu)** — back-office pour superviser les comptes et modérer les
-   contenus publics.
+   programme, séries de 7 et 30 jours, premier record, 10 records), niveaux et classement, et
+   **défis** de la semaine et du mois dont la progression se déduit des séances.
+7. **La nutrition (livré)** — objectifs caloriques et de macronutriments, journal des repas par
+   quantité, recettes avec valeurs par portion ; données privées à chaque compte.
+8. **Le sommeil et la récupération (livré)** — Lina note sa nuit et son ressenti du jour ; l'application
+   calcule un score de sommeil, une réserve d'énergie et une préparation à l'entraînement (estimations,
+   non médicales), recalculées quand ses séances ou son poids changent. Aucune de ces données de santé
+   n'est visible d'un autre compte, coach compris.
+9. **FitMatch (livré)** — un athlète ou un coach majeur crée son profil, découvre des profils triés par
+   compatibilité sportive (sports, objectif, niveau, créneaux, lieu, budget), et un like réciproque ouvre
+   la messagerie, sans créer de relation de coaching. **Réservé aux 18 ans et plus.**
+10. **La comparaison des athlètes (livré)** — Karim compare ses athlètes actifs (séances, volume, assiduité,
+    série) sur 2 à 12 semaines ; la vue est privée au coach.
+11. **Les exports (livré)** — le carnet d'entraînement en CSV ou PDF, un programme en PDF.
+12. **Hors ligne et installation (livré)** — l'application s'installe et reste consultable sans réseau
+    (données de consultation seulement, vidées à la déconnexion).
+13. **L'administrateur (prévu)** — back-office pour superviser les comptes et modérer les
+    contenus publics.
 
-## 5. Contenu de la v0.1.0, phase par phase
+## 5. Contenu du projet, phase par phase
 
 Le projet suit un plan incrémental en quatorze phases, chacune livrée par sa branche, sa
 Pull Request, sa migration Flyway et ses tests.
 
-| Phase | Contenu | État dans la v0.1.0 |
+| Phase | Contenu | État dans la v0.1.3 |
 | --- | --- | --- |
 | 1 | Socle technique : Gradle, Docker Compose, base de données, migration initiale | Livrée |
 | 2 | Authentification JWT, rôles, profil, préférences, poids corporel | Livrée |
@@ -131,13 +149,13 @@ Pull Request, sa migration Flyway et ses tests.
 | 8 | Portail de coaching : invitations, notes privées, suivi, publications | Livrée |
 | 9 | Réservation de créneaux : disponibilités, réservation, annulation | Livrée |
 | 10 | Messagerie coach ↔ athlète | Livrée |
-| 11 | Gamification : badges, expérience, niveaux, classement | Livrée (défis non faits) |
+| 11 | Gamification : badges, expérience, niveaux, classement, défis | Livrée (défis ajoutés en v0.1.3) |
 | 12 | Génération de programmes (règles, Claude en option) | Livrée |
-| 13 | Nutrition (bonus) | En cours (Mathieu), prochaine version |
-| 14 | Back-office, CI, déploiement | CI livrée ; back-office et déploiement non réalisés |
+| 13 | Nutrition (bonus) et sommeil / récupération | Livrées (Mathieu), avec tests |
+| 14 | Back-office, CI, déploiement | CI et **déploiement livrés** (v0.1.3) ; back-office non réalisé |
 
-Hors plan numéroté : notifications et rappels (migration V12) et programmes visibles par les
-athlètes du coach (V14). Le détail est dans `CHANGELOG.md`.
+Hors plan numéroté : notifications et rappels (migration V12), programmes visibles par les
+athlètes du coach (V14), profil public par QR code (V16), FitMatch (V19). Le détail est dans `CHANGELOG.md`.
 
 ### 5.1 Ajouts de la v0.1.2
 
@@ -159,6 +177,35 @@ celle mesurée sur la v0.1.0.
 du QR exporté, redirection conservée à l'inscription, restauration de l'ancien statut quand une
 demande est retirée, adresse publique configurable pour scanner depuis un téléphone).
 
+### 5.2 Ajouts de la v0.1.3
+
+La v0.1.3 réunit la v0.1.2, FitMatch, le sommeil, six fonctionnalités de confort, l'accessibilité et le
+déploiement, puis les corrections de deux relectures. Le schéma de base de données va de `V1` à `V21`.
+
+| Ajout | Contenu |
+| --- | --- |
+| FitMatch (Romain, V19) | Profil en trois étapes, fil de cartes à swiper, score de compatibilité sur 100 avec les raisons affichées, match réciproque qui ouvre la messagerie ; seul le prénom est exposé ; **18 ans et plus** : un compte qui passe sous 18 ans disparaît du fil et perd l'accès à ses conversations |
+| Sommeil et récupération (Mathieu, V21) | Journal du sommeil (une nuit par jour), objectif de sommeil, questionnaire quotidien, séances annotées (RPE), scores de sommeil, de réserve d'énergie et de préparation ; fenêtre d'historique de 90 jours ; recalcul en arrière-plan quand le carnet ou le poids change |
+| Défis (V20) | Six défis (séances, jours actifs, séries, volume) sur la semaine ou le mois ; la réussite d'une période reste acquise si une séance est supprimée ensuite |
+| Comparaison des athlètes | Classement privé au coach par séances, volume, assiduité ou série ; tendance du volume sur la période précédente |
+| Exports | Carnet en CSV (format français, cellules protégées contre l'injection de formules) et en PDF ; programme en PDF ; générés dans le navigateur, bibliothèque chargée à la demande |
+| Hors ligne et installation | Application installable ; coque précachée ; seules les lectures de consultation sont gardées ; cache vidé à la déconnexion ; écritures refusées proprement hors connexion |
+| Accessibilité | Audit WCAG AA avec axe-core dans un vrai navigateur (clair, sombre, quatre palettes) : contrastes, noms accessibles, lien « Aller au contenu » ; tests automatiques qui échouent si un défaut revient |
+| Déploiement | Image Docker unique (API + application React servie par Spring), profil de production, `render.yaml`, guide `doc/deploiement.md` |
+
+**Vérifications de la v0.1.3** (2026-11-30) : **303 tests backend** (migrations V1 à V21 sur base neuve) et
+**286 tests frontend** verts ; lint, typecheck, Prettier et build propres ; `npm audit` des dépendances de
+production à 0 ; audit d'accessibilité sans défaut ; parcours de 66 pages avec trois rôles sans erreur
+JavaScript ni erreur serveur ; image de production construite et lancée sur une base vide (démarrage,
+inscription, rechargement sur les routes, service worker, hors ligne, 0 violation de la politique de contenu,
+Swagger fermé, aucun compte de démonstration).
+
+**Deux relectures.** Romain a relu la version : un premier rapport (récupération sans borne de dates, export
+limité à 100 séances, colonne manquante du CSV, débordement mobile, tests instables, dépendances) puis la
+relecture de la PR #21 (sécurité des adresses encodées, récupération, hors ligne, Windows). Tout a été
+corrigé avant la fusion. En testant les modules de Mathieu, l'équipe a aussi trouvé et corrigé un défaut
+(modifier une recette échouait) ; un test qui échoue sans le correctif le verrouille.
+
 ## 6. Architecture et frameworks
 
 ```
@@ -170,17 +217,21 @@ Navigateur ──▶ React SPA (Vite, :5173) ──HTTP/JSON, JWT Bearer──�
                                                             PostgreSQL 16 (Docker)
 ```
 
+**En production**, une seule image Docker contient l'API **et** l'application : Spring sert les fichiers
+du frontend (`SpaResourceConfig`), donc une seule adresse et aucun CORS. Hébergement : Render (service web +
+base PostgreSQL), décrit par `render.yaml` ; guide pas à pas dans `doc/deploiement.md`.
+
 | Couche | Technologies |
 | --- | --- |
 | Frontend | TypeScript strict, Vite, React 19 ; TanStack Router et Query ; react-hook-form + zod ; zustand ; Tailwind v4 + shadcn/ui (Radix) ; client typé `openapi-typescript` / `openapi-fetch` ; MSW ; Vitest + Testing Library ; oxlint, Prettier |
 | API / Backend | Java 21, Spring Boot 4.1 (Web MVC, Validation, Data JPA, Actuator) ; Spring Security + JWT (jjwt) ; contrôle d'accès par rôle (`@PreAuthorize`) et par relation coach/athlète ; erreurs ProblemDetail (RFC 9457) à codes stables ; springdoc-openapi (Swagger UI) ; tâches planifiées (rappels) |
-| Base de données | PostgreSQL 16 + pgAdmin via Docker Compose ; Flyway seule source de vérité du schéma (`ddl-auto=validate`), migrations V1 à V14, une par phase ; base `fitcoach_test` séparée pour les tests, même moteur qu'en production |
+| Base de données | PostgreSQL 16 + pgAdmin via Docker Compose ; Flyway seule source de vérité du schéma (`ddl-auto=validate`), migrations V1 à V21 ; base `fitcoach_test` séparée pour les tests, PostgreSQL aussi (en version 18 en production) |
 | Qualité / CI | JUnit 5 et Spring (tests d'intégration sur PostgreSQL réel), ArchUnit, JaCoCo ; Vitest, Testing Library, oxlint ; GitHub Actions |
 
 **Organisation du code.** Le backend est un monolithe modulaire découpé par fonctionnalité :
 `common` (configuration, sécurité, erreurs), `identity`, `catalog`, `program`, `training`,
 `planning`, `stats`, `coaching`, `booking`, `messaging`, `gamification`, `notification`,
-`ai`, et les modules réservés `nutrition` et `admin`. Chaque module se découpe en `web`,
+`ai`, `matching`, `nutrition`, `recovery`, et le module réservé `admin`. Chaque module se découpe en `web`,
 `service`, `repository` et `domain`, avec ses `dto`, ses `exception` et, quand d'autres
 modules en ont besoin, une façade `api`. Un module n'utilise un autre module que par cette
 façade, et `common` ne dépend d'aucun module métier : deux règles vérifiées à chaque build
@@ -195,6 +246,13 @@ pour ne pas révéler leur existence ; images de publications servies par un poi
 authentifié réservé au coach et à ses clients actifs ; contenu réel des fichiers envoyés
 vérifié ; erreurs d'intégrité journalisées sans détail exposé au client.
 
+**Sécurité de la mise en ligne.** HTTPS et HSTS imposés par l'hébergeur ; politique de contenu (`Content-Security-Policy`)
+sans `unsafe-inline` pour les scripts (le seul script en ligne est autorisé par son empreinte, vérifiée par un
+test) ; pas d'inclusion dans un cadre externe ; Swagger et configuration du serveur fermés ; aucun compte de
+démonstration ni secret dans le dépôt (la clé JWT est générée par l'hébergeur) ; image exécutée sans droits
+d'administration. Données de santé (sommeil, ressenti) privées à chaque compte, y compris vis-à-vis du coach ;
+FitMatch réservé aux adultes.
+
 ## 7. Intégration continue et qualité
 
 **Workflows GitHub Actions** (`.github/workflows/`) :
@@ -203,12 +261,13 @@ vérifié ; erreurs d'intégrité journalisées sans détail exposé au client.
 | --- | --- | --- |
 | `backend.yml` | modifications de `src/**`, `build.gradle`, `gradle/**` | Java 21, PostgreSQL 16 en service, `./gradlew build` (tests + JaCoCo), rapport de couverture en artefact |
 | `frontend.yml` | modifications de `frontend/**` | lint, format, typecheck, tests avec couverture, build, rapport en artefact |
+| `docker.yml` | modifications du `Dockerfile`, du backend ou du frontend | construction de l'image de production (rien n'est publié) |
 
 Ils s'exécutent à chaque Pull Request concernée. Sur la Pull Request brouillon #15, les
 deux workflows (backend et frontend) sont **passés au vert** sur le commit `407cd7c`, celui
 que désigne le tag `v0.1.0`.
 
-**Tests et couverture, mesurés sur la v0.1.0** (2026-11-17) :
+**Tests et couverture.** Mesures de la v0.1.0 (2026-11-17), conservées pour comparaison ; la v0.1.3 compte **303 tests backend** et **286 tests frontend** (couverture backend de la v0.1.3, mesurée sur le code de `main` : **84,8 %** des lignes, soit 5 539 sur 6 534, et 65 % des branches, au-dessus des 81 % de la v0.1.0 ; couverture frontend non remesurée) :
 
 | Périmètre | Tests | Couverture (lignes) |
 | --- | --- | --- |
@@ -247,30 +306,47 @@ restent humaines**.
   inconnus sont écartés, séries et répétitions bornées) et **n'écrit jamais en base** :
   l'utilisateur l'enregistre explicitement par les routes habituelles des programmes.
 
-## 9. Installer et tester la v0.1.2
+## 9. Utiliser, installer et tester la v0.1.3
 
-Prérequis : JDK 21, Docker Desktop lancé, Node.js 22 ou plus, Git. Le pas à pas complet,
-le parcours de test et le dépannage sont dans la section « Tester la v0.1.2 » du `README.md`.
-En résumé :
+**En ligne** : <https://fitcoach-wgig.onrender.com> (créer un compte). Sur l'offre gratuite, le service
+s'endort après environ 15 minutes : la première visite suivante prend plus d'une minute, parfois plusieurs.
+
+**En local.** Prérequis : JDK 21, Docker Desktop lancé, Node.js 22 ou plus, Git. Le pas à pas complet, le
+parcours de test et le dépannage sont dans la section « Tester la v0.1.3 » du `README.md`.
 
 ```
 git clone https://github.com/Romdeux-ops/PROJET-M1-S1.git && cd PROJET-M1-S1
-git checkout v0.1.2
+git checkout v0.1.3
 cp .env.example .env && docker compose up -d
 ./gradlew bootRun                  # terminal 1
-cd frontend && npm install && npm run dev    # terminal 2 : http://localhost:5173
+cd frontend && npm install && npm run build && npm run preview   # terminal 2 : http://localhost:5173
 ```
 
 Sur une base vide en profil `dev`, deux comptes de démonstration sont créés
 (`coach@fitcoach.dev` et `athlete@fitcoach.dev`, mot de passe `Password1`), déjà reliés,
-avec un programme visible par les athlètes et une séance prévue aujourd'hui.
+avec un programme visible par les athlètes et une séance prévue aujourd'hui. Le mode hors ligne et
+l'installation n'existent que dans la version de production (`build` + `preview`), pas avec `npm run dev`.
 `npm run dev:mock` lance le frontend seul, avec une API simulée.
+
+**Version de production en local** (même image que celle déployée) : `docker compose --env-file .env.production
+-f docker-compose.prod.yml up --build`, puis <http://localhost:8080> (voir `doc/deploiement.md`).
 
 ## 10. Limites connues et feuille de route
 
-- **Nutrition** (Mathieu) : intégrée dans la v0.1.2 mais sans Pull Request ni CI sur sa branche ; son code n'a pas été relu en détail par le reste de l'équipe, seulement compilé et testé.
-- **Back-office d'administration** et **déploiement** : non réalisés.
-- **Défis** de la gamification : non implémentés (badges, expérience et classement le sont).
+- **Offre gratuite de l'hébergeur** : le service s'endort après ~15 minutes (réveil : plus d'une minute, parfois plusieurs) ; les **photos de profil et images
+  de publications envoyées ne survivent pas à un redémarrage** (pas de disque persistant) ; la base gratuite
+  expire au bout de 30 jours (sauvegarde à prévoir) ; 512 Mo de mémoire, suffisant pour une démonstration.
+- **Scores de récupération** : estimations issues de modèles expérimentaux à partir de données déclaratives, sans
+  valeur médicale ; un jour recalculé coûte de l'ordre de 0,3 s, d'où la fenêtre d'historique de 90 jours.
+- **FitMatch** : l'âge repose sur la date de naissance déclarée (aucune vérification d'identité) ; les comptes
+  de 16-17 ans existants ne sont pas supprimés mais deviennent invisibles et bloqués.
+- **Couverture de tests** : 84,8 % des lignes côté backend ; le point faible est le calcul des scores de
+  récupération (`recovery/service/scoring`, 35,6 %). La nutrition et le sommeil ont des tests d'API (isolation,
+  validations) mais peu de tests unitaires de leurs calculs.
+- **Back-office d'administration** : non réalisé.
+- **Pull Requests** : les #9, #13, #16, #17, #18, #19 et #20 restent ouvertes, leur contenu est dans `main` (à fermer).
+- **Bases de développement** ayant appliqué l'ancienne `V19__recovery.sql` : à recréer sur une base neuve
+  (sans effet sur une base de production neuve).
 - **Badges dynamiques** de couverture et de qualité de code : à brancher par le
   propriétaire du dépôt (compte Codecov ou SonarCloud et jeton).
 - **Fichier `LICENSE`** absent : la licence est à choisir par le propriétaire du dépôt ;
@@ -279,6 +355,6 @@ avec un programme visible par les athlètes et une séance prévue aujourd'hui.
   API (aucun appel réel dans les tests) ; seul le générateur à règles est vérifié de bout
   en bout. Les contraintes libres saisies par l'utilisateur ne sont pas interprétées par
   les règles.
-- **Pistes** pour la suite : export PDF/CSV du carnet, mode hors ligne (PWA), comparaison de
-  progression entre athlètes d'un même coach, validation optionnelle des réservations par
-  le coach, déploiement.
+- **Pistes** pour la suite : stockage d'objets pour les photos (survivre aux redémarrages), notifications
+  des défis réussis, défis proposés par un coach à ses athlètes, comparaison côté athlète avec consentement,
+  validation optionnelle des réservations par le coach, back-office.

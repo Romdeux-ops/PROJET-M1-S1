@@ -99,7 +99,7 @@ reverse proxy HTTPS (Caddy ou Nginx avec Let's Encrypt) qui relaie vers le port 
 | --- | --- |
 | Le service redémarre en boucle, journal : `JWT_SECRET` | Variable absente, trop courte, ou valeur de développement. |
 | `Connection refused` / `password authentication failed` | `DB_HOST`, `DB_USER` ou `DB_PASSWORD` incorrects ; base pas encore prête. |
-| `Detected applied migration not resolved locally: 19` | Une base de développement a appliqué l'ancienne `V19__recovery.sql` de la branche `feature/recovery`. Repartir d'une base neuve, ou `flyway repair`. Ne concerne pas une base de production neuve. |
+| `Detected applied migration not resolved locally: 19` | Une base de développement a appliqué l'ancienne `V19__recovery.sql` de la branche `feature/recovery`. Repartir d'une base neuve. Ne concerne pas une base de production neuve. |
 | Page blanche après une mise à jour | Ancien service worker en cache : recharger en forçant (Ctrl+Maj+R) ; `sw.js` et `index.html` sont pourtant servis sans cache. |
 | `403` à la connexion depuis une autre adresse | `CORS_ALLOWED_ORIGINS` ne contient pas cette adresse (seulement utile si l'application est servie à part). |
 
