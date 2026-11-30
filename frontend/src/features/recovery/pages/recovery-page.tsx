@@ -86,8 +86,8 @@ export function RecoveryPage() {
   return (
     <>
       <PageHeader
-        title="Recovery"
-        description="Suivez votre récupération, analysez votre sommeil et adaptez vos entraînements."
+        title="Récupération"
+        description="Suivez votre sommeil, votre énergie et adaptez vos entraînements à votre état de forme."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {overview && <RecoverySettingsDialog settings={overview.settings} />}
@@ -124,13 +124,13 @@ export function RecoveryPage() {
           >
             <span>
               {lastCalculation
-                ? `Dernière évaluation : ${lastCalculation}`
-                : 'Aucune évaluation calculée pour aujourd’hui.'}
+                ? `Dernière mise à jour : ${lastCalculation}`
+                : 'Aucun indicateur calculé pour aujourd’hui.'}
             </span>
 
             {overviewQuery.isFetching && <span>Chargement des données...</span>}
 
-            {refreshing && <span>Recalcul des indicateurs en cours...</span>}
+            {refreshing && <span>Mise à jour de vos indicateurs...</span>}
           </div>
 
           {overviewQuery.isError && (
@@ -142,11 +142,13 @@ export function RecoveryPage() {
               role="alert"
               className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm"
             >
-              <p className="font-medium">Impossible d'actualiser les évaluations.</p>
+              <p className="font-medium">
+                Impossible de mettre à jour vos indicateurs.
+              </p>
 
               <p className="mt-1 text-muted-foreground">
-                Les dernières données disponibles restent affichées. Vous pouvez réessayer avec le
-                bouton Actualiser.
+                Vos dernières données restent affichées. Vous pouvez réessayer
+                avec le bouton Actualiser.
               </p>
             </div>
           )}
@@ -155,8 +157,8 @@ export function RecoveryPage() {
             <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
 
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Après une modification de vos entraînements ou de votre poids, utilisez le bouton
-              Actualiser pour recalculer vos indicateurs sur les 30 derniers jours.
+              Après avoir modifié vos entraînements ou votre poids, cliquez sur
+              Actualiser pour mettre à jour vos indicateurs des 30 derniers jours.
             </p>
           </div>
 
@@ -169,17 +171,17 @@ export function RecoveryPage() {
 
               <TabsTrigger value="body-battery" className="min-h-9">
                 <BatteryCharging className="size-4" />
-                Body Battery
+                Énergie
               </TabsTrigger>
 
               <TabsTrigger value="sleep" className="min-h-9">
                 <Moon className="size-4" />
-                Sleep Score
+                Sommeil
               </TabsTrigger>
 
               <TabsTrigger value="training-readiness" className="min-h-9">
                 <Activity className="size-4" />
-                Training Readiness
+                Préparation sportive
               </TabsTrigger>
             </TabsList>
 
@@ -204,7 +206,9 @@ export function RecoveryPage() {
 
       {!overviewQuery.isPending && !overviewQuery.isError && !overview && (
         <div className="rounded-xl border border-dashed p-8 text-center">
-          <p className="text-sm text-muted-foreground">Aucune donnée de récupération disponible.</p>
+          <p className="text-sm text-muted-foreground">
+            Aucune donnée de récupération disponible.
+          </p>
 
           <Button type="button" variant="outline" className="mt-4" onClick={handleRetry}>
             Réessayer
