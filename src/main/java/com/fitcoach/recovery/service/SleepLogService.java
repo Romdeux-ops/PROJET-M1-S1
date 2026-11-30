@@ -27,15 +27,18 @@ public class SleepLogService {
 
     private final SleepLogRepository sleepLogRepository;
     private final Clock clock;
+    private final RecoveryLimits limits;
     private final ApplicationEventPublisher eventPublisher;
 
     public SleepLogService(
             SleepLogRepository sleepLogRepository,
             Clock clock,
+            RecoveryLimits limits,
             ApplicationEventPublisher eventPublisher
     ) {
         this.sleepLogRepository = sleepLogRepository;
         this.clock = clock;
+        this.limits = limits;
         this.eventPublisher = eventPublisher;
     }
 
@@ -240,6 +243,13 @@ public class SleepLogService {
             throw new InvalidRecoveryException(
                     "Une nuit de sommeil ne peut pas "
                     + "etre enregistree dans le futur."
+            );
+        }
+
+        if (resolveSleepDate(wakeTime).isBefore(limits.earliestDate())) {
+            throw new InvalidRecoveryException(
+                    "Une nuit de sommeil ne peut pas "
+                    + "remonter a plus de " + limits.maxHistoryDays() + " jours."
             );
         }
 

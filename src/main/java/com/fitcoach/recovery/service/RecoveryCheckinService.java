@@ -24,15 +24,18 @@ public class RecoveryCheckinService {
 
     private final RecoveryCheckinRepository checkinRepository;
     private final Clock clock;
+    private final RecoveryLimits limits;
     private final ApplicationEventPublisher eventPublisher;
 
     public RecoveryCheckinService(
             RecoveryCheckinRepository checkinRepository,
             Clock clock,
+            RecoveryLimits limits,
             ApplicationEventPublisher eventPublisher
     ) {
         this.checkinRepository = checkinRepository;
         this.clock = clock;
+        this.limits = limits;
         this.eventPublisher = eventPublisher;
     }
 
@@ -148,7 +151,9 @@ public class RecoveryCheckinService {
 
         if (request.checkinDate() == null ||
                 request.checkinDate()
-                        .isAfter(LocalDate.now(clock))) {
+                        .isAfter(LocalDate.now(clock)) ||
+                request.checkinDate()
+                        .isBefore(limits.earliestDate())) {
 
             throw new InvalidRecoveryException(
                     "La date du questionnaire est invalide."

@@ -41,18 +41,21 @@ public class RecoveryRecalculationService {
     private final SleepLogRepository sleepLogRepository;
 
     private final Clock clock;
+    private final RecoveryLimits limits;
 
     public RecoveryRecalculationService(
             RecoveryAssessmentService assessmentService,
             RecoveryAssessmentRepository assessmentRepository,
             SleepLogRepository sleepLogRepository,
-            Clock clock
+            Clock clock,
+            RecoveryLimits limits
     ) {
 
         this.assessmentService = assessmentService;
         this.assessmentRepository = assessmentRepository;
         this.sleepLogRepository = sleepLogRepository;
         this.clock = clock;
+        this.limits = limits;
     }
 
     // ==========================================
@@ -71,9 +74,13 @@ public class RecoveryRecalculationService {
 
         LocalDate today = LocalDate.now(clock);
 
-        LocalDate from = resolveStartDate(
-                event,
-                today
+        // Fenetre plafonnee : une donnee tres ancienne ne doit pas declencher des milliers de calculs.
+        LocalDate from = max(
+                resolveStartDate(
+                        event,
+                        today
+                ),
+                limits.earliestDate()
         );
 
         if (from.isAfter(today)) {
@@ -93,6 +100,10 @@ public class RecoveryRecalculationService {
                 from,
                 today
         );
+    }
+
+    private static LocalDate max(LocalDate a, LocalDate b) {
+        return a.isAfter(b) ? a : b;
     }
 
     // ==========================================

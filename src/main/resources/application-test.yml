@@ -27,3 +27,8 @@ app:
   notifications:
     # Le job de rappels est coupe en test : les tests appellent SessionReminderService directement.
     scheduling-enabled: false
+
+# Fenetre d historique du module Recovery : courte en test pour que les recalculs restent rapides.
+fitcoach:
+  recovery:
+    max-history-days: 10
