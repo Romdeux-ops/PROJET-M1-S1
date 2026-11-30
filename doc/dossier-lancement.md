@@ -45,7 +45,7 @@ Une fonctionnalité supplémentaire (génération de programmes, gamification, n
   [v0.1.0](https://github.com/Romdeux-ops/PROJET-M1-S1/releases/tag/v0.1.0).
 - Monorepo : backend Spring Boot à la racine, frontend React dans `frontend/`.
 
-**Règles d'équipe.** Aucun commit direct sur `main` : chaque fonctionnalité a sa branche
+**Règles d'équipe.** En règle générale, aucun commit direct sur `main` : chaque fonctionnalité a sa branche
 (`feature/...`, `fix/...`, `doc/...`) et passe par une Pull Request relue par un autre
 membre. Une migration de base de données n'est jamais modifiée après sa fusion. Rien ne
 se fusionne sans tests verts (`./gradlew test` et CI frontend).

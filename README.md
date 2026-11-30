@@ -295,8 +295,9 @@ frontend.
 - [x] Phase 10 — messagerie
 - [x] Phase 11 — gamification
 - [x] Phase 12 — generation par IA
-- [ ] Phase 13 — nutrition (bonus)
-- [ ] Phase 14 — back-office, CI, deploiement
+- [x] Phase 13 — nutrition
+- [x] Phase 14 — CI et deploiement (back-office non realise)
+- [x] Phase 15 — recuperation
 - [x] FitMatch — rencontres sportives athletes / coachs (hors plan, migration V19)
 
 ### FitMatch
