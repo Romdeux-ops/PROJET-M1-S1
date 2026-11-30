@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { delay, http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw'
 
 import { db, type MockMatchProfile } from '@/mocks/db'
 import { server } from '@/mocks/node'
@@ -188,10 +188,13 @@ describe('MatchingPage : pile de cartes', () => {
   })
 
   it('affiche le match même si on swipe la carte suivante avant la réponse', async () => {
-    // Les reponses arrivent apres le second clic ; sans contenu, le handler passe la main au mock.
+    // Les reponses n'arrivent qu'apres le second clic. Une porte que le test libere lui-meme, et non un
+    // delai fixe : sous charge, 80 ms pouvaient s'ecouler avant le clic et le test devenait aleatoire.
+    let release!: () => void
+    const gate = new Promise<void>((resolve) => (release = resolve))
     server.use(
       http.post('*/api/matching/swipes', async () => {
-        await delay(80)
+        await gate
       }),
     )
     const { user } = renderWithProviders(<MatchingPage />)
@@ -199,6 +202,7 @@ describe('MatchingPage : pile de cartes', () => {
 
     await user.click(screen.getByRole('button', { name: "J'aime" }))
     await user.click(screen.getByRole('button', { name: 'Passer' }))
+    release()
 
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByText(/sarah et vous/i)).toBeInTheDocument()

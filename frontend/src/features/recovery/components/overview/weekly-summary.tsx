@@ -28,7 +28,7 @@ export function WeeklySummary({ summary }: WeeklySummaryProps) {
         <p className="text-sm text-muted-foreground">{period}</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <RecoveryMetricCard
           label="Séances réalisées"
           value={summary?.workoutCount}

@@ -39,7 +39,7 @@ export function AiPage({ onSaved }: { onSaved?: () => void }) {
         description="Décrivez votre objectif : un programme est composé à partir du catalogue d’exercices. Rien n’est enregistré sans votre accord."
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Votre demande</CardTitle>

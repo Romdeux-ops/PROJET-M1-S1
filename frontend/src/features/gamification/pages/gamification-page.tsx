@@ -1,5 +1,6 @@
 import { Confetti } from '@/components/motion/confetti'
 import { PageHeader } from '@/components/page-header'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 import { BadgeGrid } from '../components/badge-grid'
@@ -13,7 +14,11 @@ import { useNewBadgeCelebration } from '../use-new-badges'
 export function GamificationPage() {
   const { data: profile } = useGamificationProfile()
   const { data: leaderboard } = useLeaderboard()
-  const { data: challenges } = useChallenges()
+  const {
+    data: challenges,
+    isError: challengesFailed,
+    refetch: refetchChallenges,
+  } = useChallenges()
   const earned = profile?.badges.filter((b) => b.awardedAt !== null).length ?? 0
   const userId = useSession((s) => s.user?.id ?? 'anonymous')
   const celebration = useNewBadgeCelebration(profile?.badges, userId)
@@ -35,10 +40,19 @@ export function GamificationPage() {
             <CardDescription>
               {challenges
                 ? `${challenges.filter((c) => c.completed).length} sur ${challenges.length} réussis. Ils repartent à zéro chaque semaine et chaque mois.`
-                : 'Chargement…'}
+                : challengesFailed
+                  ? 'Les défis sont indisponibles pour le moment.'
+                  : 'Chargement…'}
             </CardDescription>
           </CardHeader>
-          <CardContent>{challenges && <ChallengeList challenges={challenges} />}</CardContent>
+          <CardContent>
+            {challenges && <ChallengeList challenges={challenges} />}
+            {challengesFailed && !challenges && (
+              <Button variant="outline" size="sm" onClick={() => void refetchChallenges()}>
+                Réessayer
+              </Button>
+            )}
+          </CardContent>
         </Card>
 
         <Card>

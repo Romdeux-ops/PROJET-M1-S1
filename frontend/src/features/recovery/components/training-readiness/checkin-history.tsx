@@ -153,7 +153,7 @@ export function CheckinHistory({ range }: CheckinHistoryProps) {
                 </div>
 
                 {checkin.notes && (
-                  <p className="rounded-lg bg-muted/50 p-3 text-sm break-words whitespace-pre-wrap text-muted-foreground">
+                  <p className="rounded-lg bg-muted/50 p-3 text-sm wrap-anywhere whitespace-pre-wrap text-muted-foreground">
                     {checkin.notes}
                   </p>
                 )}

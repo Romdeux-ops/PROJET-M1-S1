@@ -91,7 +91,7 @@ export function WorkoutDetailsDialog({ workout }: WorkoutDetailsDialogProps) {
         </DialogHeader>
 
         <div className="space-y-2 rounded-lg bg-muted p-4">
-          <p className="font-medium">{workout.title ?? 'Séance sportive'}</p>
+          <p className="font-medium wrap-anywhere">{workout.title ?? 'Séance sportive'}</p>
 
           <p className="text-sm text-muted-foreground">
             Durée : {formatRecoveryDuration(workout.durationMinutes)}

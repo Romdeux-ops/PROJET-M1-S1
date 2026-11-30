@@ -122,7 +122,7 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
         ))}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-lg bg-muted/50 p-3">
           <p className="text-xs text-muted-foreground">Temps éveillé estimé</p>
 

@@ -72,7 +72,7 @@ export function Journey() {
           </h2>
         </Reveal>
 
-        <ol className="mt-12 grid gap-5 md:grid-cols-3">
+        <ol className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {SETS.map((set, i) => (
             <li key={set.title}>
               <Reveal delay={i * 0.12} className="h-full">

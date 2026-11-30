@@ -98,7 +98,7 @@ export function ChallengeList({ challenges }: { challenges: Challenge[] }) {
       {groups.map((group) => (
         <section key={group.title} aria-label={group.title} className="space-y-3">
           <h3 className="text-sm font-medium text-muted-foreground">{group.title}</h3>
-          <Stagger as="ul" className="grid gap-3 sm:grid-cols-2">
+          <Stagger as="ul" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {group.items.map((challenge) => (
               <ChallengeCard key={challenge.code} challenge={challenge} />
             ))}

@@ -24,7 +24,7 @@ export function PersonalRecordsPanel() {
           <Trophy className="size-4" /> Records personnels
         </CardTitle>
       </CardHeader>
-      <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[...byExercise.entries()].map(([exerciseId, entries]) => (
           <div key={exerciseId} className="rounded-md border p-3">
             <p className="text-sm font-medium">{entries[0]?.exerciseName}</p>

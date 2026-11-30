@@ -35,7 +35,7 @@ export function Hero() {
       <Spotlight />
       <WeightPlate className="absolute -top-32 -right-48 size-[46rem] text-primary/20" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
         <div className="space-y-9">
           <p className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.28em] text-muted-foreground uppercase">
             <span className="size-2.5 animate-pulse-ring rounded-full bg-primary" />

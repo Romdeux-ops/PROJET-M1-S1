@@ -12,10 +12,13 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join('')
+  return (
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      // Premier caractere reel (code point) : part[0] coupait un emoji en deux moities invalides.
+      .map((part) => Array.from(part)[0]?.toUpperCase())
+      .join('')
+  )
 }

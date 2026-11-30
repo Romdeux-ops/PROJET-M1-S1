@@ -73,7 +73,7 @@ export function BodyBatteryTab({ overview }: BodyBatteryTabProps) {
         <DataStatusBadge status={assessment?.dataStatus} />
       </div>
 
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
         <section className="space-y-5 rounded-xl border bg-card p-6">
           <div className="flex items-center justify-between gap-3">
             <h3 className="font-semibold">Votre énergie du jour</h3>
@@ -94,7 +94,7 @@ export function BodyBatteryTab({ overview }: BodyBatteryTabProps) {
             />
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <RecoveryMetricCard
               label="Énergie au réveil"
               value={formatRecoveryNumber(morningBattery, '/100')}
@@ -137,7 +137,7 @@ export function BodyBatteryTab({ overview }: BodyBatteryTabProps) {
           <HistoryPeriodSelector value={period} onChange={setPeriod} />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <RecoveryMetricCard
             label="Body Battery moyenne"
             value={formatRecoveryNumber(average, '/100')}

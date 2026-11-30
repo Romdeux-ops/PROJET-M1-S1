@@ -134,7 +134,7 @@ export function ProgramPage() {
               : 'Aucun programme ne correspond à ces critères.'}
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {programs.map((program) => (
               <ProgramCard key={program.id} program={program} />
             ))}

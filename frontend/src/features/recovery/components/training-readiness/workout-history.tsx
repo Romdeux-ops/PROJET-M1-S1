@@ -93,7 +93,9 @@ export function WorkoutHistory({ range, timeZone }: WorkoutHistoryProps) {
                   </div>
 
                   <div>
-                    <h4 className="font-medium">{workout.title ?? 'Séance sportive'}</h4>
+                    <h4 className="font-medium wrap-anywhere">
+                      {workout.title ?? 'Séance sportive'}
+                    </h4>
 
                     <p className="text-xs text-muted-foreground">
                       {formatWorkoutDate(workout.performedAt, timeZone)}

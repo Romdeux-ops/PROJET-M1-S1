@@ -53,4 +53,18 @@ describe('GamificationPage', () => {
     expect(screen.getByRole('region', { name: 'Ce mois-ci' })).toBeInTheDocument()
     expect(screen.getAllByRole('progressbar').length).toBeGreaterThan(6)
   })
+
+  it('signale clairement que les défis sont indisponibles, avec un bouton pour réessayer', async () => {
+    server.use(
+      http.get('*/api/gamification/challenges', () =>
+        HttpResponse.json({ title: 'Erreur' }, { status: 500 }),
+      ),
+    )
+    renderWithProviders(<GamificationPage />)
+
+    expect(await screen.findByText(/défis sont indisponibles/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Réessayer' })).toBeInTheDocument()
+    // Le reste de la page reste utilisable.
+    expect(screen.getByText('Badges')).toBeInTheDocument()
+  })
 })

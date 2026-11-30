@@ -9,7 +9,7 @@ const dateFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 
 
 export function BadgeGrid({ badges }: { badges: Badge[] }) {
   return (
-    <Stagger as="ul" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <Stagger as="ul" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {badges.map((badge) => {
         const earned = badge.awardedAt !== null
         return (

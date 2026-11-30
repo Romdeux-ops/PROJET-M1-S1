@@ -44,7 +44,7 @@ export function RecoveryOverview({ overview }: RecoveryOverviewProps) {
         description="Historique de vos trois indicateurs sur les 30 derniers jours."
       />
 
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
         <PlanningSummary planning={weeklySummary?.planning} />
 
         <WeightSummary summary={overview.weightSummary} />
@@ -72,7 +72,9 @@ export function RecoveryOverview({ overview }: RecoveryOverviewProps) {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <h3 className="font-medium">{workout.title ?? 'Séance sportive'}</h3>
+                    <h3 className="font-medium wrap-anywhere">
+                      {workout.title ?? 'Séance sportive'}
+                    </h3>
 
                     <p className="text-sm text-muted-foreground">
                       {workout.activityType

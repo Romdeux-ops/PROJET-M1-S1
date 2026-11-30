@@ -91,7 +91,7 @@ export function SleepTab({ overview }: SleepTabProps) {
         <DataStatusBadge status={assessment?.dataStatus} />
       </div>
 
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
         <SleepSummary overview={overview} />
 
         <SleepScoreFactors assessment={assessment} />
@@ -104,7 +104,7 @@ export function SleepTab({ overview }: SleepTabProps) {
           <HistoryPeriodSelector value={period} onChange={setPeriod} />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <RecoveryMetricCard
             label="Durée moyenne"
             value={formatRecoveryDuration(averageDuration)}

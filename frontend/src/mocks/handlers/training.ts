@@ -11,12 +11,16 @@ export const trainingHandlers = [
     await networkDelay()
     if (!userFromRequest(request)) return problem(401, 'Session invalide.')
     const sessions = [...db.sessions].sort((a, b) => b.performedAt.localeCompare(a.performedAt))
+    // Memes regles que le backend : page 0 par defaut, 20 par page, 100 au maximum.
+    const params = new URL(request.url).searchParams
+    const page = Math.max(Number(params.get('page') ?? 0), 0)
+    const size = Math.min(Math.max(Number(params.get('size') ?? 20), 1), 100)
     return HttpResponse.json({
-      content: sessions,
-      page: 0,
-      size: sessions.length,
+      content: sessions.slice(page * size, (page + 1) * size),
+      page,
+      size,
       totalElements: sessions.length,
-      totalPages: 1,
+      totalPages: Math.max(Math.ceil(sessions.length / size), 1),
     })
   }),
 

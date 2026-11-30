@@ -150,7 +150,7 @@ export function NutritionPage() {
           ) : plan.isError ? (
             <ErrorState error={plan.error} onRetry={() => void plan.refetch()} />
           ) : meals.isPending || plan.isPending ? (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
               {Array.from({ length: 5 }, (_, index) => (
                 <Skeleton key={index} className="h-36 rounded-xl" />
               ))}
@@ -172,7 +172,7 @@ export function NutritionPage() {
               <div className="space-y-4">
                 <h2 className="text-lg font-semibold">Mes repas</h2>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {mealTypes.map((mealType) => {
                     const Icon = MEAL_ICONS[mealType]
 

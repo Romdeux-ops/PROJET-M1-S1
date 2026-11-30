@@ -56,6 +56,37 @@ describe('buildSessionsCsv', () => {
   })
 })
 
+describe('buildSessionsCsv : structure', () => {
+  const columns = (line: string) => {
+    let inQuotes = false
+    let count = 1
+    for (const char of line) {
+      if (char === '"') inQuotes = !inQuotes
+      else if (char === ';' && !inQuotes) count += 1
+    }
+    return count
+  }
+
+  it('garde 12 colonnes sur chaque ligne, y compris une séance sans série (les notes restent dans « Notes »)', () => {
+    const lines = buildSessionsCsv([session, { ...session, sets: [], notes: 'Repos actif' }])
+      .replace('\uFEFF', '')
+      .trim()
+      .split('\r\n')
+
+    expect(lines.map(columns)).toEqual([12, 12, 12])
+    expect(lines[2]!.endsWith(';Repos actif')).toBe(true)
+    // La colonne « Record » (11e) est vide pour cette séance.
+    expect(lines[2]!.split(';')[10]).toBe('')
+  })
+
+  it('écrit la date à l’heure locale, pas en UTC', () => {
+    // 23 h 30 locales : en UTC ce serait déjà le lendemain (ou la veille) selon le fuseau.
+    const late = { ...session, performedAt: new Date(2026, 10, 20, 23, 30).toISOString() }
+
+    expect(buildSessionsCsv([late])).toContain('\r\n2026-11-20;')
+  })
+})
+
 describe('buildSessionsPdf', () => {
   it('produit un vrai fichier PDF', async () => {
     const blob = await buildSessionsPdf([session, { ...session, id: 's2', sets: [] }], 'Test User')

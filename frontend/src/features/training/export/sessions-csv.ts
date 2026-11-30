@@ -28,8 +28,11 @@ function cell(value: string | number | null | undefined) {
   return /[";\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
 }
 
+/** Jour de la séance à l'heure locale : une séance à 23 h 30 ne doit pas tomber au lendemain (UTC). */
 function dateOf(session: TrainingSession) {
-  return session.performedAt.slice(0, 10)
+  const date = new Date(session.performedAt)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }
 
 /**
@@ -42,7 +45,8 @@ export function buildSessionsCsv(sessions: TrainingSession[]) {
   for (const session of sessions) {
     const base = [dateOf(session), session.title, session.durationMinutes]
     if (session.sets.length === 0) {
-      rows.push([...base, '', '', '', '', '', '', '', session.notes])
+      // Une valeur vide par colonne de série (Exercice a Record) : 8, puis les notes en 12e colonne.
+      rows.push([...base, '', '', '', '', '', '', '', '', session.notes])
       continue
     }
     for (const set of session.sets) {

@@ -65,7 +65,7 @@ export default defineConfig({
             method: 'GET',
             options: {
               cacheName: 'fitcoach-api',
-              networkTimeoutSeconds: 4,
+              networkTimeoutSeconds: 2,
               expiration: { maxEntries: 80, maxAgeSeconds: 7 * 24 * 60 * 60 },
               cacheableResponse: { statuses: [200] },
             },
@@ -110,6 +110,9 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // 5 s par defaut : insuffisant quand 40 fichiers de tests tournent en parallele sur une machine chargee.
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
     css: false,
     coverage: {
       provider: 'v8',

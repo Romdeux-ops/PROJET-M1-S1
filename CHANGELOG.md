@@ -3,6 +3,30 @@
 Toutes les evolutions notables de FitCoach. Format inspire de
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnement semantique.
 
+## [0.1.3] - 2026-11-30
+
+Version de test pour la relecture de l'equipe (branche `release/v0.1.3`, sans tag). Le schema va de
+`V1` a `V21`.
+
+### Ajouts
+- **FitMatch** (`matching`, V19, Romain) : rencontres sportives entre athletes et coachs.
+- **Defis** (`gamification`, V20) : defis de la semaine et du mois, progression derivee des seances.
+- **Sommeil et recuperation** (`recovery`, V21, Mathieu) : journal du sommeil, questionnaire quotidien,
+  scores de recuperation et de preparation a l'entrainement.
+- **Comparaison des athletes** d'un coach (`coaching`) : seances, volume, assiduite, serie en cours.
+- **Exports** du carnet d'entrainement (CSV, PDF) et d'un programme (PDF).
+- **Mode hors ligne** et installation de l'application (PWA), avec invitation a la 3e visite.
+- **Accessibilite** : audit WCAG AA (contrastes, noms accessibles, lien d'evitement) et tests automatiques.
+
+### Corrections (revue de la v0.1.3)
+- Recovery : fenetre d'historique de 90 jours ; une nuit datee de 1950 declenchait le recalcul d'environ
+  27 000 jours pendant la requete.
+- Export du carnet : toutes les seances sont exportees (il s'arretait a 100) ; colonne manquante dans le CSV
+  pour les seances sans serie ; dates a l'heure locale.
+- Mobile : plus de debordement horizontal de 320 a 375 px (barre du haut, grilles, titres longs).
+- Tests : plus d'echecs aleatoires (course de 80 ms rendue deterministe, delais d'attente adaptes).
+- Dependances livrees : 0 vulnerabilite (outils de developpement sortis des dependances de production).
+
 ## [0.1.2] - 2026-11-25
 
 Version « tout-en-un » (Rendu 3) : la v0.1.0 plus les corrections, le nouveau design,

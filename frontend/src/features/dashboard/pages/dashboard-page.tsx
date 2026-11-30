@@ -71,7 +71,7 @@ export function DashboardPage() {
       {stats.isError ? (
         <ErrorState error={stats.error} onRetry={() => void stats.refetch()} />
       ) : (
-        <Stagger as="section" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Stagger as="section" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.data ? (
             <>
               <StaggerItem>
@@ -149,7 +149,7 @@ export function DashboardPage() {
         </CardContent>
       </Card>
 
-      <section className="grid gap-6 lg:grid-cols-5">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3">
           <CardHeader>
             <CardTitle>Activité de la semaine</CardTitle>

@@ -288,7 +288,7 @@ export function RecipesPanel() {
       {recipes.isError ? (
         <ErrorState error={recipes.error} onRetry={() => void recipes.refetch()} />
       ) : recipes.isPending ? (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Skeleton className="h-64 rounded-xl" />
           <Skeleton className="h-64 rounded-xl" />
         </div>
@@ -315,7 +315,7 @@ export function RecipesPanel() {
             {filteredRecipes.length > 1 ? 's' : ''}
           </p>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {filteredRecipes.map((recipe) => (
               <RecipeCard key={recipe.id} recipe={recipe} />
             ))}

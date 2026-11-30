@@ -61,7 +61,7 @@ export function MatchingPage({ onOpenConversation }: MatchingPageProps) {
 function Onboarding({ me }: { me: MyMatchProfile }) {
   const isCoach = me.side === 'COACH'
   return (
-    <div className="grid gap-6 lg:grid-cols-5">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
       <Card className="relative overflow-hidden lg:col-span-2">
         <div className="absolute inset-0 bg-brand opacity-90" />
         <CardContent className="relative flex h-full flex-col justify-between gap-8 text-white">

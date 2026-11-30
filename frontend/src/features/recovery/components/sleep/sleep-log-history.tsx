@@ -159,7 +159,7 @@ export function SleepLogHistory({ range, timeZone }: SleepLogHistoryProps) {
               </div>
 
               {log.notes && (
-                <p className="rounded-lg bg-muted/50 p-3 text-sm break-words whitespace-pre-wrap text-muted-foreground">
+                <p className="rounded-lg bg-muted/50 p-3 text-sm wrap-anywhere whitespace-pre-wrap text-muted-foreground">
                   {log.notes}
                 </p>
               )}

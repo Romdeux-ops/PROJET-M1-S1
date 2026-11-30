@@ -32,7 +32,7 @@ export function MessagingPage({ initialConversationId }: MessagingPageProps = {}
     <>
       <PageHeader title="Messages" description="Échangez avec votre coach ou vos athlètes." />
 
-      <div className="grid h-[calc(100dvh-16rem)] min-h-[32rem] overflow-hidden rounded-2xl border bg-card shadow-soft md:grid-cols-[22rem_1fr]">
+      <div className="grid h-[calc(100dvh-16rem)] min-h-[32rem] grid-cols-1 overflow-hidden rounded-2xl border bg-card shadow-soft md:grid-cols-[22rem_1fr]">
         <aside className={cn('min-h-0 flex-col border-r', selectedId ? 'hidden md:flex' : 'flex')}>
           <div className="flex items-center justify-between gap-2 p-4 pb-3">
             <h2 className="text-lg font-semibold tracking-tight">Conversations</h2>

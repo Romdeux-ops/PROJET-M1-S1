@@ -128,7 +128,7 @@ export function MatchProfileForm({ me, onSaved }: MatchProfileFormProps) {
 
         {step === 0 && (
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="fitmatch-first-name">Prénom</Label>
                 <div className="relative">
@@ -332,7 +332,7 @@ export function MatchProfileForm({ me, onSaved }: MatchProfileFormProps) {
 
         {step === 2 && (
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
                 control={form.control}
                 name="trainingMode"

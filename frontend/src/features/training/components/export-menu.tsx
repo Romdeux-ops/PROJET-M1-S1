@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useSession } from '@/lib/auth/session'
 
+import { trainingApi } from '../api/training-api'
 import { downloadBlob, exportFileName } from '../export/download'
 import { buildSessionsCsv } from '../export/sessions-csv'
 import type { TrainingSession } from '../schemas'
@@ -21,23 +22,31 @@ export function ExportMenu({ sessions }: { sessions: TrainingSession[] | undefin
   const [busy, setBusy] = useState(false)
   const empty = !sessions || sessions.length === 0
 
-  function exportCsv() {
-    if (!sessions) return
-    downloadBlob(
-      new Blob([buildSessionsCsv(sessions)], { type: 'text/csv;charset=utf-8' }),
-      exportFileName('csv'),
-    )
-    toast.success('Carnet exporté en CSV')
+  // Le tableau n'affiche que les 100 dernieres séances : l'export relit tout le carnet, page par page.
+  async function exportCsv() {
+    setBusy(true)
+    try {
+      const all = await trainingApi.listAll()
+      downloadBlob(
+        new Blob([buildSessionsCsv(all)], { type: 'text/csv;charset=utf-8' }),
+        exportFileName('csv'),
+      )
+      toast.success(`Carnet exporté en CSV · ${all.length} séance${all.length > 1 ? 's' : ''}`)
+    } catch {
+      toast.error('Export CSV impossible, réessayez.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   async function exportPdf() {
-    if (!sessions) return
     setBusy(true)
     try {
+      const all = await trainingApi.listAll()
       const { buildSessionsPdf } = await import('../export/sessions-pdf')
       const owner = user ? `${user.firstName} ${user.lastName}` : 'Athlète'
-      downloadBlob(await buildSessionsPdf(sessions, owner), exportFileName('pdf'))
-      toast.success('Carnet exporté en PDF')
+      downloadBlob(await buildSessionsPdf(all, owner), exportFileName('pdf'))
+      toast.success(`Carnet exporté en PDF · ${all.length} séance${all.length > 1 ? 's' : ''}`)
     } catch {
       toast.error('Export PDF impossible, réessayez.')
     } finally {
@@ -53,7 +62,7 @@ export function ExportMenu({ sessions }: { sessions: TrainingSession[] | undefin
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={exportCsv}>
+        <DropdownMenuItem onSelect={() => void exportCsv()}>
           <FileSpreadsheet /> Tableur (CSV)
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => void exportPdf()}>

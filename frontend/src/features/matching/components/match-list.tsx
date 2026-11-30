@@ -23,7 +23,7 @@ export function MatchList({ onMessage, messagingId }: MatchListProps) {
 
   if (isLoading) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
           <Skeleton key={i} className="h-40 rounded-xl" />
         ))}
@@ -42,7 +42,7 @@ export function MatchList({ onMessage, messagingId }: MatchListProps) {
   }
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {matches.map((match) => (
         <li key={match.id}>
           <Card className="h-full">

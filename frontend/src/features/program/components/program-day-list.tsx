@@ -197,7 +197,7 @@ function AddExerciseForm({ programId, dayId }: { programId: string; dayId: strin
             },
           ),
         )}
-        className="grid gap-2 rounded-md border p-3 sm:grid-cols-2"
+        className="grid grid-cols-1 gap-2 rounded-md border p-3 sm:grid-cols-2"
       >
         <FormField
           control={form.control}

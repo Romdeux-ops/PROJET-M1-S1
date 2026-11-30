@@ -28,7 +28,7 @@ export function OverviewScores({ assessment }: OverviewScoresProps) {
         <DataStatusBadge status={assessment?.dataStatus} />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border bg-card p-5">
           <ScoreGauge kind="bodyBattery" score={assessment?.bodyBattery} />
         </div>

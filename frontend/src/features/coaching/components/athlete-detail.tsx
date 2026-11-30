@@ -34,7 +34,7 @@ export function AthleteDetail({ athlete, onEnded }: { athlete: SessionUser; onEn
         <Loader2 className="size-5 animate-spin text-muted-foreground" />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               icon={Dumbbell}
               label="Séances sur 30 jours"

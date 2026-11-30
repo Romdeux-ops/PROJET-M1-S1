@@ -280,7 +280,7 @@ export function Features() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
           <BentoCard
             className="lg:col-span-3"
             title="Carnet d'entraînement"

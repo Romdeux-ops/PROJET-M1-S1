@@ -90,7 +90,7 @@ export function TrainingReadinessTab({ overview }: TrainingReadinessTabProps) {
         <DataStatusBadge status={assessment?.dataStatus} />
       </div>
 
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
         <ReadinessSummary overview={overview} />
 
         <ReadinessFactors assessment={assessment} />
@@ -103,7 +103,7 @@ export function TrainingReadinessTab({ overview }: TrainingReadinessTabProps) {
           <HistoryPeriodSelector value={period} onChange={setPeriod} />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <RecoveryMetricCard
             label="Préparation moyenne"
             value={formatRecoveryNumber(averageReadiness, '/100')}

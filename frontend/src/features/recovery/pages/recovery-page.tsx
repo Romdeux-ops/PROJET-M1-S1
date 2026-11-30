@@ -44,7 +44,7 @@ function RecoveryPageSkeleton() {
     <div className="space-y-6">
       <Skeleton className="h-10 w-full max-w-xl rounded-lg" />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {Array.from({ length: 3 }, (_, index) => (
           <Skeleton key={index} className="h-64 rounded-xl" />
         ))}
@@ -52,7 +52,7 @@ function RecoveryPageSkeleton() {
 
       <Skeleton className="h-28 rounded-xl" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, index) => (
           <Skeleton key={index} className="h-32 rounded-xl" />
         ))}

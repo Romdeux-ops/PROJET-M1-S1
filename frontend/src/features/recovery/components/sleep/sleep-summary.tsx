@@ -50,7 +50,7 @@ export function SleepSummary({ overview }: SleepSummaryProps) {
         <p className="text-sm text-muted-foreground">Nuit associée à la date du réveil.</p>
       </div>
 
-      <div className="grid items-center gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2">
         <div className="flex justify-center">
           <ScoreGauge
             kind="sleepScore"
@@ -127,7 +127,7 @@ export function SleepSummary({ overview }: SleepSummaryProps) {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <RecoveryMetricCard
           label="Qualité déclarée"
           value={formatRecoveryNumber(sleep?.sleepQuality, '/10', 0)}

@@ -37,7 +37,7 @@ export function RecoveryMetricCard({
       </div>
 
       <div className="flex flex-wrap items-baseline gap-1.5">
-        <span className="text-2xl font-bold tracking-tight break-words tabular-nums sm:text-3xl">
+        <span className="text-2xl font-bold tracking-tight wrap-anywhere tabular-nums sm:text-3xl">
           {hasValue ? value : '—'}
         </span>
 

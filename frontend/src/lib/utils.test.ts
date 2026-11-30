@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { cn } from './utils'
+import { cn, initials } from './utils'
 
 describe('cn', () => {
   it("garde l'ombre douce quand une couleur d'ombre est ajoutee", () => {
@@ -16,5 +16,11 @@ describe('cn', () => {
 
   it('fusionne toujours les classes en conflit', () => {
     expect(cn('px-2 py-1', 'px-4')).toBe('py-1 px-4')
+  })
+
+  it('prend les initiales sans couper un emoji en deux', () => {
+    expect(initials('🏋️ Marc Dupont')).not.toMatch(/\uD83C(?![\uDC00-\uDFFF])/)
+    expect(initials('🏋 Marc')).toBe('🏋M')
+    expect(initials('Hugo Bernard')).toBe('HB')
   })
 })

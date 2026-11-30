@@ -21,7 +21,7 @@ export function DailyActions({ overview }: DailyActionsProps) {
     <section className="space-y-4">
       <h2 className="text-lg font-semibold">Mon suivi quotidien</h2>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="flex flex-col gap-4 rounded-xl border bg-card p-5">
           <div className="flex items-start gap-3">
             <div className="rounded-lg bg-violet-500/10 p-3">
