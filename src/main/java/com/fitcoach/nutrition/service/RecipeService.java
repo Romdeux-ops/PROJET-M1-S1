@@ -93,6 +93,9 @@ public class RecipeService {
         );
 
         recipeItemRepository.deleteAllByRecipeId(recipeId);
+        // Les suppressions doivent partir en base AVANT les insertions : sinon Hibernate insere d'abord, et les
+        // nouveaux ingredients (positions 0, 1...) violent uq_recipe_item_position face aux anciens (409).
+        recipeItemRepository.flush();
         saveRecipeItems(recipeId, request.items());
 
         return toResponse(recipe);

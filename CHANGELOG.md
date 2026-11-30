@@ -10,6 +10,13 @@ Toutes les evolutions notables de FitCoach. Format inspire de
   `render.yaml` et guide `doc/deploiement.md`. L'application est servie par Spring (une seule adresse, pas de CORS) ;
   en-tetes de securite dont une politique de contenu (CSP), Swagger ferme et aucun compte de demo en production.
 - Plus de mot de passe aleatoire ecrit dans le journal au demarrage ; manifeste servi en `application/manifest+json`.
+- **Tests des modules de Mathieu** (qui n'en avaient aucun) : 14 pour la nutrition (catalogue, repas, objectifs,
+  recettes, isolation entre comptes, validations) et 10 pour le sommeil et la recuperation (nuits, reglages,
+  questionnaire, seances annotees, scores).
+
+### Corrections
+- Nutrition : **modifier une recette echouait toujours** (409) : la base inserait les nouveaux ingredients avant de
+  supprimer les anciens et refusait deux ingredients a la meme position. Suppressions envoyees avant les insertions.
 
 ## [0.1.3] - 2026-11-30
 
