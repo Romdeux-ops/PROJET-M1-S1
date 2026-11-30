@@ -3,55 +3,49 @@
 Toutes les evolutions notables de FitCoach. Format inspire de
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnement semantique.
 
-## [Non publie]
+## [0.1.3] - 2026-11-30
+
+Version **deployee** : <https://fitcoach-wgig.onrender.com> (tag `v0.1.3`, commit `8817b13`, fusion de la PR #21
+dans `main`). Le schema va de `V1` a `V21`.
 
 ### Ajouts
+- **FitMatch** (`matching`, V19, Romain) : rencontres sportives entre athletes et coachs, reservees aux
+  **18 ans et plus**.
+- **Defis** (`gamification`, V20) : defis de la semaine et du mois, progression derivee des seances.
+- **Sommeil et recuperation** (`recovery`, V21, Mathieu) : journal du sommeil, questionnaire quotidien,
+  scores de recuperation et de preparation a l'entrainement, recalcules en arriere-plan quand le carnet ou le
+  poids change.
+- **Comparaison des athletes** d'un coach (`coaching`) : seances, volume, assiduite, serie en cours.
+- **Exports** du carnet d'entrainement (CSV, PDF) et d'un programme (PDF).
+- **Mode hors ligne** et installation de l'application (PWA), avec invitation a la 3e visite.
+- **Accessibilite** : audit WCAG AA (contrastes, noms accessibles, lien d'evitement) et tests automatiques.
 - **Deploiement** : `Dockerfile` (image unique API + application), profil `prod`, `docker-compose.prod.yml`,
-  `render.yaml` et guide `doc/deploiement.md`. L'application est servie par Spring (une seule adresse, pas de CORS) ;
-  en-tetes de securite dont une politique de contenu (CSP), Swagger ferme et aucun compte de demo en production.
-- Plus de mot de passe aleatoire ecrit dans le journal au demarrage ; manifeste servi en `application/manifest+json`.
+  `render.yaml` et guide `doc/deploiement.md`. L'application est servie par Spring (une seule adresse, pas de
+  CORS) ; en-tetes de securite dont une politique de contenu (CSP), Swagger ferme et aucun compte de demo en
+  production.
 - **Tests des modules de Mathieu** (qui n'en avaient aucun) : 14 pour la nutrition (catalogue, repas, objectifs,
   recettes, isolation entre comptes, validations) et 10 pour le sommeil et la recuperation (nuits, reglages,
   questionnaire, seances annotees, scores).
 
 ### Corrections
-- Nutrition : **modifier une recette echouait toujours** (409) : la base inserait les nouveaux ingredients avant de
-  supprimer les anciens et refusait deux ingredients a la meme position. Suppressions envoyees avant les insertions.
-- Securite : une adresse d'API encodee (`/%61pi/...`) ne contourne plus l'authentification.
-- Recuperation : une saisie de plus de 7 jours est recalculee en arriere-plan au lieu de bloquer la requete.
-- Mode hors ligne : le cache ne sert que si le reseau echoue, plus quand il est simplement lent.
-- Windows : `frontend/index.html` reste en LF, l'empreinte du script autorise par la CSP ne change plus.
-
-## [0.1.3] - 2026-11-30
-
-Version de test pour la relecture de l'equipe (branche `release/v0.1.3`, sans tag). Le schema va de
-`V1` a `V21`.
-
-### Ajouts
-- **FitMatch** (`matching`, V19, Romain) : rencontres sportives entre athletes et coachs.
-- **Defis** (`gamification`, V20) : defis de la semaine et du mois, progression derivee des seances.
-- **Sommeil et recuperation** (`recovery`, V21, Mathieu) : journal du sommeil, questionnaire quotidien,
-  scores de recuperation et de preparation a l'entrainement.
-- **Comparaison des athletes** d'un coach (`coaching`) : seances, volume, assiduite, serie en cours.
-- **Exports** du carnet d'entrainement (CSV, PDF) et d'un programme (PDF).
-- **Mode hors ligne** et installation de l'application (PWA), avec invitation a la 3e visite.
-- **Accessibilite** : audit WCAG AA (contrastes, noms accessibles, lien d'evitement) et tests automatiques.
-
-### Corrections (revue de la v0.1.3)
+- Nutrition : **modifier une recette echouait toujours** (409) : la base inserait les nouveaux ingredients avant
+  de supprimer les anciens et refusait deux ingredients a la meme position.
 - Recovery : fenetre d'historique de 90 jours ; une nuit datee de 1950 declenchait le recalcul d'environ
-  27 000 jours pendant la requete.
+  27 000 jours pendant la requete. Une saisie de plus de 7 jours est recalculee en arriere-plan.
 - Export du carnet : toutes les seances sont exportees (il s'arretait a 100) ; colonne manquante dans le CSV
-  pour les seances sans serie ; dates a l'heure locale.
+  pour les seances sans serie ; dates a l'heure locale ; notes du PDF plus coupees en bas de page.
 - Mobile : plus de debordement horizontal de 320 a 375 px (barre du haut, grilles, titres longs).
-- Tests : plus d'echecs aleatoires (course de 80 ms rendue deterministe, delais d'attente adaptes).
-- Dependances livrees : 0 vulnerabilite (outils de developpement sortis des dependances de production).
-- Recovery : les scores suivent maintenant les modifications du carnet et du poids (recalcul en arriere-plan,
-  regroupe par utilisateur) au lieu d'attendre un clic sur « Actualiser ».
-- Page Recuperation entierement en francais (reserve d'energie, score de sommeil, preparation a l'entrainement).
-- FitMatch : la fleche haut n'envoie plus de super like par erreur (bouton et glisser vers le haut conserves).
-- FitMatch reserve aux **18 ans et plus** (etait 16) : inscription refusee en dessous ; un compte dont l'age passe
-  sous 18 ans disparait du fil et des matchs, et ne peut plus utiliser la messagerie d'un match.
-- PDF du carnet : les notes en bas de page ne sont plus coupees (saut de page).
+- FitMatch : reserve aux **18 ans et plus** (etait 16) : un compte dont l'age passe sous 18 ans disparait du
+  fil et des matchs, et ne peut plus utiliser la messagerie d'un match ; la fleche haut n'envoie plus de super
+  like par erreur.
+- Securite : une adresse d'API encodee (`/%61pi/...`) ne contourne plus l'authentification ; plus de mot de passe
+  aleatoire ecrit dans le journal au demarrage ; manifeste servi en `application/manifest+json`.
+- Mode hors ligne : le cache ne sert que si le reseau echoue, plus quand il est simplement lent ; le cache des
+  requetes est vide a l'expiration de la session.
+- Page Recuperation entierement en francais.
+- Tests : plus d'echecs aleatoires (course de 80 ms rendue deterministe, delais d'attente adaptes) ;
+  `npm audit --omit=dev` a 0 vulnerabilite.
+- Windows : `frontend/index.html` reste en LF, l'empreinte du script autorise par la CSP ne change plus.
 
 ## [0.1.2] - 2026-11-25
 

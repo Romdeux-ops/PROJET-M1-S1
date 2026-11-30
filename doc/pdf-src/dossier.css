@@ -2,7 +2,7 @@
   size: A4;
   margin: 16mm 16mm 18mm;
   @bottom-center {
-    content: "FitCoach · v0.1.0 · dossier de lancement — " counter(page) " / " counter(pages);
+    content: "FitCoach · v0.1.3 · dossier de lancement — " counter(page) " / " counter(pages);
     font-size: 8pt;
     color: #777;
   }
