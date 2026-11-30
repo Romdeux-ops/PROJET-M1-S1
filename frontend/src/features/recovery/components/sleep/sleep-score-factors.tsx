@@ -62,7 +62,7 @@ export function SleepScoreFactors({ assessment }: SleepScoreFactorsProps) {
         </div>
 
         <div>
-          <h3 className="font-semibold">Comprendre votre Sleep Score</h3>
+          <h3 className="font-semibold">Comprendre votre score de sommeil</h3>
 
           <p className="text-xs text-muted-foreground">Les quatre critères du modèle</p>
         </div>
@@ -120,7 +120,7 @@ export function SleepScoreFactors({ assessment }: SleepScoreFactorsProps) {
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-muted-foreground">Sleep Score final</span>
+          <span className="text-sm text-muted-foreground">Score de sommeil final</span>
 
           <span className="text-xl font-bold text-violet-500">
             {formatRecoveryNumber(assessment?.sleepScore, '/100', 0)}
@@ -143,8 +143,8 @@ export function SleepScoreFactors({ assessment }: SleepScoreFactorsProps) {
         <p>La régularité nécessite au moins trois nuits précédentes exploitables.</p>
 
         <p>
-          Le Sleep Score FitCoach ne mesure pas les phases de sommeil profond, léger ou paradoxal.
-          Il repose sur les informations déclarées.
+          Le score de sommeil FitCoach ne mesure pas les phases de sommeil profond, léger ou
+          paradoxal. Il repose sur les informations déclarées.
         </p>
 
         <p>Version du modèle : {assessment?.algorithmVersion ?? 'Non disponible'}.</p>

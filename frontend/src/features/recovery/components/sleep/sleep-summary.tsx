@@ -152,7 +152,7 @@ export function SleepSummary({ overview }: SleepSummaryProps) {
       {!sleep && (
         <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
           Aucun journal de sommeil enregistré aujourd'hui. Renseignez votre nuit pour obtenir une
-          estimation de votre Sleep Score.
+          estimation de votre score de sommeil.
         </p>
       )}
     </section>

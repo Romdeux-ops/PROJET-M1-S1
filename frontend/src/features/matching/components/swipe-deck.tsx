@@ -28,7 +28,7 @@ const KEYBOARD_EXCLUDED =
 
 /**
  * Pile de cartes : glisser a droite pour liker, a gauche pour passer, vers le
- * haut pour un super like ; boutons et fleches du clavier font de meme.
+ * haut pour un super like ; boutons et fleches gauche/droite font de meme. Pas de raccourci clavier pour le super like : la fleche haut sert aussi a faire defiler la page, et il engage plus qu'un like.
  * `candidates` est le cache du fil : `useSwipe` en retire la carte des le
  * geste et ne la remet que si l'erreur est passagere (reseau, 5xx).
  */
@@ -56,7 +56,6 @@ export function SwipeDeck({ candidates, onMatch, onRefresh, refreshing }: SwipeD
       if (target?.closest(KEYBOARD_EXCLUDED)) return
       if (event.key === 'ArrowRight') decide('LIKE')
       else if (event.key === 'ArrowLeft') decide('PASS')
-      else if (event.key === 'ArrowUp') decide('SUPER_LIKE')
       else return
       event.preventDefault()
     }
@@ -110,7 +109,7 @@ export function SwipeDeck({ candidates, onMatch, onRefresh, refreshing }: SwipeD
           <Heart className="size-7 fill-current" />
         </RoundButton>
       </div>
-      <p className="text-xs text-muted-foreground">Astuce : ← passer · → j'aime · ↑ super like</p>
+      <p className="text-xs text-muted-foreground">Astuce : ← passer · → j'aime</p>
     </div>
   )
 }

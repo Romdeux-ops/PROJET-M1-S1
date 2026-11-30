@@ -63,7 +63,7 @@ export function BodyBatteryTab({ overview }: BodyBatteryTabProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold">Body Battery</h2>
+          <h2 className="text-xl font-semibold">Réserve d’énergie</h2>
 
           <p className="text-sm text-muted-foreground">
             Suivez votre niveau d'énergie estimé et les facteurs qui influencent votre récupération.
@@ -139,7 +139,7 @@ export function BodyBatteryTab({ overview }: BodyBatteryTabProps) {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <RecoveryMetricCard
-            label="Body Battery moyenne"
+            label="Réserve d’énergie moyenne"
             value={formatRecoveryNumber(average, '/100')}
             icon={Battery}
             description={`${availableScores.length} jour(s) évalué(s) sur ${period}`}
@@ -163,7 +163,7 @@ export function BodyBatteryTab({ overview }: BodyBatteryTabProps) {
         <ScoreTrendChart
           data={history}
           metrics={['bodyBattery']}
-          title="Évolution de la Body Battery"
+          title="Évolution de la réserve d’énergie"
           description={`Scores journaliers disponibles sur les ${period} derniers jours.`}
         />
       </section>

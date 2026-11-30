@@ -32,3 +32,4 @@ app:
 fitcoach:
   recovery:
     max-history-days: 10
+    recalculation-delay-ms: 50

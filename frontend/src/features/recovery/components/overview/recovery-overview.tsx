@@ -130,9 +130,9 @@ export function RecoveryOverview({ overview }: RecoveryOverviewProps) {
       </section>
 
       <p className="rounded-lg bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
-        Les indicateurs Recovery sont des estimations issues de modèles expérimentaux utilisant vos
-        données déclaratives et vos entraînements enregistrés. Ils ne remplacent pas une mesure
-        physiologique ni un avis médical.
+        Les indicateurs de récupération sont des estimations issues de modèles expérimentaux
+        utilisant vos données déclaratives et vos entraînements enregistrés. Ils ne remplacent pas
+        une mesure physiologique ni un avis médical.
       </p>
     </div>
   )

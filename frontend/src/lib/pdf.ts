@@ -8,6 +8,21 @@ const WIN_ANSI_EXTRA = new Set([
   0x203a, 0x20ac, 0x2122,
 ])
 
+/**
+ * Ordonnee a utiliser pour un bloc de hauteur `needed` : inchangee s'il tient sur la page, sinon haut d'une
+ * nouvelle page. Sans cela, un texte pose a la main (notes) apres un tableau pouvait etre coupe en bas de page.
+ */
+export function placeOnPage(
+  cursor: number,
+  needed: number,
+  pageHeight: number,
+  margin = 40,
+  footer = 40,
+) {
+  if (cursor + needed <= pageHeight - footer) return { y: cursor, newPage: false }
+  return { y: margin, newPage: true }
+}
+
 const REPLACEMENTS: Record<string, string> = { '→': '->', '★': '*', '✓': 'v' }
 
 /**

@@ -81,7 +81,7 @@ export function SleepTab({ overview }: SleepTabProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold">Sleep Score</h2>
+          <h2 className="text-xl font-semibold">Score de sommeil</h2>
 
           <p className="text-sm text-muted-foreground">
             Analysez la durée, la qualité et la régularité de votre sommeil.
@@ -114,7 +114,7 @@ export function SleepTab({ overview }: SleepTabProps) {
           />
 
           <RecoveryMetricCard
-            label="Sleep Score moyen"
+            label="Score de sommeil moyen"
             value={formatRecoveryNumber(averageScore, '/100')}
             icon={Moon}
             description={`${evaluatedNights} nuit(s) évaluée(s)`}
@@ -138,7 +138,7 @@ export function SleepTab({ overview }: SleepTabProps) {
         <ScoreTrendChart
           data={history}
           metrics={['sleepScore']}
-          title="Évolution du Sleep Score"
+          title="Évolution du score de sommeil"
           description={`Scores disponibles sur les ${period} derniers jours.`}
         />
 

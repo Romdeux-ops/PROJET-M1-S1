@@ -127,8 +127,8 @@ export function RecoverySettingsDialog({ settings }: RecoverySettingsDialogProps
             </div>
 
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Cet objectif sert de référence au calcul du Sleep Score. Sa modification entraîne le
-              recalcul des évaluations concernées.
+              Cet objectif sert de référence au calcul du score de sommeil. Sa modification entraîne
+              le recalcul des évaluations concernées.
             </p>
           </fieldset>
 

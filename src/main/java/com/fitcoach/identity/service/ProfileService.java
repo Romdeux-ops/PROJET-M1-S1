@@ -16,6 +16,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
+import com.fitcoach.identity.api.WeightChanged;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -27,17 +29,20 @@ public class ProfileService {
     private final AvatarStorageService avatarStorageService;
     private final BodyWeightEntryRepository bodyWeightEntryRepository;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
     public ProfileService(
             UserRepository userRepository,
             AvatarStorageService avatarStorageService,
             BodyWeightEntryRepository bodyWeightEntryRepository,
-            Clock clock
+            Clock clock,
+            ApplicationEventPublisher events
     ) {
         this.userRepository = userRepository;
         this.avatarStorageService = avatarStorageService;
         this.bodyWeightEntryRepository = bodyWeightEntryRepository;
         this.clock = clock;
+        this.events = events;
     }
 
     // ==========================================
@@ -168,6 +173,8 @@ public class ProfileService {
         BodyWeightEntry savedEntry =
                 bodyWeightEntryRepository.save(entry);
 
+        events.publishEvent(new WeightChanged(userId, measuredOn));
+
         return BodyWeightResponse.from(savedEntry);
     }
 
@@ -184,7 +191,10 @@ public class ProfileService {
                         userId,
                         measuredOn
                 )
-                .ifPresent(bodyWeightEntryRepository::delete);
+                .ifPresent(entry -> {
+                    bodyWeightEntryRepository.delete(entry);
+                    events.publishEvent(new WeightChanged(userId, measuredOn));
+                });
     }
 
     private void validateWeightDate(LocalDate measuredOn) {

@@ -87,7 +87,7 @@ export function WeeklySummary({ summary }: WeeklySummaryProps) {
         />
 
         <RecoveryMetricCard
-          label="Body Battery moyenne"
+          label="Réserve d’énergie moyenne"
           value={formatRecoveryNumber(summary?.averageBodyBattery, '/100')}
           icon={Battery}
           description={
@@ -98,7 +98,7 @@ export function WeeklySummary({ summary }: WeeklySummaryProps) {
         />
 
         <RecoveryMetricCard
-          label="Training Readiness moyenne"
+          label="Préparation à l’entraînement moyenne"
           value={formatRecoveryNumber(summary?.averageTrainingReadiness, '/100')}
           icon={Gauge}
           description={

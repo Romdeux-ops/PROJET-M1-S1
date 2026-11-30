@@ -25,7 +25,7 @@ export function ReadinessFactors({ assessment }: ReadinessFactorsProps) {
 
   const factors = [
     {
-      label: 'Body Battery',
+      label: 'Réserve d’énergie',
       description: "Réserve d'énergie estimée pour la journée.",
       score: readDetailNumber(readiness?.bodyBattery),
       weight: 30,
@@ -33,7 +33,7 @@ export function ReadinessFactors({ assessment }: ReadinessFactorsProps) {
       color: 'bg-blue-500',
     },
     {
-      label: 'Sleep Score',
+      label: 'Score de sommeil',
       description: 'Qualité globale du sommeil enregistré.',
       score: readDetailNumber(readiness?.sleepScore),
       weight: 15,
@@ -132,7 +132,7 @@ export function ReadinessFactors({ assessment }: ReadinessFactorsProps) {
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-muted-foreground">Training Readiness finale</span>
+          <span className="text-sm text-muted-foreground">Préparation à l’entraînement finale</span>
 
           <span className="text-xl font-bold text-emerald-500">
             {formatRecoveryNumber(assessment?.trainingReadiness, '/100', 0)}
@@ -156,7 +156,7 @@ export function ReadinessFactors({ assessment }: ReadinessFactorsProps) {
 
         <p>
           Le modèle combine des indicateurs qui peuvent partager certaines informations, notamment
-          le sommeil et la Body Battery.
+          le sommeil et la réserve d’énergie.
         </p>
 
         <p>Version du modèle : {assessment?.algorithmVersion ?? 'Non disponible'}.</p>

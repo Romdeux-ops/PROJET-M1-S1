@@ -6,14 +6,22 @@ import com.fitcoach.recovery.event.RecoveryDataChangedEvent;
 import com.fitcoach.recovery.repository.RecoveryAssessmentRepository;
 import com.fitcoach.recovery.repository.SleepLogRepository;
 
+import jakarta.annotation.PreDestroy;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,12 +51,32 @@ public class RecoveryRecalculationService {
     private final Clock clock;
     private final RecoveryLimits limits;
 
+    /**
+     * Recalculs declenches par d'autres modules (seance, poids) : ils ne bloquent pas la requete qui les
+     * provoque. Un recalcul coute ~0,3 s par jour, et ajouter dix series d'affilee en declencherait dix : les
+     * demandes d'un meme utilisateur sont regroupees (on garde la date la plus ancienne) et jouees une seule
+     * fois, apres un court delai, par un seul fil.
+     */
+    private final Map<UUID, LocalDate> pendingFrom = new ConcurrentHashMap<>();
+
+    private final Set<UUID> scheduledUsers = ConcurrentHashMap.newKeySet();
+
+    private final ScheduledExecutorService background =
+            Executors.newSingleThreadScheduledExecutor(task -> {
+                Thread thread = new Thread(task, "recovery-recalculation");
+                thread.setDaemon(true);
+                return thread;
+            });
+
+    private final long delayMillis;
+
     public RecoveryRecalculationService(
             RecoveryAssessmentService assessmentService,
             RecoveryAssessmentRepository assessmentRepository,
             SleepLogRepository sleepLogRepository,
             Clock clock,
-            RecoveryLimits limits
+            RecoveryLimits limits,
+            @Value("${fitcoach.recovery.recalculation-delay-ms:1500}") long delayMillis
     ) {
 
         this.assessmentService = assessmentService;
@@ -56,6 +84,7 @@ public class RecoveryRecalculationService {
         this.sleepLogRepository = sleepLogRepository;
         this.clock = clock;
         this.limits = limits;
+        this.delayMillis = delayMillis;
     }
 
     // ==========================================
@@ -100,6 +129,53 @@ public class RecoveryRecalculationService {
                 from,
                 today
         );
+    }
+
+    /**
+     * Programme le recalcul des indicateurs de {@code userId} a partir de {@code from} (plafonne a la fenetre
+     * d'historique). Plusieurs demandes rapprochees ne donnent qu'un recalcul, sur la plus large periode.
+     */
+    public void scheduleRecalculation(UUID userId, LocalDate from) {
+
+        LocalDate start = max(from, limits.earliestDate());
+
+        if (start.isAfter(LocalDate.now(clock))) {
+            return;
+        }
+
+        pendingFrom.merge(userId, start, (a, b) -> a.isBefore(b) ? a : b);
+
+        if (scheduledUsers.add(userId)) {
+            background.schedule(
+                    () -> runScheduled(userId),
+                    delayMillis,
+                    TimeUnit.MILLISECONDS
+            );
+        }
+    }
+
+    private void runScheduled(UUID userId) {
+
+        // Libere avant de lire : une demande arrivee pendant le calcul reprogramme un nouveau passage.
+        scheduledUsers.remove(userId);
+
+        LocalDate from = pendingFrom.remove(userId);
+
+        if (from == null) {
+            return;
+        }
+
+        try {
+            recalculateInBatches(userId, from, LocalDate.now(clock));
+        } catch (RuntimeException e) {
+            // Un echec ne doit jamais tuer le fil : le bouton « Actualiser » reste disponible.
+            LOGGER.warn("Recovery background recalculation failed: user={}, from={}", userId, from, e);
+        }
+    }
+
+    @PreDestroy
+    void stopBackgroundRecalculation() {
+        background.shutdownNow();
     }
 
     private static LocalDate max(LocalDate a, LocalDate b) {

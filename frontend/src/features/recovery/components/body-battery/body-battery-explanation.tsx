@@ -64,7 +64,7 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
       description: 'Énergie restante après les consommations estimées.',
     },
     {
-      label: 'Body Battery finale',
+      label: 'Réserve d’énergie finale',
       value: assessment?.bodyBattery,
       description: "Score ajusté en fonction de votre niveau d'énergie déclaré.",
     },
@@ -75,7 +75,7 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
       <div className="flex items-center gap-3">
         <Info className="size-5 text-muted-foreground" />
 
-        <h3 className="font-semibold">Comprendre votre Body Battery</h3>
+        <h3 className="font-semibold">Comprendre votre réserve d’énergie</h3>
       </div>
 
       <p className="text-sm leading-relaxed text-muted-foreground">
@@ -88,7 +88,7 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" />
 
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Le modèle a été initialisé avec une valeur de référence, car aucune Body Battery
+            Le modèle a été initialisé avec une valeur de référence, car aucune réserve d’énergie
             exploitable n'était disponible pour la veille.
           </p>
         </div>
@@ -139,7 +139,7 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
       {missingData.length > 0 && (
         <div className="space-y-3 rounded-lg border border-dashed p-4">
           <h4 className="text-sm font-medium">
-            Informations manquantes pour l'évaluation Recovery
+            Informations manquantes pour l'évaluation de récupération
           </h4>
 
           <ul className="space-y-2">
@@ -157,7 +157,7 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
 
           <p className="text-xs text-muted-foreground">
             Certaines de ces informations concernent les autres indicateurs Recovery et ne sont pas
-            indispensables au calcul de la Body Battery.
+            indispensables au calcul de la réserve d’énergie.
           </p>
         </div>
       )}
@@ -165,8 +165,8 @@ export function BodyBatteryExplanation({ assessment }: BodyBatteryExplanationPro
       <div className="border-t pt-3 text-xs leading-relaxed text-muted-foreground">
         Version du modèle : {assessment?.algorithmVersion ?? 'Non disponible'}.
         <p className="mt-2">
-          La Body Battery FitCoach est un indicateur expérimental. Elle ne mesure pas directement
-          une réserve d'énergie physiologique.
+          La réserve d’énergie FitCoach est un indicateur expérimental. Elle ne mesure pas
+          directement une réserve d'énergie physiologique.
         </p>
       </div>
     </section>

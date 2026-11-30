@@ -80,7 +80,7 @@ export function TrainingReadinessTab({ overview }: TrainingReadinessTabProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold">Training Readiness</h2>
+          <h2 className="text-xl font-semibold">Préparation à l’entraînement</h2>
 
           <p className="text-sm text-muted-foreground">
             Évaluez votre préparation et adaptez votre entraînement à votre récupération.
@@ -140,7 +140,7 @@ export function TrainingReadinessTab({ overview }: TrainingReadinessTabProps) {
         <ScoreTrendChart
           data={history}
           metrics={['trainingReadiness']}
-          title="Évolution de la Training Readiness"
+          title="Évolution de la préparation à l’entraînement"
           description={`Scores disponibles sur les ${period} derniers jours.`}
         />
 

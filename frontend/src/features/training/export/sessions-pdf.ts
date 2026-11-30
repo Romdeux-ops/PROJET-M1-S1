@@ -1,4 +1,4 @@
-import { pdfSafe } from '@/lib/pdf'
+import { pdfSafe, placeOnPage } from '@/lib/pdf'
 
 import type { TrainingSession } from '../schemas'
 
@@ -85,9 +85,11 @@ export async function buildSessionsPdf(sessions: TrainingSession[], owner: strin
       doc.setFontSize(9)
       doc.setTextColor(110)
       const lines = doc.splitTextToSize(pdfSafe(`Notes : ${session.notes}`), 515) as string[]
-      doc.text(lines, margin, cursor + 6)
+      const placed = placeOnPage(cursor, 6 + lines.length * 11, doc.internal.pageSize.getHeight())
+      if (placed.newPage) doc.addPage()
+      doc.text(lines, margin, placed.y + 6)
       doc.setTextColor(0)
-      cursor += 6 + lines.length * 11
+      cursor = placed.y + 6 + lines.length * 11
     }
     cursor += 12
   }

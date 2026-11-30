@@ -9,9 +9,9 @@ export const SCORE_COLORS: Record<ScoreKind, string> = {
 }
 
 export const SCORE_LABELS: Record<ScoreKind, string> = {
-  bodyBattery: 'Body Battery',
-  sleepScore: 'Sleep Score',
-  trainingReadiness: 'Training Readiness',
+  bodyBattery: 'Réserve d’énergie',
+  sleepScore: 'Score de sommeil',
+  trainingReadiness: 'Préparation à l’entraînement',
 }
 
 export function isAvailable(value: number | null | undefined): value is number {

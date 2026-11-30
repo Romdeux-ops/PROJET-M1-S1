@@ -158,7 +158,7 @@ export const NAVIGATION: NavGroup[] = [
       {
         key: 'recovery',
         to: '/recovery',
-        label: 'Recovery',
+        label: 'Récupération',
         description: 'Suivi du sommeil, de la récupération et de la préparation sportive.',
         icon: HeartPulse,
       },
