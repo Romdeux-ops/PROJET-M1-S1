@@ -29,7 +29,7 @@ export function FinalCta() {
                   asChild
                   size="lg"
                   variant="secondary"
-                  className="group rounded-full bg-white px-7 text-foreground hover:bg-white/90"
+                  className="group rounded-full bg-white px-7 text-neutral-900 hover:bg-white/90"
                 >
                   <Link to={connected ? '/dashboard' : '/register'}>
                     {connected ? 'Accéder à mon espace' : 'Créer mon compte'}
