@@ -48,7 +48,22 @@ describe('MatchingPage', () => {
       target: { value: `${new Date().getFullYear() - 12}-01-01` },
     })
     await user.click(screen.getByRole('button', { name: /suivant/i }))
-    expect(await screen.findByText('FitMatch est réservé aux 16 ans et plus')).toBeInTheDocument()
+    expect(await screen.findByText('FitMatch est réservé aux 18 ans et plus')).toBeInTheDocument()
+  })
+
+  it('refuse aussi un mineur de 17 ans : FitMatch est réservé aux adultes', async () => {
+    const { user } = renderWithProviders(<MatchingPage />)
+    await screen.findByText('Inscription à FitMatch')
+    await user.type(screen.getByLabelText('Votre accroche'), 'Premier 10 km en vue')
+    await user.click(screen.getByRole('button', { name: /suivant/i }))
+    await screen.findByText('Votre date de naissance est nécessaire')
+
+    fireEvent.change(screen.getByLabelText(/date de naissance/i), {
+      target: { value: `${new Date().getFullYear() - 17}-01-01` },
+    })
+    await user.click(screen.getByRole('button', { name: /suivant/i }))
+
+    expect(await screen.findByText('FitMatch est réservé aux 18 ans et plus')).toBeInTheDocument()
   })
 
   it("crée le profil en trois étapes puis affiche d'abord le coach le plus compatible", async () => {

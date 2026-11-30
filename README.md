@@ -10,14 +10,14 @@ reservation de creneaux, messagerie et generation de programmes par IA.
 
 ## Stack
 
-| Element | Version | Remarque |
-| --- | --- | --- |
-| Java | 21 (LTS) | toolchain declaree dans `build.gradle` |
-| Spring Boot | 4.1.1 | la branche 3.5 est en fin de support OSS depuis juin 2026 |
-| Gradle | wrapper fourni | Groovy DSL |
-| PostgreSQL | 16 | via Docker Compose |
-| Flyway | starter Spring Boot | seule source de verite du schema |
-| springdoc-openapi | 3.1.1 | la ligne 3.x est celle compatible Boot 4 |
+| Element           | Version             | Remarque                                                  |
+| ----------------- | ------------------- | --------------------------------------------------------- |
+| Java              | 21 (LTS)            | toolchain declaree dans `build.gradle`                    |
+| Spring Boot       | 4.1.1               | la branche 3.5 est en fin de support OSS depuis juin 2026 |
+| Gradle            | wrapper fourni      | Groovy DSL                                                |
+| PostgreSQL        | 16                  | via Docker Compose                                        |
+| Flyway            | starter Spring Boot | seule source de verite du schema                          |
+| springdoc-openapi | 3.1.1               | la ligne 3.x est celle compatible Boot 4                  |
 
 Le frontend React / TypeScript / Tailwind vit dans [`frontend/`](frontend/README.md).
 
@@ -46,9 +46,9 @@ npm install
 npm run dev
 ```
 
-| Quoi | Ou |
-| --- | --- |
-| Application | http://localhost:5173 |
+| Quoi              | Ou                                                             |
+| ----------------- | -------------------------------------------------------------- |
+| Application       | http://localhost:5173                                          |
 | API et Swagger UI | http://localhost:8080 et http://localhost:8080/swagger-ui.html |
 
 Au premier demarrage en profil `dev` (`./gradlew bootRun`), des **comptes de demo**
@@ -62,30 +62,30 @@ coach et une seance prevue aujourd'hui. Sans backend, `npm run dev:mock` (dans
 
 1. Se connecter en `athlete@fitcoach.dev` : la cloche affiche le rappel de la
    seance du jour (le job de rappels tourne ~10 s apres le demarrage, puis toutes
-   les 15 min) ; la page *Progression* (« Defis & badges ») montre XP et badges.
-2. *Programmes* > *Programmes de mon coach* : ouvrir le programme du coach, le noter
+   les 15 min) ; la page _Progression_ (« Defis & badges ») montre XP et badges.
+2. _Programmes_ > _Programmes de mon coach_ : ouvrir le programme du coach, le noter
    (etoiles) ou le dupliquer.
-3. *Carnet* : creer une seance et ajouter des series (+XP, badge « Premiere seance »,
+3. _Carnet_ : creer une seance et ajouter des series (+XP, badge « Premiere seance »,
    record personnel).
-4. *Generation IA* : generer un programme (sans cle API : generateur a regles), le
+4. _Generation IA_ : generer un programme (sans cle API : generateur a regles), le
    regenerer, l'enregistrer.
 5. Se deconnecter, creer un **nouveau compte coach** et un **nouveau compte athlete**
-   sur `/register` ; en coach, *Coaching* > inviter l'athlete par e-mail ; en athlete,
+   sur `/register` ; en coach, _Coaching_ > inviter l'athlete par e-mail ; en athlete,
    accepter l'invitation ; en coach, ouvrir la fiche de l'athlete (suivi, notes
    privees), creer un programme en visibilite « Mes athletes », publier un creneau
-   (*Reservation*) ; en athlete, le reserver : le coach recoit la notification.
+   (_Reservation_) ; en athlete, le reserver : le coach recoit la notification.
 
 **Tests** : `./gradlew test` (backend, PostgreSQL requis, voir plus bas) et
 `cd frontend && npm test`.
 
 **En cas de probleme**
 
-| Symptome | Remede |
-| --- | --- |
-| `Cannot connect to the Docker daemon` | lancer Docker Desktop, attendre qu'il soit pret, puis `docker compose up -d` |
-| Erreur Flyway « checksum » ou « migration not resolved » (base creee avec une autre version) | repartir d'une base vierge : `docker compose down -v && docker compose up -d` |
-| `Port 8080` ou `5173` deja utilise | arreter le processus qui l'occupe (`lsof -i :8080` sous macOS/Linux, `netstat -ano \| findstr 8080` sous Windows) |
-| Les comptes de demo n'existent pas | ils ne sont crees que sur une base vide en profil `dev` ; sinon `docker compose down -v` |
+| Symptome                                                                                     | Remede                                                                                                            |
+| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Cannot connect to the Docker daemon`                                                        | lancer Docker Desktop, attendre qu'il soit pret, puis `docker compose up -d`                                      |
+| Erreur Flyway « checksum » ou « migration not resolved » (base creee avec une autre version) | repartir d'une base vierge : `docker compose down -v && docker compose up -d`                                     |
+| `Port 8080` ou `5173` deja utilise                                                           | arreter le processus qui l'occupe (`lsof -i :8080` sous macOS/Linux, `netstat -ano \| findstr 8080` sous Windows) |
+| Les comptes de demo n'existent pas                                                           | ils ne sont crees que sur une base vide en profil `dev` ; sinon `docker compose down -v`                          |
 
 ## Demarrer en local
 
@@ -112,23 +112,23 @@ a partir du vrai catalogue (groupes musculaires primaires, niveau, materiel,
 objectif). Claude reste branche mais optionnel. `FITCOACH_AI_STRATEGY`
 (`fitcoach.ai.strategy`) choisit le generateur :
 
-| Valeur | Comportement |
-| --- | --- |
+| Valeur          | Comportement                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `auto` (defaut) | Claude si `ANTHROPIC_API_KEY` est renseignee, sinon les regles. Un echec de Claude reste un 503, sans repli silencieux. |
-| `rules` | toujours les regles, meme avec une cle. |
-| `claude` | toujours Claude ; 503 sans cle. |
+| `rules`         | toujours les regles, meme avec une cle.                                                                                 |
+| `claude`        | toujours Claude ; 503 sans cle.                                                                                         |
 
 Pour activer Claude, renseigner `ANTHROPIC_API_KEY` dans `.env` (modele par defaut
 `claude-opus-5-5`, surchargeable avec `ANTHROPIC_MODEL`). La reponse indique son
 origine dans `source` (`RULES` ou `CLAUDE`) ; `variant` (entier >= 0) fait tourner
 la selection des regles pour obtenir un autre programme a entree egale.
 
-| Service | URL |
-| --- | --- |
-| API | http://localhost:8080 |
-| Swagger UI | http://localhost:8080/swagger-ui.html |
+| Service               | URL                                   |
+| --------------------- | ------------------------------------- |
+| API                   | http://localhost:8080                 |
+| Swagger UI            | http://localhost:8080/swagger-ui.html |
 | Etat de l'application | http://localhost:8080/actuator/health |
-| pgAdmin | http://localhost:5050 |
+| pgAdmin               | http://localhost:5050                 |
 
 ### Frontend
 
@@ -175,10 +175,10 @@ docker compose down -v && docker compose up -d
 Deux workflows GitHub Actions tournent sur chaque Pull Request qui touche le
 code concerne :
 
-| Workflow | Declencheur | Contenu |
-| --- | --- | --- |
-| `backend.yml` | `src/**`, `build.gradle`, `gradle/**` | PostgreSQL 16 en service, `./gradlew build` (tests + JaCoCo), rapport en artefact `jacoco-report` |
-| `frontend.yml` | `frontend/**` | lint, format, typecheck, tests avec couverture, build, rapport en artefact `vitest-coverage` |
+| Workflow       | Declencheur                           | Contenu                                                                                           |
+| -------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `backend.yml`  | `src/**`, `build.gradle`, `gradle/**` | PostgreSQL 16 en service, `./gradlew build` (tests + JaCoCo), rapport en artefact `jacoco-report` |
+| `frontend.yml` | `frontend/**`                         | lint, format, typecheck, tests avec couverture, build, rapport en artefact `vitest-coverage`      |
 
 Couverture en local :
 
@@ -202,11 +202,11 @@ Une feature majeure par etudiant, dans son module (backend `com.fitcoach.<module
 frontend `frontend/src/features/<module>`). Le detail est dans
 [doc/dossier-lancement.md](doc/dossier-lancement.md), section 1.
 
-| Membre | Compte GitHub | Feature majeure | v0.1.3 |
-| --- | --- | --- | --- |
-| Romain | `Romdeux-ops` | Messagerie coach / athlete (module `messaging`) et socle commun | Livree |
-| Youcef | `Krat0s-web` | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach (modules `coaching`, `program`) | Livree |
-| Mathieu | `Mathieuleboss` | Nutrition (module `nutrition`) | Livree (branche `feature/nutrition`, integree a la release) |
+| Membre  | Compte GitHub   | Feature majeure                                                                                                                | v0.1.3                                                      |
+| ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`) et socle commun                                                                | Livree                                                      |
+| Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach (modules `coaching`, `program`) | Livree                                                      |
+| Mathieu | `Mathieuleboss` | Nutrition (module `nutrition`)                                                                                                 | Livree (branche `feature/nutrition`, integree a la release) |
 
 ## Organisation du code
 
@@ -290,7 +290,7 @@ frontend.
 Page de rencontre entre athletes et coachs (icone coeur + haltere dans la
 barre laterale). L'inscription reprend prenom, taille, objectif et niveau du
 compte et ne demande que ce qui manque (date de naissance obligatoire,
-16 ans minimum). Un athlete ne voit que des coachs et inversement, tries par
+18 ans minimum : FitMatch est reserve aux adultes). Un athlete ne voit que des coachs et inversement, tries par
 un score de compatibilite sportive sur 100 (sports 30, objectif 20, niveau 10,
 creneaux 15, lieu 15, budget 10). Deux likes reciproques creent un match qui
 ouvre la messagerie, sans creer de relation de coaching ; retirer le match

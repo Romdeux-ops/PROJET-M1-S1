@@ -437,6 +437,39 @@ class MatchingFlowTests {
     }
 
     @Test
+    void aSeventeenYearOldCannotJoinButAnAdultOfEighteenCan() throws Exception {
+        Registered minor = api.register("ATHLETE");
+        Registered adult = api.register("ATHLETE");
+        Map<String, Object> body = athleteProfile();
+
+        body.put("birthDate", LocalDate.now().minusYears(17).minusDays(200).toString());
+        api.put(minor, PROFILE, body).andExpect(status().isBadRequest());
+
+        body.put("birthDate", LocalDate.now().minusYears(18).minusDays(2).toString());
+        api.put(adult, PROFILE, body).andExpect(status().isOk());
+    }
+
+    @Test
+    void anAccountUnder18LosesItsMatchesAndItsAccessToTheConversation() throws Exception {
+        Registered athlete = member("ATHLETE", athleteProfile());
+        Registered coach = member("COACH", coachProfile());
+        matchBetween(athlete, coach);
+        String conversation = api.startConversation(athlete, coach);
+        api.sendMessage(coach, conversation, "Bonjour");
+
+        // L'age du compte est modifie apres coup : le match ne doit plus relier un mineur a un adulte.
+        api.patch(athlete, "/api/users/me/profile", Map.of("birthDate", LocalDate.now().minusYears(17).toString()))
+                .andExpect(status().isOk());
+
+        api.get(coach, MATCHES).andExpect(jsonPath("$.length()").value(0));
+        api.get(athlete, MATCHES).andExpect(jsonPath("$.length()").value(0));
+        api.post(coach, CONVERSATIONS + "/" + conversation + "/messages", Map.of("body", "Tu es la ?"))
+                .andExpect(status().isForbidden());
+        api.post(athlete, CONVERSATIONS + "/" + conversation + "/messages", Map.of("body", "Oui"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void fitMatchOnlyCompletesTheAccountAndUsesItsHeightRules() throws Exception {
         Registered athlete = member("ATHLETE", athleteProfile());
         String birthDate = api.json(api.get(athlete, PROFILE)).get("birthDate").asText();

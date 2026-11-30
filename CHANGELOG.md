@@ -30,6 +30,8 @@ Version de test pour la relecture de l'equipe (branche `release/v0.1.3`, sans ta
   regroupe par utilisateur) au lieu d'attendre un clic sur « Actualiser ».
 - Page Recuperation entierement en francais (reserve d'energie, score de sommeil, preparation a l'entrainement).
 - FitMatch : la fleche haut n'envoie plus de super like par erreur (bouton et glisser vers le haut conserves).
+- FitMatch reserve aux **18 ans et plus** (etait 16) : inscription refusee en dessous ; un compte dont l'age passe
+  sous 18 ans disparait du fil et des matchs, et ne peut plus utiliser la messagerie d'un match.
 - PDF du carnet : les notes en bas de page ne sont plus coupees (saut de page).
 
 ## [0.1.2] - 2026-11-25

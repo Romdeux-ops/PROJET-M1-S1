@@ -87,7 +87,8 @@ export const REASON_LABELS: Record<string, string> = {
 export type MatchSide = 'ATHLETE' | 'COACH'
 export type SwipeDecision = 'LIKE' | 'SUPER_LIKE' | 'PASS'
 
-export const MINIMUM_AGE = 16
+/** FitMatch est reserve aux adultes (meme regle que le backend, MatchingService.MINIMUM_AGE). */
+export const MINIMUM_AGE = 18
 
 export interface MatchProfileDetails {
   headline: string

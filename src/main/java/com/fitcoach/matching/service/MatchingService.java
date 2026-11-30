@@ -55,7 +55,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class MatchingService implements MatchRelations {
 
-    public static final int MINIMUM_AGE = 16;
+    /** FitMatch est reserve aux adultes : mise en relation privee entre athletes et coachs adultes. */
+    public static final int MINIMUM_AGE = 18;
     /** Au-dela, la date de naissance est consideree comme une erreur de saisie. */
     public static final int MAXIMUM_AGE = 120;
     public static final int DEFAULT_FEED_SIZE = 20;
@@ -214,7 +215,7 @@ public class MatchingService implements MatchRelations {
 
     public List<MatchResponse> listMatches(UUID userId) {
         List<Match> matches = matchRepository.findActiveForParticipant(userId);
-        if (matches.isEmpty()) {
+        if (matches.isEmpty() || !isEligible(userProfiles.findAll(List.of(userId)).get(userId))) {
             return List.of();
         }
         List<UUID> counterparts = matches.stream().map(m -> m.counterpartOf(userId)).toList();
@@ -226,8 +227,8 @@ public class MatchingService implements MatchRelations {
         for (Match match : matches) {
             UUID counterpart = match.counterpartOf(userId);
             ProfileSnapshot account = accounts.get(counterpart);
-            // Un compte desactive disparait des matchs (et n'est plus joignable).
-            if (account != null && account.active()) {
+            // Un compte desactive ou mineur disparait des matchs (et n'est plus joignable).
+            if (isEligible(account)) {
                 responses.add(toMatch(userId, match, profiles.get(counterpart), account));
             }
         }
@@ -246,7 +247,13 @@ public class MatchingService implements MatchRelations {
 
     @Override
     public boolean isActiveMatch(UUID coachId, UUID athleteId) {
-        return matchRepository.existsByCoachIdAndAthleteIdAndStatus(coachId, athleteId, MatchStatus.ACTIVE);
+        if (!matchRepository.existsByCoachIdAndAthleteIdAndStatus(coachId, athleteId, MatchStatus.ACTIVE)) {
+            return false;
+        }
+        // Un match n'ouvre la messagerie que tant que les deux comptes sont actifs et majeurs : un compte dont
+        // l'age a ete modifie sous 18 ans, ou suspendu, perd l'acces a ses conversations FitMatch.
+        Map<UUID, ProfileSnapshot> accounts = userProfiles.findAll(List.of(coachId, athleteId));
+        return isEligible(accounts.get(coachId)) && isEligible(accounts.get(athleteId));
     }
 
     @Override

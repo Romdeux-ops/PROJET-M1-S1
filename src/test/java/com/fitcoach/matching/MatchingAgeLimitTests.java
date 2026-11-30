@@ -48,18 +48,27 @@ class MatchingAgeLimitTests {
     }
 
     @Test
-    void sixteenTodayIsAccepted() throws Exception {
+    void eighteenTodayIsAccepted() throws Exception {
         Registered athlete = api.register("ATHLETE");
 
-        api.put(athlete, "/api/matching/profile", profileBornOn("2009-01-13"))
+        api.put(athlete, "/api/matching/profile", profileBornOn("2007-01-13"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.age").value(16));
+                .andExpect(jsonPath("$.age").value(18));
     }
 
     @Test
-    void sixteenTomorrowIsRefused() throws Exception {
+    void eighteenTomorrowIsRefused() throws Exception {
         Registered athlete = api.register("ATHLETE");
 
-        api.put(athlete, "/api/matching/profile", profileBornOn("2009-01-14")).andExpect(status().isBadRequest());
+        api.put(athlete, "/api/matching/profile", profileBornOn("2007-01-14")).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void sixteenAndSeventeenYearOldsAreRefused() throws Exception {
+        Registered sixteen = api.register("ATHLETE");
+        Registered seventeen = api.register("COACH");
+
+        api.put(sixteen, "/api/matching/profile", profileBornOn("2009-01-13")).andExpect(status().isBadRequest());
+        api.put(seventeen, "/api/matching/profile", profileBornOn("2008-01-13")).andExpect(status().isBadRequest());
     }
 }
