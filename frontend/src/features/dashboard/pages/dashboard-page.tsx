@@ -59,7 +59,7 @@ export function DashboardPage() {
             asChild
             size="lg"
             variant="secondary"
-            className="bg-white text-foreground hover:bg-white/90"
+            className="bg-white text-neutral-900 hover:bg-white/90"
           >
             <Link to="/training">
               <Plus /> Enregistrer une séance
