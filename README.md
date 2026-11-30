@@ -219,7 +219,7 @@ frontend `frontend/src/features/<module>`). Le detail est dans
 | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
 | Romain  | `Romdeux-ops`   | Messagerie coach / athlete (module `messaging`) et socle commun                                                                | Livree                                                      |
 | Youcef  | `Krat0s-web`    | Portail de coaching : invitations, notes privees, suivi, programmes pour les athletes du coach (modules `coaching`, `program`) | Livree                                                      |
-| Mathieu | `Mathieuleboss` | Nutrition (module `nutrition`)                                                                                                 | Livree (branche `feature/nutrition`, integree a la release) |
+| Mathieu | `Mathieuleboss` | Nutrition et Recuperation                                                                                               | Livree (branche `feature/nutrition`, integree a la release) |
 
 ## Organisation du code
 
@@ -294,8 +294,9 @@ frontend.
 - [x] Phase 10 — messagerie
 - [x] Phase 11 — gamification
 - [x] Phase 12 — generation par IA
-- [ ] Phase 13 — nutrition (bonus)
-- [ ] Phase 14 — back-office, CI, deploiement
+- [ ] Phase 13 — nutrition 
+- [x] Phase 14 — back-office, CI, deploiement
+- [x] Phase 15 — recuperation
 - [x] FitMatch — rencontres sportives athletes / coachs (hors plan, migration V19)
 
 ### FitMatch
