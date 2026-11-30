@@ -2,6 +2,7 @@ package com.fitcoach;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -10,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fitcoach.common.security.ContentSecurityPolicy;
 import com.fitcoach.support.ApiClient;
 import com.fitcoach.support.TestUsers.Registered;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -79,6 +81,15 @@ class SpaServingTests {
         mockMvc.perform(get("/api/users/me/profile")).andExpect(status().isUnauthorized());
         String body = api.get(user, "/api/inexistant").andExpect(status().isNotFound()).andReturn().getResponse().getContentAsString();
         assertThat(body).doesNotContain("page de test").doesNotContain("<html");
+    }
+
+    @Test
+    void anEncodedApiAddressStaysProtected() throws Exception {
+        // "%61" = "a" : Spring decode le chemin avant de choisir le controleur, la securite doit faire de meme.
+        for (String path : new String[] {"/%61pi/catalog/exercises", "/ap%69/nutrition/foods", "/%61pi/users/me/profile"}) {
+            mockMvc.perform(get(URI.create(path))).andExpect(status().isUnauthorized());
+            mockMvc.perform(head(URI.create(path))).andExpect(status().isUnauthorized());
+        }
     }
 
     @Test

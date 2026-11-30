@@ -75,9 +75,15 @@ public class SecurityConfig {
                         .hasAuthority(COACH)
                         .requestMatchers(HttpMethod.POST, "/api/coaching/posts", "/api/coaching/posts/images")
                         .hasAuthority(COACH)
+                        // L'API d'abord : le motif compare le chemin decode, comme Spring MVC. Tester l'URI brute
+                        // laisserait passer "/%61pi/..." sans jeton.
+                        .requestMatchers("/api/**")
+                        .authenticated()
                         // Application React servie par le meme processus (voir SpaResourceConfig) : ses fichiers et
-                        // ses routes sont publics, l'API (/api/**) reste protegee par le meme anyRequest ci-dessous.
-                        .requestMatchers(SecurityConfig::isPublicPageRequest)
+                        // ses routes sont publics, en lecture seule.
+                        .requestMatchers(HttpMethod.GET, "/**")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.HEAD, "/**")
                         .permitAll()
                         .anyRequest()
                         .authenticated())
@@ -90,13 +96,6 @@ public class SecurityConfig {
                         .accessDeniedHandler(SecurityProblemResponses.accessDeniedHandler()))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
-    }
-
-    /** Lecture (GET ou HEAD) d'une adresse qui n'est pas l'API : fichier ou route de l'application. */
-    private static boolean isPublicPageRequest(jakarta.servlet.http.HttpServletRequest request) {
-        String method = request.getMethod();
-        boolean read = HttpMethod.GET.matches(method) || HttpMethod.HEAD.matches(method);
-        return read && !request.getRequestURI().startsWith("/api/");
     }
 
     @Bean

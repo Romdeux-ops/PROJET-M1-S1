@@ -40,7 +40,11 @@ public class RecoveryRecalculationService {
                     RecoveryRecalculationService.class
             );
 
-    private static final int MAX_BATCH_DAYS = 366;
+    /** Jours par transaction : une transaction longue ralentit a chaque jour et bloque les autres calculs. */
+    private static final int MAX_BATCH_DAYS = 7;
+
+    /** Au-dela de cette anciennete, le recalcul est trop long pour se faire pendant la requete. */
+    private static final int MAX_IMMEDIATE_DAYS = 7;
 
     private final RecoveryAssessmentService assessmentService;
 
@@ -94,8 +98,9 @@ public class RecoveryRecalculationService {
     @TransactionalEventListener(
             phase = TransactionPhase.AFTER_COMMIT
     )
+    // Hors transaction : chaque lot de recalculateRange valide la sienne.
     @Transactional(
-            propagation = Propagation.REQUIRES_NEW
+            propagation = Propagation.NOT_SUPPORTED
     )
     public void handleDataChanged(
             RecoveryDataChangedEvent event
@@ -124,11 +129,22 @@ public class RecoveryRecalculationService {
                 event.changeType()
         );
 
-        recalculateInBatches(
-                event.userId(),
-                from,
-                today
-        );
+        if (from.isBefore(today.minusDays(MAX_IMMEDIATE_DAYS))) {
+            scheduleRecalculation(event.userId(), from);
+            return;
+        }
+
+        try {
+            recalculateInBatches(
+                    event.userId(),
+                    from,
+                    today
+            );
+        } catch (RuntimeException e) {
+            // La donnee est deja enregistree : un echec (calcul concurrent) ne doit pas faire echouer la requete.
+            LOGGER.warn("Recovery recalculation failed, retrying in background: user={}, from={}", event.userId(), from, e);
+            scheduleRecalculation(event.userId(), from);
+        }
     }
 
     /**

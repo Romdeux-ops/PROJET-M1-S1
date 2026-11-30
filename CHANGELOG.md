@@ -17,6 +17,10 @@ Toutes les evolutions notables de FitCoach. Format inspire de
 ### Corrections
 - Nutrition : **modifier une recette echouait toujours** (409) : la base inserait les nouveaux ingredients avant de
   supprimer les anciens et refusait deux ingredients a la meme position. Suppressions envoyees avant les insertions.
+- Securite : une adresse d'API encodee (`/%61pi/...`) ne contourne plus l'authentification.
+- Recuperation : une saisie de plus de 7 jours est recalculee en arriere-plan au lieu de bloquer la requete.
+- Mode hors ligne : le cache ne sert que si le reseau echoue, plus quand il est simplement lent.
+- Windows : `frontend/index.html` reste en LF, l'empreinte du script autorise par la CSP ne change plus.
 
 ## [0.1.3] - 2026-11-30
 

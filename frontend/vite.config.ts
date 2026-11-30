@@ -65,7 +65,8 @@ export default defineConfig({
             method: 'GET',
             options: {
               cacheName: 'fitcoach-api',
-              networkTimeoutSeconds: 2,
+              // Pas de networkTimeoutSeconds : sur un reseau lent, il servirait une copie perimee comme si elle
+              // etait a jour. Le cache ne sert que si le reseau echoue.
               expiration: { maxEntries: 80, maxAgeSeconds: 7 * 24 * 60 * 60 },
               cacheableResponse: { statuses: [200] },
             },
